@@ -4,7 +4,6 @@
 import BeatmapExtendedJson from 'interfaces/beatmap-extended-json';
 import BeatmapsetExtendedJson from 'interfaces/beatmapset-extended-json';
 import { route } from 'laroute';
-import { observer } from 'mobx-react';
 import core from 'osu-core-singleton';
 import * as React from 'react';
 import { trans } from 'utils/lang';
@@ -24,8 +23,7 @@ interface Props {
   mode: 'discussions' | 'info';
 }
 
-@observer
-export default class BeatmapsetDownloadButtons extends React.Component<Props> {
+export default class BeatmapsetDownloadButtons extends React.PureComponent<Props> {
   private get modifiers() {
     return this.props.mode === 'discussions' ? 'full' : 'beatmapset-header';
   }
@@ -45,12 +43,10 @@ export default class BeatmapsetDownloadButtons extends React.Component<Props> {
         href={href}
         icon={icon}
         modifiers={this.modifiers}
-        text={this.props.mode === 'discussions'
-          ? trans(`beatmapsets.show.details.download.${bottomTextKey === 'no-video' ? bottomTextKey : topTextKey}`)
-          : {
-            bottom: bottomTextKey == null ? undefined : trans(`beatmapsets.show.details.download.${bottomTextKey}`),
-            top: trans(`beatmapsets.show.details.download.${topTextKey}`),
-          }}
+        text={{
+          bottom: bottomTextKey == null ? undefined : trans(`beatmapsets.show.details.download.${bottomTextKey}`),
+          top: trans(`beatmapsets.show.details.download.${topTextKey}`),
+        }}
       />
     );
   }
