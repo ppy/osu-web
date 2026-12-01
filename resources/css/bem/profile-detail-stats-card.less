@@ -90,6 +90,16 @@
     &--beatmapsets {
       grid-template-rows: auto 1fr;
     }
+
+    &--heatmap {
+      align-items: start;
+      min-width: 0;
+
+      @media @desktop {
+        grid-template-columns: auto 1fr;
+        gap: 10px 20px;
+      }
+    }
   }
 
   &__title {

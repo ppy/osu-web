@@ -3,18 +3,7 @@
 
 .modding-profile-heatmap {
   --cell-size: 18px;
-  display: grid;
-  gap: 10px;
-  align-items: start;
-  min-width: 0;
-
-  @media @desktop {
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-      "title calendar"
-      "legend calendar";
-    gap: 10px 20px;
-  }
+  display: contents;
 
   &__calendar {
     min-width: 0;
@@ -25,34 +14,30 @@
     margin: calc(var(--padding) / 2) 0;
 
     @media @desktop {
-      grid-area: calendar;
+      grid-column: 2;
+      grid-row: 1 / span 2;
     }
   }
 
   &__cell {
     .default-border-radius();
+    --bg-hsl: var(--hsl-b2);
+    --bg-posts-hsl: var(--hsl-lime-1);
     position: relative;
     width: var(--cell-size);
     height: $width;
-    --hsl: var(--hsl-lime-1);
-    background-color: hsl(var(--hsl-b2));
-
-    &--bright,
-    &--dim,
-    &--faint {
-      background-color: hsla(var(--hsl), var(--alpha));
-    }
+    background-color: hsl(var(--bg-hsl));
 
     &--bright {
-      --alpha: 1;
+      --bg-hsl: var(--bg-posts-hsl);
     }
 
     &--dim {
-      --alpha: 0.5;
+      --bg-hsl: var(--bg-posts-hsl), 0.5;
     }
 
     &--faint {
-      --alpha: 0.25;
+      --bg-hsl: var(--bg-posts-hsl), 0.25;
     }
   }
 
@@ -78,7 +63,6 @@
     }
 
     @media @desktop {
-      grid-area: legend;
       grid-template-columns: 1fr;
       gap: 4px;
     }
@@ -89,7 +73,6 @@
     grid-template-columns: subgrid;
     grid-column: 1 / -1;
     align-items: center;
-    font-weight: bold;
     white-space: nowrap;
   }
 
@@ -102,10 +85,6 @@
     @media @desktop {
       margin-top: 8px;
     }
-  }
-
-  &__legend-label {
-    font-weight: bold;
   }
 
   &__legend-posts {
@@ -121,58 +100,12 @@
     color: hsl(var(--hsl-c2));
   }
 
-  &__marker {
-    width: 6px;
-    height: $width;
-    border-radius: 10000px;
-    background-color: hsl(var(--hsl));
-
-    &--cell {
-      position: absolute;
-      bottom: 2px;
-      pointer-events: none;
-    }
-
-    &--nominations {
-      --hsl: var(--hsl-purple-1);
-      left: 2px;
-    }
-
-    &--posts {
-      --hsl: var(--hsl-lime-1);
-    }
-
-    &--ranks {
-      --hsl: var(--hsl-darkorange-1);
-      right: 2px;
-    }
-  }
-
   &__month {
     font-size: @font-size--small;
     color: hsl(var(--hsl-c2));
     white-space: nowrap;
     line-height: 1;
     padding-bottom: 4px;
-  }
-
-  &__title {
-    display: grid;
-    grid-template-columns: auto auto;
-    gap: 5px;
-    font-size: @font-size--title-small-3;
-    font-weight: bold;
-    align-items: center;
-    justify-content: start;
-
-    @media @desktop {
-      grid-area: title;
-    }
-  }
-
-  &__title-icon {
-    font-size: 24px; // icon size
-    display: contents;
   }
 
   &__weekday {

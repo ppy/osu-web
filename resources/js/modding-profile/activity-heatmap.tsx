@@ -11,6 +11,7 @@ import { formatNumber } from 'utils/html';
 import { trans } from 'utils/lang';
 
 const bn = 'modding-profile-heatmap';
+const markerBn = 'modding-profile-heatmap-marker';
 const tooltipBn = 'modding-profile-heatmap-tooltip';
 
 const markerTypes = ['ranks', 'nominations'] as const;
@@ -38,7 +39,7 @@ function cell(key: string, date: moment.Moment, day: ModdingActivityHeatmapDayJs
       title={tooltip == null ? undefined : ''}
     >
       {markerTypes.map((type) => (day?.[type] ?? 0) > 0 && (
-        <span key={type} className={classWithModifiers(`${bn}__marker`, [type, 'cell'])} />
+        <span key={type} className={classWithModifiers(markerBn, [type, 'cell'])} />
       ))}
     </div>
   );
@@ -66,11 +67,11 @@ function cellTooltip(date: moment.Moment, day: ModdingActivityHeatmapDayJson | u
   }
 
   return renderToStaticMarkup(
-    <div className={`${tooltipBn}`}>
+    <div className={tooltipBn}>
       {types.map((type) => (
         <div key={type} className={`${tooltipBn}__row`}>
           <span className={`${tooltipBn}__label`}>
-            <span className={classWithModifiers(`${bn}__marker`, type)} />
+            <span className={classWithModifiers(markerBn, type)} />
             {trans(`users.show.stats.activity_heatmap.${type}`)}
           </span>
           <span className={`${tooltipBn}__value`}>
@@ -86,18 +87,10 @@ function cellTooltip(date: moment.Moment, day: ModdingActivityHeatmapDayJson | u
 function legendKey(type: typeof markerTypes[number]) {
   return (
     <span key={type} className={`${bn}__legend-key`}>
-      <span className={classWithModifiers(`${bn}__marker`, type)} />
+      <span className={classWithModifiers(markerBn, type)} />
       {trans(`users.show.stats.activity_heatmap.${type}`)}
     </span>
   );
-}
-
-function legendTooltip(min: number, next: number | undefined) {
-  if (next == null) {
-    return `${formatNumber(min)}+`;
-  }
-
-  return `${formatNumber(min)}-${formatNumber(next - 1)}`;
 }
 
 function monthLabels(start: moment.Moment, end: moment.Moment, weekCount: number) {
@@ -120,11 +113,13 @@ function monthLabels(start: moment.Moment, end: moment.Moment, weekCount: number
 }
 
 function swatch([level, min]: typeof postLevels[number], i: number) {
+  const next = postLevels[i + 1]?.[1];
+
   return (
     <span
       key={level}
       className={classWithModifiers(`${bn}__cell`, level)}
-      title={legendTooltip(min, postLevels[i + 1]?.[1])}
+      title={next == null ? `${formatNumber(min)}+` : `${formatNumber(min)}-${formatNumber(next - 1)}`}
     />
   );
 }
@@ -141,20 +136,20 @@ export default class ActivityHeatmap extends React.PureComponent<Props> {
 
     return (
       <div className='profile-detail-stats-card profile-detail-stats-card--heatmap'>
-        <div className='profile-detail-stats-card__top'>
-          <div className={bn}>
-            <div className={`${bn}__title`}>
-              <div className={`${bn}__title-icon`}>
-                <span className='svg-icon svg-icon--calendar' />
-              </div>
-              <div>
-                {trans('users.show.stats.activity_heatmap.title')}
-              </div>
+        <div className='profile-detail-stats-card__top profile-detail-stats-card__top--heatmap'>
+          <div className='profile-detail-stats-card__title'>
+            <div className='profile-detail-stats-card__title-icon'>
+              <span className='svg-icon svg-icon--calendar' />
             </div>
+            <div>
+              {trans('users.show.stats.activity_heatmap.title')}
+            </div>
+          </div>
 
+          <div className={bn}>
             <div className={`${bn}__legend`}>
               <div className={`${bn}__legend-posts`}>
-                <div className={`${bn}__legend-label`}>
+                <div>
                   {trans('users.show.stats.activity_heatmap.posts')}
                 </div>
                 <div className={`${bn}__legend-scale`}>

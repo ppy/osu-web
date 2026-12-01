@@ -19,13 +19,11 @@ class ModdingActivityHeatmap
 
     private readonly CarbonImmutable $end;
     private readonly CarbonImmutable $start;
-    private readonly CarbonImmutable $until;
 
     public function __construct(private readonly User $user)
     {
-        $this->end = CarbonImmutable::now('UTC')->startOfDay();
+        $this->end = CarbonImmutable::now('UTC')->endOfDay();
         $this->start = $this->end->subMonths(7)->startOfWeek(CarbonImmutable::MONDAY);
-        $this->until = $this->end->addDay();
     }
 
     public function calculate(): array
@@ -84,7 +82,7 @@ class ModdingActivityHeatmap
     public function get(): array
     {
         return \Cache::remember(
-            "modding_activity_heatmap:{$this->user->getKey()}:".json_date(CarbonImmutable::now('UTC')),
+            "modding_activity_heatmap:{$this->user->getKey()}:".json_date($this->end),
             static::CACHE_DURATION,
             fn () => $this->calculate(),
         );
@@ -94,7 +92,7 @@ class ModdingActivityHeatmap
     {
         return $query
             ->where('created_at', '>=', $this->start)
-            ->where('created_at', '<', $this->until)
+            ->where('created_at', '<=', $this->end)
             ->toBase()
             ->selectRaw('DATE(created_at) date, COUNT(*) count')
             ->groupBy('date')
