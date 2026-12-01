@@ -17,14 +17,27 @@ class ModdingActivityHeatmap
 {
     private const CACHE_DURATION = 6 * 3600;
 
+    private readonly CarbonImmutable $end;
+    private readonly CarbonImmutable $start;
+    private readonly CarbonImmutable $until;
+
     public function __construct(private readonly User $user)
     {
+        $this->end = CarbonImmutable::now('UTC')->startOfDay();
+        $this->start = $this->end->subMonths(7)->startOfWeek(CarbonImmutable::MONDAY);
+        $this->until = $this->end->addDay();
     }
 
     public function calculate(): array
     {
-        [$start, $end] = $this->window();
-        $until = $end->addDay();
+        if ($this->user->isBot()) {
+            return [
+                'days' => [],
+                'end_date' => json_date($this->end),
+                'start_date' => json_date($this->start),
+            ];
+        }
+
         $userId = $this->user->getKey();
 
         $posts = $this->countsByDate(
@@ -40,37 +53,31 @@ class ModdingActivityHeatmap
                             fn ($q) => $q->where('user_id', '<>', $userId),
                         ),
                 ),
-            $start,
-            $until,
         );
 
         $nominations = $this->countsByDate(
             BeatmapsetEvent::where('user_id', $userId)
                 ->where('type', BeatmapsetEvent::NOMINATE),
-            $start,
-            $until,
         );
 
         $ranks = $this->countsByDate(
             BeatmapsetEvent::where('type', BeatmapsetEvent::RANK)
                 ->whereHas('beatmapset', fn ($query) => $query->where('user_id', $userId)),
-            $start,
-            $until,
         );
 
         $daysByDate = [];
         foreach (['nominations' => $nominations, 'posts' => $posts, 'ranks' => $ranks] as $type => $counts) {
             foreach ($counts as $date => $count) {
                 $daysByDate[$date] ??= ['date' => $date];
-                $daysByDate[$date][$type] = (int) $count;
+                $daysByDate[$date][$type] = $count;
             }
         }
         ksort($daysByDate);
 
         return [
             'days' => array_values($daysByDate),
-            'end_date' => json_date($end),
-            'start_date' => json_date($start),
+            'end_date' => json_date($this->end),
+            'start_date' => json_date($this->start),
         ];
     }
 
@@ -83,22 +90,15 @@ class ModdingActivityHeatmap
         );
     }
 
-    private function countsByDate(Builder $query, CarbonImmutable $start, CarbonImmutable $until): array
+    private function countsByDate(Builder $query): array
     {
         return $query
-            ->where('created_at', '>=', $start)
-            ->where('created_at', '<', $until)
+            ->where('created_at', '>=', $this->start)
+            ->where('created_at', '<', $this->until)
             ->toBase()
             ->selectRaw('DATE(created_at) date, COUNT(*) count')
             ->groupBy('date')
             ->pluck('count', 'date')
             ->all();
-    }
-
-    private function window(): array
-    {
-        $end = CarbonImmutable::now('UTC')->startOfDay();
-
-        return [$end->subMonths(7)->startOfWeek(CarbonImmutable::MONDAY), $end];
     }
 }

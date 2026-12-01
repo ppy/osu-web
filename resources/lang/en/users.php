@@ -571,10 +571,6 @@ return [
                 'nominations' => 'Nominations',
                 'posts' => 'Modding Activity',
                 'ranks' => 'Beatmap Ranks',
-                'threshold' => [
-                    'minimum' => ':min+',
-                    'range' => ':min-:max',
-                ],
                 'title' => 'Activity Heatmap',
             ],
             // beatmap counts
