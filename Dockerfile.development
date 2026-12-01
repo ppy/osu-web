@@ -44,7 +44,7 @@ RUN echo "install_weak_deps=False" >> /etc/dnf/dnf.conf && \
 
 RUN corepack enable yarn
 
-RUN curl -L "https://getcomposer.org/download/latest-2.x/composer.phar" > /usr/local/bin/composer && chmod 755 /usr/local/bin/composer
+RUN curl --compressed -L "https://getcomposer.org/download/latest-2.x/composer.phar" > /usr/local/bin/composer && chmod 755 /usr/local/bin/composer
 
 RUN ln -s /app/docker/php.ini /etc/php-zts/conf.d/zz-osuweb.ini
 
