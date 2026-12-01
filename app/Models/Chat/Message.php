@@ -53,20 +53,16 @@ class Message extends Model implements ReportableInterface
             $query->where('message_id', '<=', $maxId);
         }
 
-        $messages = $query
+        return $query
             ->whereHas('channel', fn ($ch) => $ch->where('type', '<>', Channel::TYPES['pm']))
             ->where('user_id', $userId)
             ->where('timestamp', '>', CarbonImmutable::now()->subDays(1))
             ->orderBy('timestamp', 'DESC')
-            ->with('channel')
+            ->with('channel.room')
             ->limit(5)
-            ->get();
-
-        $rooms = Room::findMany($messages->pluck('channel.room_id')->filter(fn ($id) => $id !== null))->keyBy('id');
-
-        return $messages
-            ->map(function ($m) use ($rooms) {
-                $nameAndType = self::getChannelNameAndType($m->channel, $rooms->get($m->channel->room_id));
+            ->get()
+            ->map(function ($m) {
+                $nameAndType = self::getChannelNameAndType($m->channel);
                 return "**<t:{$m->timestamp->timestamp}:R>** {$nameAndType}:\n{$m->content}\n";
             })
             ->reverse()
@@ -190,10 +186,7 @@ class Message extends Model implements ReportableInterface
     {
         $history = static::recentUserMessagesForReport($this->user_id, $this->getKey());
 
-        $channel = $this->channel;
-        $room = $channel->room_id === null ? null : Room::find($channel->room_id);
-
-        return 'Reported in '.self::getChannelNameAndType($channel, $room).'\n\n'.$history;
+        return 'Reported in '.self::getChannelNameAndType($this->channel)."\n\n".$history;
     }
 
     public function trashed(): bool
@@ -201,8 +194,9 @@ class Message extends Model implements ReportableInterface
         return false;
     }
 
-    private static function getChannelNameAndType(Channel $channel, ?Room $room): string
+    private static function getChannelNameAndType(Channel $channel): string
     {
+        $room = $channel->room;
         $value = '';
 
         if ($channel->isPM()) {
