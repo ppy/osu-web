@@ -119,7 +119,7 @@ export class Header extends React.Component<Props> {
             <BeatmapsetDownloadButtons
               beatmapset={this.beatmapset}
               currentBeatmap={this.currentBeatmap}
-              mode='discussions'
+              modifiers='full'
             />
           </div>
         </div>

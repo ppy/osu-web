@@ -187,7 +187,7 @@ export default class Header extends React.Component<Props> {
             <BeatmapsetDownloadButtons
               beatmapset={this.controller.beatmapset}
               currentBeatmap={this.controller.currentBeatmap}
-              mode='info'
+              modifiers='beatmapset-header'
             />
 
             {!this.controller.beatmapset.is_scoreable && core.currentUser != null && core.currentUser.id !== this.controller.beatmapset.user_id &&

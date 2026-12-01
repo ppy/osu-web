@@ -20,14 +20,10 @@ interface DownloadButtonOptions {
 interface Props {
   beatmapset: BeatmapsetExtendedJson;
   currentBeatmap: BeatmapExtendedJson;
-  mode: 'discussions' | 'info';
+  modifiers: 'full' | 'beatmapset-header';
 }
 
 export default class BeatmapsetDownloadButtons extends React.PureComponent<Props> {
-  private get modifiers() {
-    return this.props.mode === 'discussions' ? 'full' : 'beatmapset-header';
-  }
-
   render() {
     return (
       <>
@@ -42,7 +38,7 @@ export default class BeatmapsetDownloadButtons extends React.PureComponent<Props
       <BigButton
         href={href}
         icon={icon}
-        modifiers={this.modifiers}
+        modifiers={this.props.modifiers}
         text={{
           bottom: bottomTextKey == null ? undefined : trans(`beatmapsets.show.details.download.${bottomTextKey}`),
           top: trans(`beatmapsets.show.details.download.${topTextKey}`),
@@ -91,7 +87,7 @@ export default class BeatmapsetDownloadButtons extends React.PureComponent<Props
       <BigButton
         extraClasses={['js-user-link']}
         icon='fas fa-lock'
-        modifiers={this.modifiers}
+        modifiers={this.props.modifiers}
         text={{
           bottom: trans('beatmapsets.show.details.login_required.bottom'),
           top: trans('beatmapsets.show.details.login_required.top'),
