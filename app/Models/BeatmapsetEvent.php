@@ -5,6 +5,7 @@
 
 namespace App\Models;
 
+use App\Libraries\BeatmapsetDiscussion\UserParam;
 use Carbon\Carbon;
 
 /**
@@ -75,14 +76,16 @@ class BeatmapsetEvent extends Model
             $beatmapsetId = $object->getKey();
         }
 
+        if (isset($discussionPostId)) {
+            $extraData['beatmap_discussion_post_id'] ??= $discussionPostId;
+        }
+
         return new static([
             'beatmapset_id' => $beatmapsetId,
+            'beatmapset_discussion_id' => $discussionId ?? null,
             'user_id' => isset($user) ? $user->getKey() : null,
             'type' => $type,
-            'comment' => array_merge([
-                'beatmap_discussion_id' => $discussionId ?? null,
-                'beatmap_discussion_post_id' => $discussionPostId ?? null,
-            ], $extraData),
+            'comment' => $extraData,
         ]);
     }
 
@@ -96,17 +99,7 @@ class BeatmapsetEvent extends Model
         $extraParams['is_kudosu_moderator'] ??= false;
         $extraParams['is_moderator'] ??= false;
 
-        if ($searchByUser) {
-            $params['user'] = $rawParams['user'];
-            $findAll = $extraParams['is_moderator'] || ($extraParams['current_user_id'] === $rawParams['user']);
-            $user = User::lookup($params['user'], null, $findAll);
-
-            if ($user === null) {
-                $query->none();
-            } else {
-                $query->where('user_id', '=', $user->getKey());
-            }
-        }
+        UserParam::apply($query, $rawParams, $extraParams, $params);
 
         if (present($rawParams['beatmapset_id'] ?? null)) {
             $params['beatmapset_id'] = $rawParams['beatmapset_id'];
@@ -318,7 +311,18 @@ class BeatmapsetEvent extends Model
 
     public function getCommentAttribute($value)
     {
-        return json_decode($value ?? '', true) ?? $value;
+        $json = json_decode($value ?? '', true);
+
+        if ($json === null) {
+            return $value;
+        }
+
+        $discussionId = $this->beatmapset_discussion_id;
+        if ($discussionId !== null) {
+            $json['beatmap_discussion_id'] = $discussionId;
+        }
+
+        return $json;
     }
 
     public function setCommentAttribute($value)
