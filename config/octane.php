@@ -1,6 +1,7 @@
 <?php
 
 use App\Listeners\OctaneResetLocalCache;
+use App\Listeners\OctaneSetErrorReporting;
 use App\Providers\AppServiceProvider;
 use Laravel\Octane\Contracts\OperationTerminated;
 use Laravel\Octane\Events\RequestHandled;
@@ -69,6 +70,7 @@ return [
         ],
 
         RequestReceived::class => [
+            OctaneSetErrorReporting::class,
             ...Octane::prepareApplicationForNextOperation(),
             ...Octane::prepareApplicationForNextRequest(),
             OctaneResetLocalCache::class,
