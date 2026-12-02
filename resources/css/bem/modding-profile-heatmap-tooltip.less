@@ -1,0 +1,32 @@
+// Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the GNU Affero General Public License v3.0.
+// See the LICENCE file in the repository root for full licence text.
+
+.modding-profile-heatmap-tooltip {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+
+  &__date {
+    color: hsl(var(--hsl-l1));
+    margin-top: 5px;
+    text-align: center;
+  }
+
+  &__label {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: center;
+  }
+
+  &__value {
+    font-weight: bold;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,29 @@
+// Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the GNU Affero General Public License v3.0.
+// See the LICENCE file in the repository root for full licence text.
+
+.modding-profile-heatmap-marker {
+  width: 6px;
+  height: $width;
+  border-radius: 10000px;
+  background-color: hsl(var(--hsl));
+
+  &--cell {
+    position: absolute;
+    bottom: 2px;
+    pointer-events: none;
+  }
+
+  &--nominations {
+    --hsl: var(--hsl-purple-1);
+    left: 2px;
+  }
+
+  &--posts {
+    --hsl: var(--hsl-lime-1);
+  }
+
+  &--ranks {
+    --hsl: var(--hsl-darkorange-1);
+    right: 2px;
+  }
+}

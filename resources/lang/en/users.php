@@ -577,6 +577,15 @@ return [
             'qualified_beatmapset_count' => 'Qualified Beatmaps',
             'ranked_beatmapset_count' => 'Ranked Beatmaps',
             'wip_beatmapset_count' => 'Work In Progress Beatmaps',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => 'Less',
+                'more' => 'More',
+                'nominations' => 'Nominations',
+                'posts' => 'Modding Activity',
+                'ranks' => 'Beatmap Ranks',
+                'title' => 'Activity Heatmap',
+            ],
         ],
     ],
 
