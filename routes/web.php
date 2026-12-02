@@ -537,6 +537,8 @@ Route::group(['as' => 'api.', 'prefix' => 'api', 'middleware' => ['api', Throttl
         });
         Route::resource('matches', 'LegacyMatchesController', ['only' => ['index', 'show']]);
 
+        Route::get('matchmaking-pools/{pool}/user-chart/{user}', 'MatchmakingPoolsController@userChart')->name('matchmaking-pools.user-chart');
+
         Route::resource('reports', 'ReportsController', ['only' => ['store']]);
 
         Route::group(['as' => 'rooms.', 'prefix' => 'rooms'], function () {
