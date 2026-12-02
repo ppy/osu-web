@@ -32,6 +32,7 @@ export default class Matchmaking extends React.PureComponent<Props> {
     return {
       first_placements: 0,
       is_rating_provisional: true,
+      placements_remaining: 10,
       plays: 0,
       pool: {
         active: true,
