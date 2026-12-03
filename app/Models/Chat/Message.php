@@ -62,7 +62,7 @@ class Message extends Model implements ReportableInterface
             ->limit(5)
             ->get()
             ->map(function ($m) {
-                $nameAndType = self::getChannelNameAndType($m->channel);
+                $nameAndType = $m->getChannelNameAndType();
                 return "**<t:{$m->timestamp->timestamp}:R>** {$nameAndType}:\n{$m->content}\n";
             })
             ->reverse()
@@ -186,7 +186,7 @@ class Message extends Model implements ReportableInterface
     {
         $history = static::recentUserMessagesForReport($this->user_id, $this->getKey());
 
-        return 'Reported in '.self::getChannelNameAndType($this->channel)."\n\n".$history;
+        return 'Reported in '.$this->getChannelNameAndType()."\n\n".$history;
     }
 
     public function trashed(): bool
@@ -194,8 +194,9 @@ class Message extends Model implements ReportableInterface
         return false;
     }
 
-    private static function getChannelNameAndType(Channel $channel): string
+    private function getChannelNameAndType(): string
     {
+        $channel = $this->channel;
         $room = $channel->room;
         $value = '';
 
