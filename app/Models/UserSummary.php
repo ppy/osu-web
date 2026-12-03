@@ -291,11 +291,13 @@ class UserSummary extends Model
             'acc' => 0,
             'combo' => 0,
             'combo_score_id' => 0,
+            'mods' => [],
             'pp' => 0,
             'pp_score_id' => 0,
             'score' => 0,
             'score_score_id' => 0,
         ];
+        $mods = [];
         foreach ($scores as $score) {
             if ($summary['combo'] < $score->max_combo) {
                 $summary['combo'] = $score->max_combo;
@@ -310,8 +312,24 @@ class UserSummary extends Model
                 $summary['pp_score_id'] = $score->getKey();
             }
             $summary['acc'] += $score->accuracy;
+            foreach ($score->data->mods as $mod) {
+                $mod = $mod->acronym;
+                if ($mod === 'CL') {
+                    continue;
+                }
+                $mods[$mod] = 1 + ($mods[$mod] ?? 0);
+            }
         }
         $summary['acc'] /= max(1, count($scores));
+        foreach ($mods as $mod => $count) {
+            if ($count < 10) {
+                unset($mods[$mod]);
+            }
+        }
+        arsort($mods);
+        foreach ($mods as $mod => $count) {
+            $summary['mods'][] = [$mod, $count];
+        }
 
         $summary['playcount'] = YearlyPlaycount::getPosition($this->year, $this->user_id);
 
