@@ -61,11 +61,14 @@ export interface Scores {
   acc: number;
   combo: number;
   combo_score_id: number;
+  mods: [string, number][];
   playcount: {
     playcount: number;
     pos: number;
     top_percent: number;
   };
+  plays_lazer: number;
+  plays_legacy: number;
   pp: number;
   pp_score_id: number;
   score: number;
