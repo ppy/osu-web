@@ -58,7 +58,7 @@ class Message extends Model implements ReportableInterface
             ->where('user_id', $userId)
             ->where('timestamp', '>', CarbonImmutable::now()->subDays(1))
             ->orderBy('timestamp', 'DESC')
-            ->with('channel.room')
+            ->with('channel.multiplayerRoom')
             ->limit(5)
             ->get()
             ->map(function ($m) {
@@ -197,7 +197,7 @@ class Message extends Model implements ReportableInterface
     private function getChannelNameAndType(): string
     {
         $channel = $this->channel;
-        $room = $channel->room;
+        $room = $channel->multiplayerRoom;
         $value = '';
 
         if ($channel->isPM()) {
