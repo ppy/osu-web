@@ -51,7 +51,15 @@ const pageTitles: Record<PageType, string> = {
   top_plays: 'Top plays',
 };
 
-const rankColours = ['#ffe599', '#bab9b8', '#fd9a68'];
+const rankColours = [
+  [0.78, 0.1, 91.31],
+  [0.78, 0, 0],
+  [0.78, 0.13, 46.87],
+].map(([l, c, h]) => `oklch(${l} ${c} ${h}) 23%, oklch(${l + 0.15} ${c} ${h}) 67%`);
+
+function formatPercent(value: number) {
+  return formatNumber(value, 0, { style: 'percent' });
+}
 
 function FavouriteMapper(props: { mapper: FavouriteMapper; user?: UserJson }) {
   const value = props.mapper.scores.score_count;
@@ -92,7 +100,7 @@ function Mappers(props: { beatmap: BeatmapForWrappedJson }) {
 function MostUsedMods({ mods }: { mods: [string, number][] }) {
   return (
     <div className='wrapped-most-mods'>
-      {mods.slice(0, 4).map(([mod, count]) => {
+      {mods.slice(0, 5).map(([mod, count]) => {
         const scoreMod = { acronym: mod };
         const modJson = modDetails(scoreMod);
 
@@ -101,7 +109,7 @@ function MostUsedMods({ mods }: { mods: [string, number][] }) {
             key={mod}
             className='wrapped-most-mods__item'
             data-tooltip-position='top center'
-            title={`${modJson.name} (${formatNumber(count)} times)`}
+            title={`${modJson.name} (${formatNumber(count)} plays)`}
           >
             <span className='u-contents u-hover-none'>
               <Mod mod={scoreMod} />
@@ -317,10 +325,9 @@ export default class WrappedShow extends React.Component<WrappedData> {
           />
           <div className='wrapped__background wrapped__background--gradient' />
           {this.renderHeader()}
-          {this.renderHeaderSummaryMobile()}
 
           <div className={classWithModifiers('wrapped__page-mark', { summary: this.isSummaryPage })}>
-            <span className='wrapped__page-number'>{this.selectedIndex}</span>
+            <span className='wrapped__page-number'>{this.selectedIndex === 0 ? '' : this.selectedIndex}</span>
             <span className='wrapped__page-title'>{this.pageTitle}</span>
           </div>
 
@@ -406,18 +413,17 @@ export default class WrappedShow extends React.Component<WrappedData> {
   private getPlaysOnValue() {
     const lazer = this.props.summary.scores.plays_lazer ?? 0;
     const legacy = this.props.summary.scores.plays_legacy ?? 0;
+    const lazerRatio = lazer / Math.max(lazer + legacy, 1);
+    const title = `${formatPercent(lazerRatio)} osu!lazer, ${formatPercent(1 - lazerRatio)} osu!stable`;
 
-    if (lazer === legacy) {
-      return 'lazer and stable';
-    }
-
-    const total = Math.max(lazer + legacy, 1);
-    const [client, count] = lazer > legacy
-      ? ['lazer', lazer]
-      : ['stable', legacy];
+    const client = lazerRatio > 0.4 && lazerRatio < 0.6
+      ? 'undecided!'
+      : lazer > legacy
+        ? 'osu!lazer'
+        : 'osu!stable';
 
     return (
-      <span title={formatNumber(count / total, 2, { style: 'percent' })}>
+      <span title={title}>
         {client}
       </span>
     );
@@ -503,7 +509,7 @@ export default class WrappedShow extends React.Component<WrappedData> {
 
   private renderDailyChallenge() {
     return (
-      <div className='wrapped__stats'>
+      <div className='wrapped__stats wrapped__stats--daily-challenge'>
         <WrappedStat modifiers='fancy' title='Cleared' value={this.props.summary.daily_challenge.cleared} />
         <WrappedStat modifiers='fancy' title='Top 10% Placements' value={this.props.summary.daily_challenge.top_10p} />
         <WrappedStat modifiers='fancy' title='Top 50% Placements' value={this.props.summary.daily_challenge.top_50p} />
@@ -520,11 +526,10 @@ export default class WrappedShow extends React.Component<WrappedData> {
     return (
       <div
         key={index}
-        className={classWithModifiers(
-          'wrapped__list-item',
-          ['beatmap', 'link'],
-          { selected: this.selectedListIndex === index },
-        )}
+        className={classWithModifiers('wrapped__list-item', ['beatmap', 'link'], {
+          featured: artist != null,
+          selected: this.selectedListIndex === index,
+        })}
         data-index={index}
         onClick={this.handleSelectListItem}
       >
@@ -659,60 +664,28 @@ export default class WrappedShow extends React.Component<WrappedData> {
     const summary = this.selectedPageType === 'summary';
     return (
       <div className={classWithModifiers('wrapped__header', { summary })}>
-        <div className='wrapped__user'>
+        <div className='wrapped__header-user'>
           <a
             className='wrapped__header-logo'
             href={route('home')}
           />
           <a
-            className='wrapped__user-avatar'
+            className='wrapped__header-user-avatar'
             href={this.userUrl}
             style={{ backgroundImage: urlPresence(this.user.avatar_url) }}
           />
-          {this.isSummaryPage && (
-            <span className='wrapped__user-flag'>
-              <FlagCountry country={this.user.country} modifiers='flat large' />
-            </span>
-          )}
+          <span className='wrapped__header-user-flag'>
+            <FlagCountry country={this.user.country} modifiers='flat' />
+          </span>
           <a
-            className={classWithModifiers('wrapped__username', { summary })}
+            className='wrapped__header-username'
             href={this.userUrl}
           >
             {this.user.username}
           </a>
         </div>
-        <img className='wrapped__logo' src='/images/wrapped/logo.svg' />
+        <img className='wrapped__header-wrapped-logo' src='/images/wrapped/logo.svg' />
       </div>
-    );
-  }
-
-  // version of the header just for mobile because it just has to be different
-  private renderHeaderSummaryMobile() {
-    if (this.selectedPageType !== 'summary') return null;
-
-    return (
-      <>
-        <div className={classWithModifiers('wrapped__header', 'summary-mobile')}>
-          <div className={classWithModifiers('wrapped__user', 'summary-mobile')}>
-            <a
-              className='wrapped__header-logo'
-              href={route('home')}
-            />
-            <a
-              className='wrapped__user-avatar'
-              href={this.userUrl}
-              style={{ backgroundImage: urlPresence(this.user.avatar_url) }}
-            />
-            <a
-              className={classWithModifiers('wrapped__username', 'summary-mobile')}
-              href={this.userUrl}
-            >
-              {this.user.username}
-            </a>
-          </div>
-          <img className='wrapped__summary-logo' src='/images/wrapped/wrapped-summary-logo.svg' />
-        </div>
-      </>
     );
   }
 
@@ -803,20 +776,20 @@ export default class WrappedShow extends React.Component<WrappedData> {
             value={summary.scores.pp}
           />
           <WrappedStat modifiers='fancy' title='Medals collected' value={summary.medals} />
-          <WrappedStat modifiers='fancy' skippable title='Replays watched by others' value={summary.replays} />
+          <WrappedStat modifiers='fancy' skippable title='Replay views' value={summary.replays} />
           <WrappedStat modifiers='fancy' skippable title='Daily challenge streak' value={summary.daily_challenge.highest_streak} />
-          {(this.props.summary.scores.plays_lazer > 0 || this.props.summary.scores.plays_legacy > 0) &&
+          {((this.props.summary.scores.plays_lazer ?? 0) > 0 || (this.props.summary.scores.plays_legacy ?? 0) > 0) &&
             <WrappedStat
               modifiers='fancy'
               title='Plays mostly on'
               value={this.getPlaysOnValue()}
             />
           }
-          {this.props.summary.scores.mods.length > 0 &&
+          {(this.props.summary.scores.mods ?? []).length > 0 &&
             <WrappedStat
               modifiers='fancy'
               title='Most used mods'
-              value={<MostUsedMods mods={this.props.summary.scores.mods} />}
+              value={<MostUsedMods mods={this.props.summary.scores.mods ?? []} />}
             />
           }
         </div>
@@ -826,7 +799,7 @@ export default class WrappedShow extends React.Component<WrappedData> {
               <FavouriteMapper key={value.mapper_id} mapper={value} user={this.users.get(value.mapper_id)} />,
             )}
           </WrappedStatItems>
-          <WrappedStatItems modifiers='fancy summary' title='Your top plays'>
+          <WrappedStatItems modifiers='fancy summary summary-plays' title='Your top plays'>
             {summary.top_plays.map((value) => <TopPlay key={value.id} beatmap={this.beatmaps.get(value.beatmap_id)} play={value} />)}
           </WrappedStatItems>
         </div>
@@ -905,14 +878,11 @@ export default class WrappedShow extends React.Component<WrappedData> {
             )}
             <div className='wrapped__stats wrapped__stats--dense'>
               <WrappedStat round title='pp' tooltip={formatNumber(selectedItem.pp ?? 0)} value={selectedItem.pp} />
-              <WrappedStat
-                title='Rank'
-                value={
-                  <div className='wrapped__stat-value-icon'>
-                    <div className={classWithModifiers('score-rank', selectedItem.rank)} />
-                  </div>
-                }
-              />
+              <WrappedStatItems title='Rank'>
+                <div className='wrapped__stat-value-icon'>
+                  <div className={classWithModifiers('score-rank', selectedItem.rank)} />
+                </div>
+              </WrappedStatItems>
               <WrappedStat title='Score' value={selectedItem.total_score} />
               <WrappedStat percent title='Accuracy' value={selectedItem.accuracy} />
               <WrappedStat title='Max Combo' value={selectedItem.max_combo} />
@@ -923,14 +893,11 @@ export default class WrappedShow extends React.Component<WrappedData> {
                   value={attr.value}
                 />
               ))}
-              <WrappedStat
-                title='Mods'
-                value={
-                  <div className='wrapped__stat-value-icon'>
-                    {selectedItem.mods.map((mod) => <Mod key={mod.acronym} mod={mod} />)}
-                  </div>
-                }
-              />
+              <WrappedStatItems title='Mods'>
+                <div className='wrapped__stat-value-icon'>
+                  {selectedItem.mods.map((mod) => <Mod key={mod.acronym} mod={mod} />)}
+                </div>
+              </WrappedStatItems>
             </div>
           </div>
         )}

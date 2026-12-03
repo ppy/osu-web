@@ -63,14 +63,14 @@ export interface Scores {
   acc: number;
   combo: number;
   combo_score_id: number;
-  mods: [string, number][];
+  mods?: [string, number][]; // 2026
   playcount: {
     playcount: number;
     pos: number;
     top_percent: number;
   };
-  plays_lazer: number;
-  plays_legacy: number;
+  plays_lazer?: number; // 2026
+  plays_legacy?: number; // 2026
   pp: number;
   pp_score_id: number;
   score: number;
@@ -86,5 +86,4 @@ interface Summary {
   replays: number;
   scores: Scores;
   top_plays: ScoreJson[];
-  user: UserJson;
 }

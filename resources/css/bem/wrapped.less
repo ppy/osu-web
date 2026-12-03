@@ -2,57 +2,59 @@
 // See the LICENCE file in the repository root for full licence text.
 
 .wrapped {
-  @_max-height: 1000px;
   @_transition: all ease-in-out 200ms;
+  @_value-base-colour: oklch(0.92 0.1 91.31);
+  @_value-base-colour-light: oklch(0.97 0.1 91.31);
+
   --bg-gradient: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 0.5),
     rgba(0, 0, 0, 0.9)
   );
 
-  // --content-left: 292px;
-  --content-left: 200px; // --page-gutter
-  --favourite-mapper-avatar-size: 60px;
-  --gap: 80px; // general flex/grid gap
-  --gap-mid: 40px;
-  --gap-inner: 20px; // gap inside elements
-  --header-height: 70px;
-
-  --list-item-height: 140px;
-  --list-item-width: 140px;
-  --list-item-selected-width: 140px;
-
-  --mark-offset: -100px;
-  --mark-opacity: 1;
-
-  --page-mark-height: 68px;
-  --page-mark-top: 100px;
-
-  --stat-title-size: 20px;
-  --stat-value-size: 52px;
-
-  @_value-base-colour: #ffe599;
-  --selected-gradient: linear-gradient(
-    235.9deg,
-    #fff2cd 23.33%,
-    @_value-base-colour 67.87%
+  --header-bar-bg: hsl(
+    var(--base-hue) var(--c-saturation-4) var(--c-lightness-4)
   );
 
-  --switcher-icon-border: 8px;
+  --content-left: 6px;
+  --gap: 48px; // general flex/grid gap
+  --gap-mid: 24px;
+  --gap-inner: 12px; // gap inside elements
+  --header-height: 40px;
+  --header-username-weight: normal;
+
+  --mark-offset: var(--content-left);
+  --mark-opacity: 1;
+
+  --page-mark-height: 40px;
+  --page-mark-top: 20px;
+
+  --stat-title-size: 14px;
+  --stat-value-size: 28px;
+
+  --selected-gradient: linear-gradient(
+    236deg,
+    @_value-base-colour-light 23%,
+    @_value-base-colour 67%
+  );
+  --selected-gradient-featured: linear-gradient(
+    236deg,
+    hsl(var(--hsl-pink-1)) 23%,
+    hsl(var(--hsl-pink-3)) 67%
+  );
+
+  --switcher-icon-border: 4px;
   --switcher-icon-height: 40px;
-  --switcher-icon-height-active: 80px;
-  --switcher-icon-width-active: 120px;
+  --switcher-icon-height-active: 60px;
+  --switcher-icon-width-active: 90px;
 
-  --summary-mobile-pos: none;
-
-  --text-title-size: 24px;
-  --text-regular-size: 20px;
+  --text-title-size: 16px;
+  --text-regular-size: 14px;
 
   // how far off the top the page header is
-  --top-summary: 40px;
+  --top-summary: 24px;
 
-  --avatar-padding: 5px;
-  --user-height: var(--header-height);
+  --avatar-padding: 3px;
 
   background-color: hsl(var(--hsl-pink-4));
   position: relative;
@@ -61,10 +63,18 @@
   // margin: 60px 0;
   height: 100%;
   width: 100%;
-  min-height: 600px;
-  // max-height: @_max-height;
+  min-height: 360px;
   display: flex;
   flex-direction: column;
+
+  @media @desktop {
+    --content-left: 120px; // --page-gutter
+    --header-height: 50px;
+    --mark-offset: -60px;
+    --page-mark-top: 60px;
+    --stat-title-size: 16px;
+    --stat-value-size: 30px;
+  }
 
   &--favourite_mappers {
     --bg-filter: blur(8px);
@@ -75,50 +85,21 @@
   }
 
   &--summary {
-    --avatar-padding: 8px;
     --bg-gradient: linear-gradient(
       to bottom,
       rgba(0, 0, 0, 0.7),
       rgba(0, 0, 0, 0.9)
     );
 
-    --header-height: 115px;
-    --mark-offset: -300px;
+    --mark-offset: -180px;
     --mark-opacity: 0;
     --page-mark-top: 0;
-  }
 
-  @media @mobile {
-    --avatar-padding: 5px;
-    --content-left: 10px;
-    --gap: 40px;
-    --header-height: 70px;
-    --mark-offset: var(--content-left);
-  }
-
-  @media @narrow {
-    --avatar-padding: 0px;
-    --favourite-mapper-avatar-size: 42px;
-    --gap-mid: 20px;
-    --stat-title-size: 16px;
-    --stat-value-size: 40px;
-    --summary-mobile-pos: flex;
-    --switcher-icon-border: 2px;
-    --switcher-icon-width-active: 60px;
-    --switcher-icon-height-active: 40px;
-    --switcher-icon-height: 40px;
-
-    --text-title-size: 16px;
-    --text-regular-size: 16px;
-    --user-height: 32px;
-    margin-top: 10px;
-    margin-bottom: 0;
-  }
-
-  &__save {
-    // button for testing
-    position: fixed;
-    bottom: 0;
+    @media @desktop {
+      --avatar-padding: 4px;
+      --header-height: 70px;
+      --header-username-weight: bold;
+    }
   }
 
   &__background {
@@ -152,7 +133,7 @@
   }
 
   &__content {
-    --content-padding-right: 20px;
+    --content-padding-right: 12px;
     display: grid;
     gap: var(--gap-inner);
     width: 100%;
@@ -167,56 +148,31 @@
       grid-template-rows: auto auto;
       gap: var(--gap-mid);
     }
-
-    @media @narrow {
-      padding-right: var(--content-left);
-      --content-padding-right: var(--content-left);
-    }
   }
 
   &__difficulty-badge {
-    height: var(--text-regular-size);
+    height: 1em;
   }
 
   &__header {
     position: relative;
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 6px;
     align-items: center;
     justify-content: space-between;
-    padding: 0 var(--content-left);
-
-    // height: var(--header-height);
+    padding: calc(var(--header-height) / 2) var(--content-left)
+      calc(var(--header-height) / 2);
     width: 100%;
-    margin-top: calc(var(--header-height) / 2);
-
     transition: @_transition;
-
-    @media @narrow {
-      flex-direction: row-reverse;
-      margin-top: 0;
-    }
-
-    &--summary {
-      @media @narrow {
-        display: none;
-      }
-    }
-
-    &--summary-mobile {
-      margin-bottom: var(--gap);
-      flex-direction: column;
-      align-items: flex-start;
-      display: var(--summary-mobile-pos);
-    }
   }
 
   &__header-logo {
-    aspect-ratio: 1;
-    height: calc(var(--user-height) - 2 * var(--avatar-padding));
-    transform: scale(1.1); // removes backgrond padding
     --bg-opacity: 0;
+    aspect-ratio: 1;
+    height: calc(var(--header-height) - 2 * var(--avatar-padding));
+    transform: scale(1.1); // removes backgrond padding
+    transition: @_transition;
 
     &::after {
       .full-size();
@@ -239,47 +195,86 @@
     }
   }
 
+  &__header-wrapped-logo {
+    position: relative;
+    height: var(--header-height);
+    margin-left: auto;
+    transition: @_transition;
+  }
+
+  &__header-user {
+    position: relative;
+    background: rgba(0, 0, 0, 0.3);
+    height: var(--header-height);
+    border-radius: 10000px;
+    padding: 0 calc(var(--header-height) / 3) 0 var(--avatar-padding);
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    font-size: calc(var(--header-height) * 0.3);
+
+    transition: @_transition;
+  }
+
+  &__header-user-avatar {
+    .circle(calc(var(--header-height) - 2 * var(--avatar-padding)));
+
+    background-color: #333;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: block;
+
+    transition: @_transition;
+  }
+
+  &__header-user-flag {
+    font-size: 2em;
+  }
+
+  &__header-username {
+    .link-white();
+    font-weight: var(--header-username-weight);
+    font-size: max(inherit, 14px);
+    transition: @_transition;
+  }
+
   &__list {
     display: flex;
     flex-direction: row;
-    gap: 6px;
+    gap: 4px;
     padding-left: var(--content-left);
     padding-right: var(--gap);
-
-    @media @narrow {
-      gap: 4px;
-    }
   }
 
   &__list-container {
     .own-layer();
     .fancy-scrollbar();
     position: relative;
-    padding: 4px 4px 40px 4px; // additional space for selected, values are negative of inset.
+    // additional space for selected, values are negative of inset with padding for scrollbar.
+    padding: 2px 2px 16px 2px;
     margin-left: calc(-1 * var(--content-left));
     margin-right: calc(-1 * var(--content-padding-right));
     overflow-x: scroll;
-
-    @media @narrow {
-      padding: 2px 2px 20px 2px;
-    }
   }
 
   &__list-details-title {
     display: flex;
     position: relative;
     margin-bottom: var(--gap-mid);
+    --mobile-margin-top: 4px;
 
     &--centred {
       align-items: center;
+      --mobile-margin-top: 0;
     }
   }
 
   &__list-item {
-    --border-radius: 20px; // also sets on beatmap-cover
-    --list-item-height: 140px;
-    --list-item-width: 140px;
-    --list-item-selected-width: 140px;
+    --border-radius: 6px;
+    --list-item-height: 48px;
+    --list-item-width: 48px;
+    --list-item-selected-width: var(--list-item-width);
 
     position: relative;
     flex: none;
@@ -289,14 +284,22 @@
     width: var(--list-item-width);
     box-shadow:
       0 2px 4px 0 rgba(0, 0, 0, 0.25),
-      0 8px 16px 0 rgba(0, 0, 0, 0.25);
+      0 4px 8px 0 rgba(0, 0, 0, 0.25);
+
+    @media @narrow-up {
+      --border-radius: 12px; // also sets on beatmap-cover
+      --list-item-height: 96px;
+      --list-item-width: 96px;
+    }
 
     &--beatmap {
-      --list-item-selected-width: 280px;
-
-      @media @narrow {
-        --list-item-selected-width: 140px;
+      @media @narrow-up {
+        --list-item-selected-width: calc(var(--list-item-width) * 2);
       }
+    }
+
+    &--featured {
+      --selected-gradient: var(--selected-gradient-featured);
     }
 
     &--link {
@@ -309,7 +312,7 @@
       &::before {
         content: "";
         position: absolute;
-        inset: -4px -4px -20px -4px;
+        inset: -2px -2px -10px -2px;
         background: var(--selected-gradient);
         filter: blur(0);
         transform: translate3d(0, 0, -1px);
@@ -317,34 +320,20 @@
         pointer-events: none;
         box-shadow:
           0 2px 4px 0 rgba(0, 0, 0, 0.25),
-          0 8px 16px 0 rgba(0, 0, 0, 0.25);
-
-        @media @narrow {
-          inset: -2px -2px -10px -2px;
-          box-shadow:
-            0 1px 2px 0 rgba(0, 0, 0, 0.25),
-            0 4px 8px 0 rgba(0, 0, 0, 0.25);
-        }
+          0 4px 8px 0 rgba(0, 0, 0, 0.25);
       }
 
       width: var(--list-item-selected-width);
     }
 
-    @media @narrow {
-      --border-radius: 10px;
-      --list-item-height: 80px;
-      --list-item-width: 80px;
-      --list-item-selected-width: 80px;
-    }
-
     &--summary-beatmap {
-      --list-item-height: 60px;
-      --list-item-width: 260px;
+      --border-radius: 10px;
+      --list-item-height: 40px;
+      // based on cover image dimension
+      --list-item-width: calc(400 / 140 * var(--list-item-height));
 
-      @media @narrow {
-        --border-radius: 8px;
-        --list-item-height: 42px;
-        --list-item-width: 140px;
+      @media @narrow-up {
+        --list-item-height: 48px;
       }
     }
   }
@@ -357,7 +346,13 @@
     flex-direction: column;
     margin-top: var(--page-mark-top);
     margin-left: var(--mark-offset);
-    margin-bottom: 10px; // compensate for missing thingy
+    margin-bottom: 6px; // compensate for missing thingy
+
+    @media @narrow-up {
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+    }
 
     @media @desktop {
       margin-bottom: 0;
@@ -368,21 +363,15 @@
       background-position: center;
       background-image: url("~@images/wrapped/thing.svg");
       // scale svg down a bit to have more space in the middle of the page.
-      width: 286px;
-      height: 68px;
-      // width: calc(var(--page-gutter) - 20px);
-      // height: var(--page-mark-height);
-    }
-
-    @media @narrow-up {
-      flex-direction: row;
-      align-items: center;
-      gap: 10px;
+      width: 170px;
+      height: 40px;
     }
 
     &--summary {
-      @media @narrow {
-        display: none;
+      display: none;
+
+      @media @narrow-up {
+        display: flex;
       }
     }
   }
@@ -390,11 +379,11 @@
   &__page-number {
     .center-content();
     .default-text-shadow();
-    font-size: 24px;
+    font-size: 14px;
     font-weight: bold;
     // 50px so the circle in mobile is the "correct" size.
-    width: 50px;
-    height: 50px;
+    width: 30px;
+    height: 30px;
     flex: none; // prevent squashing when things go wrong.
     position: relative;
     background-size: contain;
@@ -405,8 +394,8 @@
     @media @desktop {
       position: absolute;
       // the positioning is magic.
-      left: 227px;
-      bottom: 10px;
+      left: 134px;
+      bottom: 6px;
       background-image: none;
     }
   }
@@ -414,18 +403,15 @@
   &__page-title {
     .default-text-shadow();
     position: relative;
-    font-size: 52px;
+    font-size: 30px;
     font-weight: bold;
 
     @media @desktop {
+      .center-content();
       // attempt to vertically align with page number
       position: absolute;
-      top: -3px;
-      left: calc(var(--content-left) + 100px);
-    }
-
-    @media @desktop {
-      .center-content();
+      top: -2px;
+      left: calc(var(--content-left) + 60px);
       white-space: nowrap; // no idea
     }
   }
@@ -435,15 +421,22 @@
     .link-white();
     display: flex;
     gap: var(--gap-inner);
+
+    .link-hover({
+      text-decoration: none;
+      --title-text-decoration: underline;
+    });
   }
 
   &__favourite-mapper-avatar {
-    width: var(--favourite-mapper-avatar-size);
+    width: 36px;
   }
 
   &__share-label {
-    @media @mobile {
-      display: none;
+    display: none;
+
+    @media @desktop {
+      display: initial;
     }
   }
 
@@ -457,6 +450,7 @@
   &__summary-list-item-title {
     font-size: var(--text-title-size);
     font-weight: bold;
+    text-decoration: var(--title-text-decoration);
   }
 
   &__summary-list-item-value {
@@ -483,18 +477,24 @@
   }
 
   &__stats {
+    --column-width: 180px;
     display: grid;
-    // just making the total width + gap 320px
-    // 300px should be enough to fit the largest numbers currently...
-    grid-template-columns: repeat(auto-fill, 300px);
+    // just making the total width + gap 192px
+    // 18px should be enough to fit the largest numbers currently...
+    grid-template-columns: repeat(auto-fill, minmax(var(--column-width), 1fr));
     gap: var(--gap-inner);
 
+    &--daily-challenge {
+      --column-width: 200px;
+    }
+
     &--dense {
-      grid-template-columns: repeat(auto-fill, 250px);
+      --column-width: 150px;
     }
   }
 
   &__stat-items {
+    --item-width: 130px;
     display: flex;
     flex-direction: column;
     gap: var(--gap-inner);
@@ -503,14 +503,13 @@
 
     &--summary {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(var(--item-width), 1fr));
 
-      @media @narrow {
-        // I hope no screens are this small but 300px is too small to fit other things already.
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      }
+      gap: 6px var(--gap-inner);
+    }
 
-      gap: 10px var(--gap-inner);
+    &--summary-plays {
+      --item-width: 260px;
     }
   }
 
@@ -523,15 +522,12 @@
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
 
     &--fancy {
-      font-size: calc(var(--stat-title-size) * 1.2);
-      @media @narrow-up {
-        color: #000;
-        padding: 8px 16px;
-        width: fit-content; // don't stretch background fill
-        border-radius: 100px;
-        background: var(--selected-gradient), #d9d9d9;
-        filter: none;
-      }
+      font-size: calc(var(--stat-title-size) * 1.1);
+      color: #000;
+      padding: 4px 12px;
+      width: fit-content; // don't stretch background fill
+      background: var(--selected-gradient), #d9d9d9;
+      filter: none;
     }
   }
 
@@ -546,10 +542,6 @@
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
 
     &--fancy {
-      @media @narrow-up {
-        margin-left: 16px; // match the left padding on stat-title
-      }
-
       .link-hover({
         color: #fff;
       });
@@ -557,10 +549,12 @@
   }
 
   &__stat-value-icon {
-    display: flex;
-    margin-top: 0.4em;
-    font-size: 0.8em;
     --mod-height: 1em;
+    margin-top: -0.1em;
+    display: flex;
+    font-size: calc(var(--stat-value-size) * 0.8);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+    gap: 2px;
   }
 
   &__stat-value-link {
@@ -573,12 +567,12 @@
 
   &__text {
     color: #fff;
-    font-size: 32px;
+    font-size: 18px;
     font-weight: bold;
     overflow-wrap: anywhere;
 
     &--artist {
-      font-size: 20px;
+      font-size: 14px;
       font-weight: normal;
     }
 
@@ -588,9 +582,10 @@
 
     &--bottom {
       display: flex;
-      gap: 5px;
-      font-size: 14px;
+      gap: 3px;
+      font-size: 16px;
       font-weight: normal;
+      margin-top: 2px;
     }
 
     &--container {
@@ -606,11 +601,12 @@
     }
 
     &--top {
-      font-size: 24px;
+      font-size: 18px;
+      display: flex;
+      flex-direction: column;
 
-      @media @narrow {
-        display: flex;
-        flex-direction: column;
+      @media @desktop {
+        display: block;
       }
     }
   }
@@ -620,56 +616,50 @@
     .center-content();
     position: relative;
     flex: none;
-    width: 100px;
-    height: 48px;
-    margin-right: 20px;
-    margin-left: -$width - $margin-right;
-    border-radius: 100px;
+    border-radius: 10000px;
+    background: linear-gradient(236deg, var(--rank-colour));
     color: #000;
-    background: linear-gradient(
-      235.9deg,
-      #fff 23.33%,
-      var(--rank-colour) 67.87%
-    );
-    font-size: 40px;
     font-weight: bold;
 
-    @media @mobile {
-      margin-left: 0;
-      margin-right: 10px;
-    }
+    width: 2.5em;
+    height: 1.17em;
+    margin-right: 0.5em;
+    font-size: 12px;
+    margin-top: var(--mobile-margin-top);
 
-    @media @narrow {
-      font-size: 20px;
-      width: 50px;
-      height: 24px;
+    @media @desktop {
+      font-size: 24px;
+      margin-top: 0;
+      margin-left: -$width - $margin-right;
     }
   }
 
   &__switcher {
+    --bg-height: calc(
+      (var(--switcher-icon-height-active) - var(--padding-bottom)) / 2
+    );
+    --padding-bottom: 12px;
     .own-layer();
     position: fixed;
     bottom: 0;
     width: 100%;
     display: flex;
-    gap: 20px;
+    gap: 6px;
     align-items: center;
     justify-content: center;
 
     height: var(--switcher-icon-height-active);
-    padding-bottom: 20px;
+    padding-bottom: var(--padding-bottom);
     // fake half bar
-    background: linear-gradient(
+    background-image: linear-gradient(
       to bottom,
-      transparent 0%,
-      rgba(0, 0, 0, 0.5) 38%,
-      hsl(var(--hsl-pink-4)) 38%,
-      hsl(var(--hsl-pink-4)) 100%
+      transparent calc(var(--bg-height) - 6px),
+      rgba(0, 0, 0, 0.5) var(--bg-height),
+      var(--header-bar-bg) var(--bg-height)
     );
 
-    @media @narrow {
-      gap: 6px;
-      padding-bottom: 10px;
+    @media @narrow-up {
+      gap: 12px;
     }
   }
 
@@ -695,11 +685,10 @@
       .link-plain();
       background: hsl(var(--hsl-b5));
       width: auto;
-      padding-left: 15px;
-      padding-right: 15px;
+      padding: 0 9px;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 3px;
       color: hsl(var(--hsl-c1));
       filter: none;
       font-size: 0.8em;
@@ -718,29 +707,36 @@
     .link-white();
     display: flex;
     flex-direction: row;
-    gap: 20px;
+    gap: 6px;
 
-    @media @narrow {
-      gap: 10px;
+    @media @narrow-up {
+      gap: 12px;
     }
+
+    .link-hover({
+      text-decoration: none;
+      --title-text-decoration: underline;
+    });
   }
 
   &__top-stats {
+    --column-width: 120px;
     position: relative;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--column-width), 1fr));
     gap: var(--gap-inner) var(--gap);
     padding-bottom: var(--gap-mid);
 
     @media @narrow-up {
+      --column-width: 180px;
       &::after {
         content: "";
         position: absolute;
-        height: 4px;
+        height: 2px;
         bottom: 0;
         left: calc(-1 * var(--content-left));
         right: calc(-1 * var(--content-padding-right));
-        background: #ff99c7;
+        background: hsl(var(--hsl-h1));
       }
     }
   }
@@ -752,70 +748,6 @@
 
     @media @narrow {
       flex-direction: column;
-    }
-  }
-
-  &__logo {
-    height: 70px;
-    margin-left: auto;
-
-    // needs to be smaller for narrower screens or it might clip into username
-    @media @narrow {
-      height: 50px;
-      margin-left: 0;
-    }
-  }
-
-  &__user {
-    background: rgba(0, 0, 0, 0.3);
-    height: var(--user-height);
-    border-radius: var(--user-height);
-    padding: 0 calc(var(--user-height) / 3) 0 var(--avatar-padding);
-    display: flex;
-    gap: 15px;
-    align-items: center;
-
-    transition: @_transition;
-
-    @media @narrow {
-      flex-direction: row-reverse;
-      padding: 0 var(--avatar-padding) 0 calc(var(--user-height) / 3);
-    }
-
-    // over JUST for 1 page on mobile
-    &--summary-mobile {
-      --user-height: 42px;
-      display: inline-flex;
-      flex-direction: row;
-      padding: 0 calc(var(--user-height) / 3) 0 var(--avatar-padding);
-    }
-  }
-
-  &__user-avatar {
-    .circle(calc(var(--user-height) - 2 * var(--avatar-padding)));
-
-    background-color: #333;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    display: block;
-
-    transition: @_transition;
-  }
-
-  &__user-flag {
-    @media @narrow {
-      display: none;
-    }
-  }
-
-  &__username {
-    .link-white();
-    &--summary {
-      @media @narrow-up {
-        font-size: 32px;
-        font-weight: bold;
-      }
     }
   }
 }
