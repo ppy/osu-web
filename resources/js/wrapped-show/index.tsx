@@ -40,7 +40,7 @@ const pageTypeMapping = {
 
 type DisplayType = 'beatmaps' | 'mappers' | 'plain' | 'summary';
 type PageType = keyof typeof pageTypeMapping;
-const listTypes = new Set<DisplayType>(['beatmaps', 'mappers']) as Set<unknown>;
+const listTypes: Set<DisplayType> = new Set(['beatmaps', 'mappers']);
 
 const pageTitles: Record<PageType, string> = {
   daily_challenge: 'Daily challenges',
