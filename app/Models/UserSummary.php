@@ -292,6 +292,8 @@ class UserSummary extends Model
             'combo' => 0,
             'combo_score_id' => 0,
             'mods' => [],
+            'plays_lazer' => 0,
+            'plays_legacy' => 0,
             'pp' => 0,
             'pp_score_id' => 0,
             'score' => 0,
@@ -319,6 +321,7 @@ class UserSummary extends Model
                 }
                 $mods[$mod] = 1 + ($mods[$mod] ?? 0);
             }
+            $summary[$score->isLegacy() ? 'plays_legacy' : 'plays_lazer']++;
         }
         $summary['acc'] /= max(1, count($scores));
         foreach ($mods as $mod => $count) {
