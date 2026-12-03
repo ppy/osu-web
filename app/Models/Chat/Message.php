@@ -61,10 +61,7 @@ class Message extends Model implements ReportableInterface
             ->with('channel.multiplayerRoom')
             ->limit(5)
             ->get()
-            ->map(function ($m) {
-                $nameAndType = $m->getChannelNameAndType();
-                return "**<t:{$m->timestamp->timestamp}:R>** {$nameAndType}:\n{$m->content}\n";
-            })
+            ->map(fn ($m) => "**<t:{$m->timestamp->timestamp}:R>** {$m->getChannelNameAndType()}:\n{$m->content}\n")
             ->reverse()
             ->join("\n");
     }
@@ -186,12 +183,20 @@ class Message extends Model implements ReportableInterface
     {
         $history = static::recentUserMessagesForReport($this->user_id, $this->getKey());
 
-        return 'Reported in '.$this->getChannelNameAndType()."\n\n".$history;
+        return "Reported in: {$this->getChannelNameAndType()}\n\n{$history}";
     }
 
     public function trashed(): bool
     {
         return false;
+    }
+
+    protected function newReportableExtraParams(): array
+    {
+        return [
+            'reason' => 'Spam',
+            'user_id' => $this->user_id,
+        ];
     }
 
     private function getChannelNameAndType(): string
@@ -206,9 +211,9 @@ class Message extends Model implements ReportableInterface
             // that is already communicated somewhere else in the embed (including but not limited
             // to the room type handled below this if-else block), therefore we're not including them.
         } elseif ($room !== null && !$room->isMatchmaking() && $room->category !== Room::DAILY_CHALLENGE_CATEGORY) {
-            $value .= $room->name.' [**'.$channel->name.'**]';
+            $value .= "{$room->name} [**{$channel->name}**]";
         } else {
-            $value .= '**'.$channel->name.'**';
+            $value .= "**{$channel->name}**";
         }
 
         if (!$channel->isPM()) {
@@ -216,13 +221,5 @@ class Message extends Model implements ReportableInterface
         }
 
         return $value;
-    }
-
-    protected function newReportableExtraParams(): array
-    {
-        return [
-            'reason' => 'Spam',
-            'user_id' => $this->user_id,
-        ];
     }
 }
