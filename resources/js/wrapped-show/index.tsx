@@ -23,7 +23,7 @@ import { formatNumber, htmlElementOrNull } from 'utils/html';
 import { trans, transArray } from 'utils/lang';
 import { mapBy } from 'utils/map';
 import { getInt } from 'utils/math';
-import { calculateStatisticsFor } from 'utils/score-helper';
+import { calculateStatisticsFor, modDetails } from 'utils/score-helper';
 import { switchNever } from 'utils/switch-never';
 import WrappedData, { BeatmapForWrappedJson, FavouriteMapper } from './data';
 
@@ -86,6 +86,30 @@ function Mappers(props: { beatmap: BeatmapForWrappedJson }) {
       }}
       pattern={trans(`beatmapsets.show.details.${translationKey}`)}
     />
+  );
+}
+
+function MostUsedMods({ mods }: { mods: [string, number][] }) {
+  return (
+    <div className='wrapped-most-mods'>
+      {mods.slice(0, 4).map(([mod, count]) => {
+        const scoreMod = { acronym: mod };
+        const modJson = modDetails(scoreMod);
+
+        return (
+          <span
+            key={mod}
+            className='wrapped-most-mods__item'
+            data-tooltip-position='top center'
+            title={`${modJson.name} (${formatNumber(count)} times)`}
+          >
+            <span className='u-contents u-hover-none'>
+              <Mod mod={scoreMod} />
+            </span>
+          </span>
+        );
+      })}
+    </div>
   );
 }
 
@@ -365,6 +389,26 @@ export default class WrappedShow extends React.Component<WrappedData> {
 
   private fallbackBackground(offset?: number) {
     return `/images/backgrounds/placeholders/${(this.user.id + (offset ?? 0)) % 6}.jpg`;
+  }
+
+  private getPlaysOnValue() {
+    const lazer = this.props.summary.scores.plays_lazer ?? 0;
+    const legacy = this.props.summary.scores.plays_legacy ?? 0;
+
+    if (lazer === legacy) {
+      return 'lazer and stable';
+    }
+
+    const total = Math.max(lazer + legacy, 1);
+    const [client, count] = lazer > legacy
+      ? ['lazer', lazer]
+      : ['stable', legacy];
+
+    return (
+      <span title={formatNumber(count / total, 2, { style: 'percent' })}>
+        {client}
+      </span>
+    );
   }
 
   @action
@@ -724,6 +768,20 @@ export default class WrappedShow extends React.Component<WrappedData> {
           <WrappedStat modifiers='fancy' title='Medals collected' value={summary.medals} />
           <WrappedStat modifiers='fancy' skippable title='Replays watched by others' value={summary.replays} />
           <WrappedStat modifiers='fancy' skippable title='Daily challenge streak' value={summary.daily_challenge.highest_streak} />
+          {(this.props.summary.scores.plays_lazer > 0 || this.props.summary.scores.plays_legacy > 0) &&
+            <WrappedStat
+              modifiers='fancy'
+              title='Plays mostly on'
+              value={this.getPlaysOnValue()}
+            />
+          }
+          {this.props.summary.scores.mods.length > 0 &&
+            <WrappedStat
+              modifiers='fancy'
+              title='Most used mods'
+              value={<MostUsedMods mods={this.props.summary.scores.mods} />}
+            />
+          }
         </div>
         <div className='wrapped__bottom-stats'>
           <WrappedStatItems modifiers='fancy summary' title='Your favourite mappers'>
