@@ -202,9 +202,9 @@ export default class BeatmapsetPanel extends React.Component<Props> {
   }
 
   private get nominations() {
-    let current = 0;
-    let countMainRuleset = 0;
-    let countNonMainRuleset = 0;
+    let current: number;
+    let countMainRuleset: number;
+    let countNonMainRuleset: number;
 
     if (this.props.beatmapset.nominations_summary != null) {
       const summary = this.props.beatmapset.nominations_summary;

@@ -122,7 +122,7 @@ $.widget('toc.tocify', {
   // ------------------
   //      Generates the hash value that will be used to refer to each item.
   _generateHashValue(arr, self, index) {
-    var hashValue = '';
+    var hashValue;
     var hashGeneratorOption = this.options.hashGenerator;
 
     if (hashGeneratorOption === 'pretty') {
