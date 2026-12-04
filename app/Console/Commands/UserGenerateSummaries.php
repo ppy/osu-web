@@ -9,7 +9,7 @@ namespace App\Console\Commands;
 
 use App\Models\UserMonthlyPlaycount;
 use App\Models\UserSummary;
-use Carbon\CarbonImmutable;
+use App\Models\YearlyPlaycount;
 use Illuminate\Console\Command;
 
 class UserGenerateSummaries extends Command
@@ -70,11 +70,7 @@ class UserGenerateSummaries extends Command
     {
         if (\LaravelRedis::exists(static::QUEUE_KEY) === 0) {
             $this->info('Generating user list: getting user ids');
-            $startTime = CarbonImmutable::now()->setYear($GLOBALS['cfg']['osu']['user']['wrapped_year'])->startOfYear();
-            $timeRange = array_map(
-                fn ($t) => $t->format('ym'),
-                [$startTime, $startTime->endOfYear()],
-            );
+            $timeRange = YearlyPlaycount::makeRange($GLOBALS['cfg']['osu']['user']['wrapped_year']);
             $userIds = UserMonthlyPlaycount
                 ::distinct('user_id')
                 ->whereBetween('year_month', $timeRange)

@@ -52,7 +52,7 @@ class YearlyPlaycount extends Model
             EOS, static::makeRange($year));
     }
 
-    private static function makeRange(int $year): array
+    public static function makeRange(int $year): array
     {
         $year = (int) substr((string) $year, 2, 2);
         $startYear = $year - 1;
