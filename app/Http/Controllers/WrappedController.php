@@ -7,10 +7,12 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Models\Artist;
 use App\Models\Beatmap;
 use App\Models\Solo\Score;
 use App\Models\User;
 use App\Models\UserSummary;
+use App\Transformers\ArtistTransformer;
 use App\Transformers\BeatmapCompactTransformer;
 use App\Transformers\ScoreTransformer;
 use App\Transformers\UserCompactTransformer;
@@ -59,7 +61,16 @@ class WrappedController extends Controller
             new ScoreTransformer(false),
         );
 
+        $artistIds = array_reject_null(array_map(
+            fn ($entry) => $entry['artist']['id'],
+            $data['favourite_artists'],
+        ));
+
         $json = [
+            'related_artists' => json_collection(
+                Artist::whereKey($artistIds)->get(),
+                new ArtistTransformer(),
+            ),
             'related_users' => json_collection(
                 User::with(UserCompactTransformer::CARD_INCLUDES_PRELOAD)->find($summary->relatedUserIds()),
                 new UserCompactTransformer(),

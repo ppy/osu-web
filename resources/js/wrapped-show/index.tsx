@@ -25,7 +25,7 @@ import { mapBy } from 'utils/map';
 import { getInt } from 'utils/math';
 import { calculateStatisticsFor, modDetails } from 'utils/score-helper';
 import { switchNever } from 'utils/switch-never';
-import WrappedData, { BeatmapForWrappedJson, FavouriteMapper } from './data';
+import WrappedData, { BeatmapForWrappedJson, FavouriteArtist, FavouriteMapper } from './data';
 
 /* eslint-disable sort-keys */
 const pageTypeMapping = {
@@ -194,6 +194,7 @@ function WrappedStatItems(props: { children?: React.ReactNode; modifiers?: Modif
 
 @observer
 export default class WrappedShow extends React.Component<WrappedData> {
+  private readonly artists = mapBy(this.props.related_artists, 'id');
   private readonly availablePages: PageType[];
   @observable private backgroundLoaded = false;
   private backgroundPrevious?: string;
@@ -348,10 +349,21 @@ export default class WrappedShow extends React.Component<WrappedData> {
       case 'mapping':
         return this.fallbackBackground(2);
       case 'favourite_artists': {
-        const beatmap = index == null
-          ? this.beatmaps.get(this.selectedFavouriteArtist.scores.score_best_beatmap_id)
-          : this.beatmaps.get(this.props.summary.favourite_artists[index]?.scores.score_best_beatmap_id);
-        return beatmap?.beatmapset?.covers.cover ?? this.fallbackBackground(3);
+        const item = index == null
+          ? this.selectedFavouriteArtist
+          : this.props.summary.favourite_artists[index];
+
+        let ret: string | undefined;
+
+        if (item != null) {
+          const artist = item.artist.id == null
+            ? undefined
+            : this.artists.get(item.artist.id);
+
+          ret = artist?.header_url
+            ?? this.beatmaps.get(item.scores.score_best_beatmap_id)?.beatmapset?.covers.cover;
+        }
+        return ret ?? this.fallbackBackground(3);
       }
       case 'favourite_mappers': {
         const user = index == null
@@ -500,39 +512,64 @@ export default class WrappedShow extends React.Component<WrappedData> {
     );
   }
 
+  private readonly renderFavouriteArtistListItem = (item: FavouriteArtist, index: number) => {
+    const artist = item.artist.id == null
+      ? undefined
+      : this.artists.get(item.artist.id);
+
+    return (
+      <div
+        key={index}
+        className={classWithModifiers(
+          'wrapped__list-item',
+          ['beatmap', 'link'],
+          { selected: this.selectedListIndex === index },
+        )}
+        data-index={index}
+        onClick={this.handleSelectListItem}
+      >
+        {artist == null
+          ? <BeatmapsetCover
+            beatmapset={this.beatmaps.get(item.scores.score_best_beatmap_id)?.beatmapset}
+            modifiers='full'
+            size='card'
+          />
+          : <UserAvatar modifiers='wrapped' user={{ avatar_url: artist.cover_url }} />
+        }
+      </div>
+    );
+  };
+
   private renderFavouriteArtists() {
     const selectedItem = this.selectedFavouriteArtist;
     const selectedBeatmap = this.beatmaps.get(selectedItem.scores.score_best_beatmap_id);
+    const selectedArtist = selectedItem.artist.id == null
+      ? undefined
+      : this.artists.get(selectedItem.artist.id);
+
+    const selectedLink = selectedArtist == null
+      ? route('beatmaps.show', { beatmap: selectedItem.scores.score_best_beatmap_id })
+      : route('artists.show', { artist: selectedArtist.id });
 
     return (
       <>
         <div className='wrapped__list-container'>
           <div className={classWithModifiers('wrapped__list', 'beatmap')}>
-            {this.props.summary.favourite_artists.map((item, index) => (
-              <div
-                key={index}
-                className={classWithModifiers(
-                  'wrapped__list-item',
-                  ['beatmap', 'link'],
-                  { selected: this.selectedListIndex === index },
-                )}
-                data-index={index}
-                onClick={this.handleSelectListItem}
-              >
-                <BeatmapsetCover
-                  beatmapset={this.beatmaps.get(item.scores.score_best_beatmap_id)?.beatmapset}
-                  modifiers='full'
-                  size='card'
-                />
-              </div>
-            ))}
+            {this.props.summary.favourite_artists.map(this.renderFavouriteArtistListItem)}
           </div>
         </div>
         {selectedBeatmap != null && (
           <div className='wrapped__list-details'>
             {this.renderListDetailsTitle(
-              <a className={classWithModifiers('wrapped__text', 'container')} href={route('beatmaps.show', { beatmap: selectedBeatmap.id })}>
-                <div className={classWithModifiers('wrapped__text')}>{selectedItem.artist.name}</div>
+              <a className={classWithModifiers('wrapped__text', 'container')} href={selectedLink}>
+                <div className={classWithModifiers('wrapped__text')}>
+                  {selectedItem.artist.name}
+                  {selectedArtist != null && (
+                    <span className='beatmapset-badge beatmapset-badge--featured_artist'>
+                      {trans('beatmapsets.featured_artist_badge.label')}
+                    </span>
+                  )}
+                </div>
               </a>,
               'centred',
             )}

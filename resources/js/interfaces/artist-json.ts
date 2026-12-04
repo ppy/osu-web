@@ -2,6 +2,8 @@
 // See the LICENCE file in the repository root for full licence text.
 
 export default interface ArtistJson {
+  cover_url: string | null;
+  header_url: string | null;
   id: number;
   name: string;
 }
