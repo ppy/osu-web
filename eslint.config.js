@@ -1,14 +1,15 @@
 // Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the GNU Affero General Public License v3.0.
 // See the LICENCE file in the repository root for full licence text.
 
+const { fixupConfigRules } = require('@eslint/compat');
 const js = require('@eslint/js');
 const stylistic = require('@stylistic/eslint-plugin');
 const { defineConfig } = require('eslint/config');
-const importPlugin = require('eslint-plugin-import');
+const importPlugin = require('eslint-plugin-import-x');
 const jsdoc = require('eslint-plugin-jsdoc');
+const perfectionist = require('eslint-plugin-perfectionist');
 const react = require('eslint-plugin-react');
 const reactHooks = require('eslint-plugin-react-hooks');
-const typescriptSortKeys = require('eslint-plugin-typescript-sort-keys');
 const globals = require('globals');
 const tseslint = require('typescript-eslint');
 
@@ -22,7 +23,7 @@ module.exports = defineConfig([
     },
     plugins: {
       '@stylistic': stylistic,
-      import: importPlugin,
+      'import-x': importPlugin,
       jsdoc,
     },
     rules: {
@@ -84,7 +85,7 @@ module.exports = defineConfig([
         'undefined',
       ],
       'id-match': 'error',
-      'import/order': ['error', { alphabetize: { order: 'asc' } }],
+      'import-x/order': ['error', { alphabetize: { order: 'asc' } }],
       'jsdoc/check-alignment': 'error',
       'jsdoc/check-indentation': 'error',
       'jsdoc/tag-lines': ['error', 'never', { startLines: 1 }],
@@ -123,12 +124,12 @@ module.exports = defineConfig([
   {
     extends: [
       tseslint.configs.recommendedTypeChecked,
-      react.configs.flat.recommended,
+      fixupConfigRules(react.configs.flat.recommended),
       reactHooks.configs.flat.recommended,
     ],
     files: ['resources/js/**/*.{ts,tsx}', 'tests/karma/**/*.{ts,tsx}'],
     plugins: {
-      'typescript-sort-keys': typescriptSortKeys,
+      perfectionist,
     },
     rules: {
       '@stylistic/member-delimiter-style': 'error',
@@ -226,6 +227,17 @@ module.exports = defineConfig([
       'dot-notation': 'off',
       'no-invalid-this': 'off',
       'no-shadow': 'off',
+      'perfectionist/sort-enums': ['error', {
+        ignoreCase: true,
+        order: 'asc',
+        sortByValue: 'never',
+        type: 'alphabetical',
+      }],
+      'perfectionist/sort-interfaces': ['error', {
+        ignoreCase: true,
+        order: 'asc',
+        type: 'alphabetical',
+      }],
       'react-hooks/exhaustive-deps': 'error',
       'react/jsx-boolean-value': 'error',
       'react/jsx-curly-spacing': 'error',
@@ -246,8 +258,6 @@ module.exports = defineConfig([
       'react/no-unsafe': 'off',
       'react/self-closing-comp': 'error',
       semi: 'off',
-      'typescript-sort-keys/interface': ['error', 'asc', { caseSensitive: false }],
-      'typescript-sort-keys/string-enum': ['error', 'asc', { caseSensitive: false }],
     },
     settings: {
       react: {
