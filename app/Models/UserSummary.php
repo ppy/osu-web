@@ -27,8 +27,6 @@ class UserSummary extends Model
 {
     use Memoizes;
 
-    const DEFAULT_YEAR = 2026;
-
     protected $casts = [
         'processed' => 'bool',
         'summary_data' => 'array',

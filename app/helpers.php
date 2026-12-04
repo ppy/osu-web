@@ -2092,6 +2092,6 @@ function has_viewed_wrapped(): bool
     return request_attribute_remember('wrapped', function () {
         $user = Auth::user();
 
-        return $user->user_regdate->year <= UserSummary::DEFAULT_YEAR && UserSummary::hasViewed($user->getKey());
+        return $user->user_regdate->year <= $GLOBALS['cfg']['osu']['user']['wrapped_year'] && UserSummary::hasViewed($user->getKey());
     });
 }

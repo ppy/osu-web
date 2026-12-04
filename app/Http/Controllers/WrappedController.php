@@ -39,7 +39,7 @@ class WrappedController extends Controller
             UserSummary::markViewed($currentUser->getKey());
         }
 
-        $summary = UserSummary::where(['user_id' => $user->getKey(), 'year' => UserSummary::DEFAULT_YEAR])->first();
+        $summary = UserSummary::where(['user_id' => $user->getKey(), 'year' => $GLOBALS['cfg']['osu']['user']['wrapped_year']])->first();
 
         if ($summary === null) {
             abort(404, "It doesn't seem the user has played in 2025!");

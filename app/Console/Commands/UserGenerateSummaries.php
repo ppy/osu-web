@@ -62,7 +62,7 @@ class UserGenerateSummaries extends Command
     {
         while (($userId = \LaravelRedis::lpop(static::QUEUE_KEY)) !== false) {
             $this->info("Generating summary for user id: {$userId}");
-            UserSummary::createForUser(UserSummary::DEFAULT_YEAR, (int) $userId);
+            UserSummary::createForUser($GLOBALS['cfg']['osu']['user']['wrapped_year'], (int) $userId);
         }
     }
 
@@ -70,7 +70,7 @@ class UserGenerateSummaries extends Command
     {
         if (\LaravelRedis::exists(static::QUEUE_KEY) === 0) {
             $this->info('Generating user list: getting user ids');
-            $startTime = CarbonImmutable::now()->setYear(UserSummary::DEFAULT_YEAR)->startOfYear();
+            $startTime = CarbonImmutable::now()->setYear($GLOBALS['cfg']['osu']['user']['wrapped_year'])->startOfYear();
             $timeRange = array_map(
                 fn ($t) => $t->format('ym'),
                 [$startTime, $startTime->endOfYear()],
@@ -88,7 +88,7 @@ class UserGenerateSummaries extends Command
         }
 
         $this->info('Requeuing unprocessed summaries');
-        $unprocessedUserIds = UserSummary::where('year', UserSummary::DEFAULT_YEAR)->where('processed', false)->pluck('user_id');
+        $unprocessedUserIds = UserSummary::where('year', $GLOBALS['cfg']['osu']['user']['wrapped_year'])->where('processed', false)->pluck('user_id');
         if (count($unprocessedUserIds) > 0) {
             \LaravelRedis::rpush(static::QUEUE_KEY, ...$unprocessedUserIds);
         }
