@@ -282,6 +282,7 @@ return [
         'verification_key_length_hex' => 8,
         'verification_key_tries_limit' => 8,
         'wrapped_enabled' => get_bool(env('USER_WRAPPED_ENABLED')) ?? false,
+        'wrapped_year' => get_int(env('USER_WRAPPED_YEAR')) ?? 2025,
         'max_follows' => get_int(env('USER_MAX_FOLLOWS')) ?? 5000,
         'max_friends' => get_int(env('USER_MAX_FRIENDS')) ?? 250,
         'max_friends_supporter' => get_int(env('USER_MAX_FRIENDS_SUPPORTER')) ?? 500,
