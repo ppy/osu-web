@@ -48,8 +48,8 @@ declare global {
   }
 
   interface Window {
-    $: JQueryStatic;
     _styles: SharedStyles;
+    $: JQueryStatic;
     currentLocale: string;
     currentUser: CurrentUserJson | { id: undefined };
     defaultNumberFormatter: Intl.NumberFormat;
