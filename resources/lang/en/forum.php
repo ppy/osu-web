@@ -291,11 +291,10 @@ return [
 
             'feature_vote' => [
                 'current' => 'Current Priority: +:count',
-                'do' => 'Promote this request',
+                'do_generic' => 'Promote this :feature',
 
-                'info' => [
-                    '_' => 'This is a :feature_request. Feature requests can be voted up by :supporters.',
-                    'feature_request' => 'feature request',
+                'info_generic' => [
+                    '_' => 'This is a :info_type. :info_name can be voted up by :supporters.',
                     'supporters' => 'supporters',
                 ],
 
@@ -303,6 +302,20 @@ return [
                     'count' => '{0} no votes|{1} :count_delimited vote|[2,*] :count_delimited votes',
                     'current' => 'You have :votes remaining.',
                     'not_enough' => "You don't have any more votes remaining",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => 'request',
+                        'info_name' => 'Feature requests',
+                        'info_type' => 'feature request',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => 'proposal',
+                        'info_name' => 'Proposals',
+                        'info_type' => 'Ranking Criteria proposal',
+                    ],
                 ],
             ],
 

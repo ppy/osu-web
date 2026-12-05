@@ -4,12 +4,20 @@
 --}}
 @php
     $currentUser = Auth::user();
+    $forumNameKey = snake_case($topic->forum->forum_name);
+    $featureVariationPrefix = trans_exists("forum.topics.show.feature_vote.variations.{$forumNameKey}", App::getLocale())
+        ? "forum.topics.show.feature_vote.variations.{$forumNameKey}"
+        : 'forum.topics.show.feature_vote.variations.feature_requests';
 @endphp
 <div class="forum-topic-feature-vote">
     <div class="forum-topic-feature-vote__info">
-        {!! osu_trans('forum.topics.show.feature_vote.info._', [
-            'feature_request' => '<strong>'.osu_trans('forum.topics.show.feature_vote.info.feature_request').'</strong>',
-            'supporters' => link_to(route('support-the-game'), osu_trans('forum.topics.show.feature_vote.info.supporters')),
+        {!! osu_trans('forum.topics.show.feature_vote.info_generic._', [
+            'info_name' => osu_trans("{$featureVariationPrefix}.info_name"),
+            'info_type' => tag('strong', [], osu_trans("{$featureVariationPrefix}.info_type")),
+            'supporters' => link_to(
+                route('support-the-game'),
+                osu_trans('forum.topics.show.feature_vote.info_generic.supporters'),
+            ),
         ]) !!}
     </div>
 
@@ -47,7 +55,9 @@
                     disabled
                 @endif
             >
-                {{ osu_trans('forum.topics.show.feature_vote.do') }}
+                {{ osu_trans('forum.topics.show.feature_vote.do_generic', [
+                    'feature' => osu_trans("{$featureVariationPrefix}.button"),
+                ]) }}
             </button>
         </div>
 
