@@ -1,6 +1,7 @@
 // Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the GNU Affero General Public License v3.0.
 // See the LICENCE file in the repository root for full licence text.
 
+import ArtistJson from 'interfaces/artist-json';
 import BeatmapJson from 'interfaces/beatmap-json';
 import ScoreJson from 'interfaces/score-json';
 import UserJson from 'interfaces/user-json';
@@ -9,6 +10,7 @@ import WithBeatmapOwners from 'interfaces/with-beatmap-owners';
 export type BeatmapForWrappedJson = WithBeatmapOwners<BeatmapJson> & Required<Pick<BeatmapJson, 'beatmapset'>>;
 
 export default interface WrappedData {
+  related_artists: ArtistJson[];
   related_beatmaps: BeatmapForWrappedJson[];
   related_users: UserJson[];
   share_link: string;
@@ -61,11 +63,14 @@ export interface Scores {
   acc: number;
   combo: number;
   combo_score_id: number;
+  mods?: [string, number][]; // 2026
   playcount: {
     playcount: number;
     pos: number;
     top_percent: number;
   };
+  plays_lazer?: number; // 2026
+  plays_legacy?: number; // 2026
   pp: number;
   pp_score_id: number;
   score: number;
@@ -81,5 +86,4 @@ interface Summary {
   replays: number;
   scores: Scores;
   top_plays: ScoreJson[];
-  user: UserJson;
 }
