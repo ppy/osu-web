@@ -60,7 +60,7 @@
                                 'wrapped-first' => !has_viewed_wrapped(),
                             ]) }}"
                             href="{{ route('wrapped', $currentUser->getKey()) }}"
-                            title="View your summary of 2025!"
+                            title="View your summary of {{ $GLOBALS['cfg']['osu']['user']['wrapped_year'] }}!"
                         >
                             <span class="fas fa-star"></span>
                         </a>

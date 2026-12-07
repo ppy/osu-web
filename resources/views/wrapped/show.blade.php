@@ -6,7 +6,7 @@
     'blank' => 'true',
     'bodyAdditionalClasses' => 'osu-layout--wrapped',
     'currentHue' => $summary->user->user_style,
-    'titleOverride' => "osu!wrapped 2025: {$summary->user->username}",
+    'titleOverride' => "osu!wrapped {$GLOBALS['cfg']['osu']['user']['wrapped_year']}: {$summary->user->username}",
 ])
 
 @section('content')
