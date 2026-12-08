@@ -8,7 +8,6 @@ namespace App\Models\Store;
 use App\Exceptions\InvariantException;
 use App\Exceptions\ModelNotSavedException;
 use App\Exceptions\OrderNotModifiableException;
-use App\Models\Country;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -661,8 +660,8 @@ class Order extends Model
             case 'mwc7-supporter':
             case 'owc-supporter':
             case 'twc-supporter':
-                $params['extra_data'] = $this->extraDataTournamentBanner($params, $product);
                 $params['cost'] = $product->cost ?? 0;
+                $params['extra_data'] = ExtraDataTournamentBanner::fromOrderItemParams($params, $product);
                 break;
             case Product::REDIRECT_PLACEHOLDER:
                 throw new InvariantException("Product can't be ordered");
@@ -697,21 +696,6 @@ class Order extends Model
         }
 
         return $item;
-    }
-
-    // TODO: maybe move to class later?
-    private function extraDataTournamentBanner(array $orderItemParams, Product $product)
-    {
-        $params = get_params($orderItemParams, 'extra_data', [
-            'tournament_id:int',
-        ]);
-
-        // much dodgy. wow.
-        $matches = [];
-        preg_match('/.+\((?<country>.+)\)$/', $product->name, $matches);
-        $params['cc'] = Country::where('name', $matches['country'])->first()->acronym;
-
-        return new ExtraDataTournamentBanner($params);
     }
 
     private static function orderItemParams(array $form)
