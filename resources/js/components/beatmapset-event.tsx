@@ -118,7 +118,7 @@ export default class BeatmapsetEvent extends React.PureComponent<Props> {
     let discussionLink: NonNullable<React.ReactNode> = '';
     let discussionUserLink: NonNullable<React.ReactNode> = '[unknown user]';
     let text: NonNullable<React.ReactNode> = '';
-    let url = '';
+    let url: string;
     let user: React.ReactNode;
 
     if (this.discussionId != null) {
