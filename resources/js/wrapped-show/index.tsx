@@ -12,7 +12,7 @@ import { rulesetNames } from 'interfaces/ruleset';
 import ScoreJson from 'interfaces/score-json';
 import UserJson from 'interfaces/user-json';
 import { route } from 'laroute';
-import { debounce, intersection, upperFirst } from 'lodash';
+import { debounce, intersection, round, upperFirst } from 'lodash';
 import { action, autorun, computed, makeObservable, observable, runInAction } from 'mobx';
 import { disposeOnUnmount, observer } from 'mobx-react';
 import React from 'react';
@@ -741,7 +741,7 @@ export default class WrappedShow extends React.Component<WrappedData> {
 
   private renderSummary() {
     const summary = this.props.summary;
-    const playcountPercentile = summary.scores.playcount.top_percent;
+    const playcountPercentile = Math.max(0.0001, round(summary.scores.playcount.top_percent, 4));
     const playcountPercentilePrecision = playcountPercentile < 0.01 ? 2 : 0;
 
     return (
