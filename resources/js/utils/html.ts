@@ -82,6 +82,14 @@ export function formatNumber(num: number, precision?: number, options?: Intl.Num
   return num.toLocaleString(locale ?? window.currentLocale, options);
 }
 
+export function formatPercent(num: number, minFraction?: number, maxFraction?: number, locale?: string) {
+  return formatNumber(num, undefined, {
+    maximumFractionDigits: maxFraction ?? minFraction,
+    minimumFractionDigits: minFraction,
+    style: 'percent',
+  }, locale);
+}
+
 export function formatRank(rank?: number | null) {
   return rank == null ? '-' : `#${formatNumber(rank)}`;
 }

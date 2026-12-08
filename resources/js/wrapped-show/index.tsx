@@ -12,14 +12,14 @@ import { rulesetNames } from 'interfaces/ruleset';
 import ScoreJson from 'interfaces/score-json';
 import UserJson from 'interfaces/user-json';
 import { route } from 'laroute';
-import { debounce, intersection, upperFirst } from 'lodash';
+import { debounce, intersection, round, upperFirst } from 'lodash';
 import { action, autorun, computed, makeObservable, observable, runInAction } from 'mobx';
 import { disposeOnUnmount, observer } from 'mobx-react';
 import React from 'react';
 import { hasGuestOwners } from 'utils/beatmap-helper';
 import { getArtist, getTitle } from 'utils/beatmapset-helper';
 import { classWithModifiers, Modifiers, urlPresence } from 'utils/css';
-import { formatNumber, htmlElementOrNull } from 'utils/html';
+import { formatNumber, formatPercent, htmlElementOrNull } from 'utils/html';
 import { trans, transArray } from 'utils/lang';
 import { mapBy } from 'utils/map';
 import { getInt } from 'utils/math';
@@ -56,10 +56,6 @@ const rankColours = [
   [0.78, 0, 0],
   [0.78, 0.13, 46.87],
 ].map(([l, c, h]) => `oklch(${l} ${c} ${h}) 23%, oklch(${l + 0.15} ${c} ${h}) 67%`);
-
-function formatPercent(value: number) {
-  return formatNumber(value, 0, { style: 'percent' });
-}
 
 function FavouriteMapper(props: { mapper: FavouriteMapper; user?: UserJson }) {
   const value = props.mapper.scores.score_count;
@@ -171,7 +167,7 @@ function WrappedStat(props: WrappedStatProps) {
   const text = typeof value !== 'number'
     ? value
     : props.percent ?? false
-      ? formatNumber(value, 2, { style: 'percent' })
+      ? formatPercent(value, 2)
       : formatNumber(value);
 
   return (
@@ -413,8 +409,8 @@ export default class WrappedShow extends React.Component<WrappedData> {
   private getPlaysOnValue() {
     const lazer = this.props.summary.scores.plays_lazer ?? 0;
     const legacy = this.props.summary.scores.plays_legacy ?? 0;
-    const lazerRatio = lazer / Math.max(lazer + legacy, 1);
-    const title = `${formatPercent(lazerRatio)} osu!lazer, ${formatPercent(1 - lazerRatio)} osu!stable`;
+    const lazerRatio = round(lazer / Math.max(lazer + legacy, 1), 2);
+    const title = `${formatPercent(lazerRatio, 0)} osu!lazer, ${formatPercent(1 - lazerRatio, 0)} osu!stable`;
 
     const client = lazerRatio > 0.4 && lazerRatio < 0.6
       ? 'undecided!'
@@ -741,7 +737,7 @@ export default class WrappedShow extends React.Component<WrappedData> {
 
   private renderSummary() {
     const summary = this.props.summary;
-    const playcountPercentile = summary.scores.playcount.top_percent;
+    const playcountPercentile = Math.max(0.0001, round(summary.scores.playcount.top_percent, 4));
     const playcountPercentilePrecision = playcountPercentile < 0.01 ? 2 : 0;
 
     return (
@@ -751,7 +747,7 @@ export default class WrappedShow extends React.Component<WrappedData> {
             modifiers='fancy'
             title='Dedication level'
             tooltip='This is the percentile of how much you played relative to all other active users'
-            value={`top ${formatNumber(playcountPercentile, playcountPercentilePrecision, { style: 'percent' })}`}
+            value={`top ${formatPercent(playcountPercentile, playcountPercentilePrecision)}`}
           />
           <WrappedStat modifiers='fancy' title='Total playcount' value={summary.scores.playcount.playcount} />
           <WrappedStat modifiers='fancy' percent title='Average accuracy' value={summary.scores.acc} />
