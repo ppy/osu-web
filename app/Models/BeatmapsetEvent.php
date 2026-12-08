@@ -310,18 +310,17 @@ class BeatmapsetEvent extends Model
 
     public function getCommentAttribute($value)
     {
-        $json = json_decode($value ?? '', true);
+        $json = json_decode($value ?? '[]', true);
 
-        if ($json === null) {
-            return $value;
+        if ($json !== null) {
+            $discussionId = $this->beatmapset_discussion_id;
+            if ($discussionId !== null) {
+                $json['beatmap_discussion_id'] = $discussionId;
+            }
+            $value = empty($json) ? null : $json;
         }
 
-        $discussionId = $this->beatmapset_discussion_id;
-        if ($discussionId !== null) {
-            $json['beatmap_discussion_id'] = $discussionId;
-        }
-
-        return $json;
+        return $value;
     }
 
     public function setCommentAttribute($value)
@@ -334,7 +333,7 @@ class BeatmapsetEvent extends Model
             if (!isset($value['beatmap_discussion_post_id'])) {
                 unset($value['beatmap_discussion_post_id']);
             }
-            $value = json_encode($value);
+            $value = empty($value) ? null : json_encode($value);
         }
 
         $this->attributes['comment'] = $value;
