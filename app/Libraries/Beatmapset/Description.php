@@ -27,9 +27,15 @@ class Description
 
     public static function removeMetadataText(?string $text): string
     {
-        // TODO: see if can be combined with description extraction thingy without
-        // exploding
-        return preg_replace('/^(.*?)-{15}/s', '', $text ?? '');
+        if ($text === null) {
+            return '';
+        }
+
+        $separatorPos = strpos($text, static::SEPARATOR);
+
+        return $separatorPos === false
+            ? $text
+            : substr($text, $separatorPos + strlen(static::SEPARATOR));
     }
 
     private static function splitText(Forum\Post $post): array
