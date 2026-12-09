@@ -31,6 +31,7 @@ use Redis;
  * @property int|null $match_id
  * @property bool $moderated
  * @property-read \App\Models\LegacyMatch\LegacyMatch|null $multiplayerMatch
+ * @property Room|null $multiplayerRoom
  * @property string $name
  * @property int|null $room_id
  * @property string $type
@@ -276,6 +277,11 @@ class Channel extends Model
         return $this->hasMany(Message::class);
     }
 
+    public function multiplayerRoom()
+    {
+        return $this->hasOne(Room::class);
+    }
+
     public function userChannels()
     {
         return $this->hasMany(UserChannel::class);
@@ -339,6 +345,7 @@ class Channel extends Model
 
             'messages',
             'multiplayerMatch',
+            'multiplayerRoom',
             'userChannels' => $this->getRelationValue($key),
         };
     }

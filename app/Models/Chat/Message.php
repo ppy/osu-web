@@ -58,10 +58,10 @@ class Message extends Model implements ReportableInterface
             ->where('user_id', $userId)
             ->where('timestamp', '>', CarbonImmutable::now()->subDays(1))
             ->orderBy('timestamp', 'DESC')
-            ->with('channel')
+            ->with('channel.multiplayerRoom')
             ->limit(5)
             ->get()
-            ->map(fn ($m) => "**<t:{$m->timestamp->timestamp}:R> {$m->channel->name}:**\n{$m->content}\n")
+            ->map(fn ($m) => "**<t:{$m->timestamp->timestamp}:R>** {$m->getChannelNameAndType()}:\n{$m->content}\n")
             ->reverse()
             ->join("\n");
     }
@@ -183,26 +183,7 @@ class Message extends Model implements ReportableInterface
     {
         $history = static::recentUserMessagesForReport($this->user_id, $this->getKey());
 
-        $channel = $this->channel;
-        $room = $channel->room_id === null ? null : Room::find($channel->room_id);
-        $header = 'Reported in: ';
-
-        if ($channel->isPM()) {
-            $header .= 'pm';
-        // Matchmaking and daily challenge room names are predictable and contain information
-        // that is already communicated somewhere else in the embed (including but not limited
-        // to the room type handled below this if-else block), therefore we're not including them.
-        } elseif ($room !== null && !$room->isMatchmaking() && $room->category !== Room::DAILY_CHALLENGE_CATEGORY) {
-            $header .= $room->name.' [**'.$channel->name.'**]';
-        } else {
-            $header .= '**'.$channel->name.'**';
-        }
-
-        if (!$channel->isPM()) {
-            $header .= ' ('.($room !== null ? $room->getTypePretty() : strtolower($channel->type)).')';
-        }
-
-        return "{$header}\n\n{$history}";
+        return "Reported in: {$this->getChannelNameAndType()}\n\n{$history}";
     }
 
     public function trashed(): bool
@@ -216,5 +197,29 @@ class Message extends Model implements ReportableInterface
             'reason' => 'Spam',
             'user_id' => $this->user_id,
         ];
+    }
+
+    private function getChannelNameAndType(): string
+    {
+        $channel = $this->channel;
+        $room = $channel->multiplayerRoom;
+        $value = '';
+
+        if ($channel->isPM()) {
+            $value .= 'pm';
+            // Matchmaking and daily challenge room names are predictable and contain information
+            // that is already communicated somewhere else in the embed (including but not limited
+            // to the room type handled below this if-else block), therefore we're not including them.
+        } elseif ($room !== null && !$room->isMatchmaking() && $room->category !== Room::DAILY_CHALLENGE_CATEGORY) {
+            $value .= "{$room->name} [**{$channel->name}**]";
+        } else {
+            $value .= "**{$channel->name}**";
+        }
+
+        if (!$channel->isPM()) {
+            $value .= ' ('.($room?->getTypePretty() ?? strtolower($channel->type)).')';
+        }
+
+        return $value;
     }
 }
