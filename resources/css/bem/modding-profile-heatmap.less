@@ -1,0 +1,119 @@
+// Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the GNU Affero General Public License v3.0.
+// See the LICENCE file in the repository root for full licence text.
+
+.modding-profile-heatmap {
+  --cell-size: 18px;
+  display: contents;
+
+  &__calendar {
+    min-width: 0;
+    overflow-x: auto;
+    .fancy-scrollbar();
+    // so overflow starts at the most recent week
+    direction: rtl;
+    margin: calc(var(--padding) / 2) 0;
+
+    @media @desktop {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+
+  &__cell {
+    .default-border-radius();
+    --bg-hsl: var(--hsl-b2);
+    --bg-posts-hsl: var(--hsl-lime-1);
+    position: relative;
+    width: var(--cell-size);
+    height: $width;
+    background-color: hsl(var(--bg-hsl));
+
+    &--bright {
+      --bg-hsl: var(--bg-posts-hsl);
+    }
+
+    &--dim {
+      --bg-hsl: var(--bg-posts-hsl), 0.5;
+    }
+
+    &--faint {
+      --bg-hsl: var(--bg-posts-hsl), 0.25;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    direction: ltr;
+    grid-template-columns: auto repeat(var(--weeks), var(--cell-size));
+    grid-template-rows: auto repeat(7, var(--cell-size));
+    gap: 3px;
+    width: max-content;
+    margin-left: auto;
+  }
+
+  &__legend {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 4px 20px;
+    align-items: center;
+    font-size: @font-size--normal;
+
+    @media @mobile {
+      margin-bottom: 10px;
+    }
+
+    @media @desktop {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+
+  &__legend-key {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  &__legend-keys {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 5px;
+    align-items: center;
+
+    @media @desktop {
+      margin-top: 8px;
+    }
+  }
+
+  &__legend-posts {
+    display: grid;
+    gap: 4px;
+  }
+
+  &__legend-scale {
+    display: grid;
+    grid-template-columns: max-content repeat(3, var(--cell-size)) max-content;
+    gap: 4px;
+    align-items: center;
+    color: hsl(var(--hsl-c2));
+  }
+
+  &__month {
+    font-size: @font-size--small;
+    color: hsl(var(--hsl-c2));
+    white-space: nowrap;
+    line-height: 1;
+    padding-bottom: 4px;
+  }
+
+  &__weekday {
+    font-size: @font-size--small;
+    color: hsl(var(--hsl-c2));
+    padding-right: 6px;
+    line-height: var(--cell-size);
+    text-align: right;
+    white-space: nowrap;
+  }
+}

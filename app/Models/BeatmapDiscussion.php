@@ -263,7 +263,7 @@ class BeatmapDiscussion extends Model
 
         return $beatmapset->events()
             ->disqualificationAndNominationResetEvents()
-            ->where('comment->beatmap_discussion_id', $this->getKey())
+            ->where('beatmapset_discussion_id', $this->getKey())
             ->exists();
     }
 

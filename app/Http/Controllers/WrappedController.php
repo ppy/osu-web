@@ -7,10 +7,12 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Models\Artist;
 use App\Models\Beatmap;
 use App\Models\Solo\Score;
 use App\Models\User;
 use App\Models\UserSummary;
+use App\Transformers\ArtistTransformer;
 use App\Transformers\BeatmapCompactTransformer;
 use App\Transformers\ScoreTransformer;
 use App\Transformers\UserCompactTransformer;
@@ -39,10 +41,11 @@ class WrappedController extends Controller
             UserSummary::markViewed($currentUser->getKey());
         }
 
-        $summary = UserSummary::where(['user_id' => $user->getKey(), 'year' => UserSummary::DEFAULT_YEAR])->first();
+        $year = $GLOBALS['cfg']['osu']['user']['wrapped_year'];
+        $summary = UserSummary::where(['user_id' => $user->getKey(), 'year' => $year])->first();
 
         if ($summary === null) {
-            abort(404, "It doesn't seem the user has played in 2025!");
+            abort(404, "It doesn't seem the user has played in {$year}!");
         }
 
         if (!hash_equals($summary->share_key, $shareKey)) {
@@ -59,7 +62,16 @@ class WrappedController extends Controller
             new ScoreTransformer(false),
         );
 
+        $artistIds = array_reject_null(array_map(
+            fn ($entry) => $entry['artist']['id'],
+            $data['favourite_artists'],
+        ));
+
         $json = [
+            'related_artists' => json_collection(
+                Artist::whereKey($artistIds)->get(),
+                new ArtistTransformer(),
+            ),
             'related_users' => json_collection(
                 User::with(UserCompactTransformer::CARD_INCLUDES_PRELOAD)->find($summary->relatedUserIds()),
                 new UserCompactTransformer(),

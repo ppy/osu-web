@@ -76,16 +76,15 @@ class BeatmapsetEvent extends Model
             $beatmapsetId = $object->getKey();
         }
 
-        if (isset($discussionPostId)) {
-            $extraData['beatmap_discussion_post_id'] ??= $discussionPostId;
-        }
-
         return new static([
             'beatmapset_id' => $beatmapsetId,
-            'beatmapset_discussion_id' => $discussionId ?? null,
             'user_id' => isset($user) ? $user->getKey() : null,
             'type' => $type,
-            'comment' => $extraData,
+            'comment' => [
+                'beatmap_discussion_id' => $discussionId ?? null,
+                'beatmap_discussion_post_id' => $discussionPostId ?? null,
+                ...$extraData,
+            ],
         ]);
     }
 
@@ -311,22 +310,32 @@ class BeatmapsetEvent extends Model
 
     public function getCommentAttribute($value)
     {
-        $json = json_decode($value ?? '', true);
+        $json = json_decode($value ?? '[]', true);
 
-        if ($json === null) {
-            return $value;
+        if ($json !== null) {
+            $discussionId = $this->beatmapset_discussion_id;
+            if ($discussionId !== null) {
+                $json['beatmap_discussion_id'] = $discussionId;
+            }
+            $value = empty($json) ? null : $json;
         }
 
-        $discussionId = $this->beatmapset_discussion_id;
-        if ($discussionId !== null) {
-            $json['beatmap_discussion_id'] = $discussionId;
-        }
-
-        return $json;
+        return $value;
     }
 
     public function setCommentAttribute($value)
     {
-        $this->attributes['comment'] = is_array($value) ? json_encode($value) : $value;
+        if (is_array($value)) {
+            if (array_key_exists('beatmap_discussion_id', $value)) {
+                $this->beatmapset_discussion_id = $value['beatmap_discussion_id'];
+                unset($value['beatmap_discussion_id']);
+            }
+            if (!isset($value['beatmap_discussion_post_id'])) {
+                unset($value['beatmap_discussion_post_id']);
+            }
+            $value = empty($value) ? null : json_encode($value);
+        }
+
+        $this->attributes['comment'] = $value;
     }
 }

@@ -12,6 +12,8 @@ class ArtistTransformer extends TransformerAbstract
     public function transform(Artist $artist)
     {
         return [
+            'cover_url' => $artist->cover_url,
+            'header_url' => $artist->header_url,
             'id' => $artist->getKey(),
             'name' => $artist->name,
         ];

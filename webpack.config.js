@@ -74,6 +74,7 @@ for (const entrypointsPath of entrypointDirs) {
 }
 
 const output = {
+  clean: !inProduction,
   filename: outputFilename('js/[name]', '.js'),
   path: resolvePath('public/assets'),
   publicPath: '/assets/',
@@ -129,9 +130,6 @@ if (writeManifest) {
 
 // TODO: should have a different flag for this
 if (!inProduction) {
-  const { CleanWebpackPlugin } = require('clean-webpack-plugin');
-  plugins.push(new CleanWebpackPlugin());
-
   const notifierConfigPath = resolvePath('.webpack-build-notifier-config.js');
   if (fs.existsSync(notifierConfigPath)) {
     const WebpackBuildNotifierPlugin = require('webpack-build-notifier');

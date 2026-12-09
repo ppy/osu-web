@@ -9,7 +9,7 @@ namespace App\Console\Commands;
 
 use App\Models\UserMonthlyPlaycount;
 use App\Models\UserSummary;
-use Carbon\CarbonImmutable;
+use App\Models\YearlyPlaycount;
 use Illuminate\Console\Command;
 
 class UserGenerateSummaries extends Command
@@ -62,7 +62,7 @@ class UserGenerateSummaries extends Command
     {
         while (($userId = \LaravelRedis::lpop(static::QUEUE_KEY)) !== false) {
             $this->info("Generating summary for user id: {$userId}");
-            UserSummary::createForUser(UserSummary::DEFAULT_YEAR, (int) $userId);
+            UserSummary::createForUser($GLOBALS['cfg']['osu']['user']['wrapped_year'], (int) $userId);
         }
     }
 
@@ -70,11 +70,7 @@ class UserGenerateSummaries extends Command
     {
         if (\LaravelRedis::exists(static::QUEUE_KEY) === 0) {
             $this->info('Generating user list: getting user ids');
-            $startTime = CarbonImmutable::now()->setYear(UserSummary::DEFAULT_YEAR)->startOfYear();
-            $timeRange = array_map(
-                fn ($t) => $t->format('ym'),
-                [$startTime, $startTime->endOfYear()],
-            );
+            $timeRange = YearlyPlaycount::makeRange($GLOBALS['cfg']['osu']['user']['wrapped_year']);
             $userIds = UserMonthlyPlaycount
                 ::distinct('user_id')
                 ->whereBetween('year_month', $timeRange)
@@ -88,7 +84,7 @@ class UserGenerateSummaries extends Command
         }
 
         $this->info('Requeuing unprocessed summaries');
-        $unprocessedUserIds = UserSummary::where('year', UserSummary::DEFAULT_YEAR)->where('processed', false)->pluck('user_id');
+        $unprocessedUserIds = UserSummary::where('year', $GLOBALS['cfg']['osu']['user']['wrapped_year'])->where('processed', false)->pluck('user_id');
         if (count($unprocessedUserIds) > 0) {
             \LaravelRedis::rpush(static::QUEUE_KEY, ...$unprocessedUserIds);
         }

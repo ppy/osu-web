@@ -3,14 +3,13 @@
     See the LICENCE file in the repository root for full licence text.
 --}}
 @php
-    $displayLocale = $page->requestedLocale;
+    $displayLocale = $locale;
     $urlFn = fn (string $locale): string => route('wiki.sitemap', compact('locale'));
     $sitemapUrl = $urlFn($locale);
     $availableLocales = new Ds\Set($GLOBALS['cfg']['app']['available_locales']);
 @endphp
 
 @extends('wiki.layout', [
-    'availableLocales' => $availableLocales,
     'canonicalUrl' => $sitemapUrl,
     'titlePrepend' => osu_trans('layout.header.help.sitemap', [], $displayLocale),
     'urlFn' => $urlFn,
@@ -50,11 +49,7 @@
                 @endif
 
                 <div class="header-buttons__item">
-                    @include('wiki._locale_menu', [
-                        'availableLocales' => $availableLocales,
-                        'displayLocale' => $locale,
-                        'path' => 'Sitemap',
-                    ])
+                    @include('wiki._locale_menu', ['path' => 'Sitemap'])
                 </div>
             </div>
         @endslot

@@ -105,7 +105,7 @@
                             'wrapped' => true,
                             'wrapped-first' => !has_viewed_wrapped(),
                         ]) }}"
-                        title="View your summary of 2025!"
+                        title="View your summary of {{ $GLOBALS['cfg']['osu']['user']['wrapped_year'] }}!"
                         data-tooltip-position="bottom center"
                     >
                         <span class="fas fa-star"></span>

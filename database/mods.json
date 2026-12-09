@@ -690,7 +690,14 @@
         "Name": "Relax",
         "Description": "You don't need to click. Give your clicking/tapping fingers a break from the heat of things.",
         "Type": "Automation",
-        "Settings": [],
+        "Settings": [
+          {
+            "Name": "perfect_timing",
+            "Type": "boolean",
+            "Label": "Perfect timing",
+            "Description": "Make things harder by only triggering hits precisely at objects' start times."
+          }
+        ],
         "IncompatibleMods": [
           "AL",
           "SG",
@@ -2439,12 +2446,30 @@
         "AlwaysValidForSubmission": false
       },
       {
+        "Acronym": "RF",
+        "Name": "Rotten Fruits",
+        "Description": "The fruit has gone bad... dodge it!",
+        "Type": "Conversion",
+        "Settings": [],
+        "IncompatibleMods": [
+          "AT",
+          "CN"
+        ],
+        "RequiresConfiguration": false,
+        "UserPlayable": true,
+        "ValidForMultiplayer": true,
+        "ValidForFreestyleAsRequiredMod": false,
+        "ValidForMultiplayerAsFreeMod": true,
+        "AlwaysValidForSubmission": false
+      },
+      {
         "Acronym": "AT",
         "Name": "Autoplay",
         "Description": "Watch a perfect automated play through the song.",
         "Type": "Automation",
         "Settings": [],
         "IncompatibleMods": [
+          "RF",
           "CN",
           "RX",
           "MF"
@@ -2467,6 +2492,7 @@
           "SD",
           "PF",
           "AC",
+          "RF",
           "AT",
           "CN",
           "RX",

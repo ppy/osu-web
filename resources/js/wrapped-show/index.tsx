@@ -12,20 +12,20 @@ import { rulesetNames } from 'interfaces/ruleset';
 import ScoreJson from 'interfaces/score-json';
 import UserJson from 'interfaces/user-json';
 import { route } from 'laroute';
-import { debounce, intersection, upperFirst } from 'lodash';
+import { debounce, intersection, round, upperFirst } from 'lodash';
 import { action, autorun, computed, makeObservable, observable, runInAction } from 'mobx';
 import { disposeOnUnmount, observer } from 'mobx-react';
 import React from 'react';
 import { hasGuestOwners } from 'utils/beatmap-helper';
 import { getArtist, getTitle } from 'utils/beatmapset-helper';
 import { classWithModifiers, Modifiers, urlPresence } from 'utils/css';
-import { formatNumber, htmlElementOrNull } from 'utils/html';
+import { formatNumber, formatPercent, htmlElementOrNull } from 'utils/html';
 import { trans, transArray } from 'utils/lang';
 import { mapBy } from 'utils/map';
 import { getInt } from 'utils/math';
-import { calculateStatisticsFor } from 'utils/score-helper';
+import { calculateStatisticsFor, modDetails } from 'utils/score-helper';
 import { switchNever } from 'utils/switch-never';
-import WrappedData, { BeatmapForWrappedJson, FavouriteMapper } from './data';
+import WrappedData, { BeatmapForWrappedJson, FavouriteArtist, FavouriteMapper } from './data';
 
 /* eslint-disable sort-keys */
 const pageTypeMapping = {
@@ -40,7 +40,7 @@ const pageTypeMapping = {
 
 type DisplayType = 'beatmaps' | 'mappers' | 'plain' | 'summary';
 type PageType = keyof typeof pageTypeMapping;
-const listTypes = new Set<DisplayType>(['beatmaps', 'mappers']) as Set<unknown>;
+const listTypes: Set<DisplayType> = new Set(['beatmaps', 'mappers']);
 
 const pageTitles: Record<PageType, string> = {
   daily_challenge: 'Daily challenges',
@@ -51,7 +51,11 @@ const pageTitles: Record<PageType, string> = {
   top_plays: 'Top plays',
 };
 
-const rankColours = ['#ffe599', '#bab9b8', '#fd9a68'];
+const rankColours = [
+  [0.78, 0.1, 91.31],
+  [0.78, 0, 0],
+  [0.78, 0.13, 46.87],
+].map(([l, c, h]) => `oklch(${l} ${c} ${h}) 23%, oklch(${l + 0.15} ${c} ${h}) 67%`);
 
 function FavouriteMapper(props: { mapper: FavouriteMapper; user?: UserJson }) {
   const value = props.mapper.scores.score_count;
@@ -86,6 +90,30 @@ function Mappers(props: { beatmap: BeatmapForWrappedJson }) {
       }}
       pattern={trans(`beatmapsets.show.details.${translationKey}`)}
     />
+  );
+}
+
+function MostUsedMods({ mods }: { mods: [string, number][] }) {
+  return (
+    <div className='wrapped-most-mods'>
+      {mods.slice(0, 5).map(([mod, count]) => {
+        const scoreMod = { acronym: mod };
+        const modJson = modDetails(scoreMod);
+
+        return (
+          <span
+            key={mod}
+            className='wrapped-most-mods__item'
+            data-tooltip-position='top center'
+            title={`${modJson.name} (${formatNumber(count)} plays)`}
+          >
+            <span className='u-contents u-hover-none'>
+              <Mod mod={scoreMod} />
+            </span>
+          </span>
+        );
+      })}
+    </div>
   );
 }
 
@@ -139,7 +167,7 @@ function WrappedStat(props: WrappedStatProps) {
   const text = typeof value !== 'number'
     ? value
     : props.percent ?? false
-      ? formatNumber(value, 2, { style: 'percent' })
+      ? formatPercent(value, 2)
       : formatNumber(value);
 
   return (
@@ -170,6 +198,7 @@ function WrappedStatItems(props: { children?: React.ReactNode; modifiers?: Modif
 
 @observer
 export default class WrappedShow extends React.Component<WrappedData> {
+  private readonly artists = mapBy(this.props.related_artists, 'id');
   private readonly availablePages: PageType[];
   @observable private backgroundLoaded = false;
   private backgroundPrevious?: string;
@@ -292,10 +321,9 @@ export default class WrappedShow extends React.Component<WrappedData> {
           />
           <div className='wrapped__background wrapped__background--gradient' />
           {this.renderHeader()}
-          {this.renderHeaderSummaryMobile()}
 
           <div className={classWithModifiers('wrapped__page-mark', { summary: this.isSummaryPage })}>
-            <span className='wrapped__page-number'>{this.selectedIndex}</span>
+            <span className='wrapped__page-number'>{this.selectedIndex === 0 ? '' : this.selectedIndex}</span>
             <span className='wrapped__page-title'>{this.pageTitle}</span>
           </div>
 
@@ -324,10 +352,21 @@ export default class WrappedShow extends React.Component<WrappedData> {
       case 'mapping':
         return this.fallbackBackground(2);
       case 'favourite_artists': {
-        const beatmap = index == null
-          ? this.beatmaps.get(this.selectedFavouriteArtist.scores.score_best_beatmap_id)
-          : this.beatmaps.get(this.props.summary.favourite_artists[index]?.scores.score_best_beatmap_id);
-        return beatmap?.beatmapset?.covers.cover ?? this.fallbackBackground(3);
+        const item = index == null
+          ? this.selectedFavouriteArtist
+          : this.props.summary.favourite_artists[index];
+
+        let ret: string | undefined;
+
+        if (item != null) {
+          const artist = item.artist.id == null
+            ? undefined
+            : this.artists.get(item.artist.id);
+
+          ret = artist?.header_url
+            ?? this.beatmaps.get(item.scores.score_best_beatmap_id)?.beatmapset?.covers.cover;
+        }
+        return ret ?? this.fallbackBackground(3);
       }
       case 'favourite_mappers': {
         const user = index == null
@@ -365,6 +404,25 @@ export default class WrappedShow extends React.Component<WrappedData> {
 
   private fallbackBackground(offset?: number) {
     return `/images/backgrounds/placeholders/${(this.user.id + (offset ?? 0)) % 6}.jpg`;
+  }
+
+  private getPlaysOnValue() {
+    const lazer = this.props.summary.scores.plays_lazer ?? 0;
+    const legacy = this.props.summary.scores.plays_legacy ?? 0;
+    const lazerRatio = round(lazer / Math.max(lazer + legacy, 1), 2);
+    const title = `${formatPercent(lazerRatio, 0)} osu!lazer, ${formatPercent(1 - lazerRatio, 0)} osu!stable`;
+
+    const client = lazerRatio > 0.4 && lazerRatio < 0.6
+      ? 'undecided!'
+      : lazer > legacy
+        ? 'osu!lazer'
+        : 'osu!stable';
+
+    return (
+      <span title={title}>
+        {client}
+      </span>
+    );
   }
 
   @action
@@ -447,7 +505,7 @@ export default class WrappedShow extends React.Component<WrappedData> {
 
   private renderDailyChallenge() {
     return (
-      <div className='wrapped__stats'>
+      <div className='wrapped__stats wrapped__stats--daily-challenge'>
         <WrappedStat modifiers='fancy' title='Cleared' value={this.props.summary.daily_challenge.cleared} />
         <WrappedStat modifiers='fancy' title='Top 10% Placements' value={this.props.summary.daily_challenge.top_10p} />
         <WrappedStat modifiers='fancy' title='Top 50% Placements' value={this.props.summary.daily_challenge.top_50p} />
@@ -456,39 +514,63 @@ export default class WrappedShow extends React.Component<WrappedData> {
     );
   }
 
+  private readonly renderFavouriteArtistListItem = (item: FavouriteArtist, index: number) => {
+    const artist = item.artist.id == null
+      ? undefined
+      : this.artists.get(item.artist.id);
+
+    return (
+      <div
+        key={index}
+        className={classWithModifiers('wrapped__list-item', ['beatmap', 'link'], {
+          featured: artist != null,
+          selected: this.selectedListIndex === index,
+        })}
+        data-index={index}
+        onClick={this.handleSelectListItem}
+      >
+        {artist == null
+          ? <BeatmapsetCover
+            beatmapset={this.beatmaps.get(item.scores.score_best_beatmap_id)?.beatmapset}
+            modifiers='full'
+            size='card'
+          />
+          : <UserAvatar modifiers='wrapped' user={{ avatar_url: artist.cover_url }} />
+        }
+      </div>
+    );
+  };
+
   private renderFavouriteArtists() {
     const selectedItem = this.selectedFavouriteArtist;
     const selectedBeatmap = this.beatmaps.get(selectedItem.scores.score_best_beatmap_id);
+    const selectedArtist = selectedItem.artist.id == null
+      ? undefined
+      : this.artists.get(selectedItem.artist.id);
+
+    const selectedLink = selectedArtist == null
+      ? route('beatmaps.show', { beatmap: selectedItem.scores.score_best_beatmap_id })
+      : route('artists.show', { artist: selectedArtist.id });
 
     return (
       <>
         <div className='wrapped__list-container'>
           <div className={classWithModifiers('wrapped__list', 'beatmap')}>
-            {this.props.summary.favourite_artists.map((item, index) => (
-              <div
-                key={index}
-                className={classWithModifiers(
-                  'wrapped__list-item',
-                  ['beatmap', 'link'],
-                  { selected: this.selectedListIndex === index },
-                )}
-                data-index={index}
-                onClick={this.handleSelectListItem}
-              >
-                <BeatmapsetCover
-                  beatmapset={this.beatmaps.get(item.scores.score_best_beatmap_id)?.beatmapset}
-                  modifiers='full'
-                  size='card'
-                />
-              </div>
-            ))}
+            {this.props.summary.favourite_artists.map(this.renderFavouriteArtistListItem)}
           </div>
         </div>
         {selectedBeatmap != null && (
           <div className='wrapped__list-details'>
             {this.renderListDetailsTitle(
-              <a className={classWithModifiers('wrapped__text', 'container')} href={route('beatmaps.show', { beatmap: selectedBeatmap.id })}>
-                <div className={classWithModifiers('wrapped__text')}>{selectedItem.artist.name}</div>
+              <a className={classWithModifiers('wrapped__text', 'container')} href={selectedLink}>
+                <div className={classWithModifiers('wrapped__text')}>
+                  {selectedItem.artist.name}
+                  {selectedArtist != null && (
+                    <span className='beatmapset-badge beatmapset-badge--featured_artist'>
+                      {trans('beatmapsets.featured_artist_badge.label')}
+                    </span>
+                  )}
+                </div>
               </a>,
               'centred',
             )}
@@ -578,60 +660,28 @@ export default class WrappedShow extends React.Component<WrappedData> {
     const summary = this.selectedPageType === 'summary';
     return (
       <div className={classWithModifiers('wrapped__header', { summary })}>
-        <div className='wrapped__user'>
+        <div className='wrapped__header-user'>
           <a
             className='wrapped__header-logo'
             href={route('home')}
           />
           <a
-            className='wrapped__user-avatar'
+            className='wrapped__header-user-avatar'
             href={this.userUrl}
             style={{ backgroundImage: urlPresence(this.user.avatar_url) }}
           />
-          {this.isSummaryPage && (
-            <span className='wrapped__user-flag'>
-              <FlagCountry country={this.user.country} modifiers='flat large' />
-            </span>
-          )}
+          <span className='wrapped__header-user-flag'>
+            <FlagCountry country={this.user.country} modifiers='flat' />
+          </span>
           <a
-            className={classWithModifiers('wrapped__username', { summary })}
+            className='wrapped__header-username'
             href={this.userUrl}
           >
             {this.user.username}
           </a>
         </div>
-        <img className='wrapped__logo' src='/images/wrapped/logo.svg' />
+        <img className='wrapped__header-wrapped-logo' src='/images/wrapped/logo.svg' />
       </div>
-    );
-  }
-
-  // version of the header just for mobile because it just has to be different
-  private renderHeaderSummaryMobile() {
-    if (this.selectedPageType !== 'summary') return null;
-
-    return (
-      <>
-        <div className={classWithModifiers('wrapped__header', 'summary-mobile')}>
-          <div className={classWithModifiers('wrapped__user', 'summary-mobile')}>
-            <a
-              className='wrapped__header-logo'
-              href={route('home')}
-            />
-            <a
-              className='wrapped__user-avatar'
-              href={this.userUrl}
-              style={{ backgroundImage: urlPresence(this.user.avatar_url) }}
-            />
-            <a
-              className={classWithModifiers('wrapped__username', 'summary-mobile')}
-              href={this.userUrl}
-            >
-              {this.user.username}
-            </a>
-          </div>
-          <img className='wrapped__summary-logo' src='/images/wrapped/wrapped-summary-logo.svg' />
-        </div>
-      </>
     );
   }
 
@@ -687,7 +737,7 @@ export default class WrappedShow extends React.Component<WrappedData> {
 
   private renderSummary() {
     const summary = this.props.summary;
-    const playcountPercentile = summary.scores.playcount.top_percent;
+    const playcountPercentile = Math.max(0.0001, round(summary.scores.playcount.top_percent, 4));
     const playcountPercentilePrecision = playcountPercentile < 0.01 ? 2 : 0;
 
     return (
@@ -697,7 +747,7 @@ export default class WrappedShow extends React.Component<WrappedData> {
             modifiers='fancy'
             title='Dedication level'
             tooltip='This is the percentile of how much you played relative to all other active users'
-            value={`top ${formatNumber(playcountPercentile, playcountPercentilePrecision, { style: 'percent' })}`}
+            value={`top ${formatPercent(playcountPercentile, playcountPercentilePrecision)}`}
           />
           <WrappedStat modifiers='fancy' title='Total playcount' value={summary.scores.playcount.playcount} />
           <WrappedStat modifiers='fancy' percent title='Average accuracy' value={summary.scores.acc} />
@@ -722,8 +772,22 @@ export default class WrappedShow extends React.Component<WrappedData> {
             value={summary.scores.pp}
           />
           <WrappedStat modifiers='fancy' title='Medals collected' value={summary.medals} />
-          <WrappedStat modifiers='fancy' skippable title='Replays watched by others' value={summary.replays} />
+          <WrappedStat modifiers='fancy' skippable title='Replay views' value={summary.replays} />
           <WrappedStat modifiers='fancy' skippable title='Daily challenge streak' value={summary.daily_challenge.highest_streak} />
+          {((this.props.summary.scores.plays_lazer ?? 0) > 0 || (this.props.summary.scores.plays_legacy ?? 0) > 0) &&
+            <WrappedStat
+              modifiers='fancy'
+              title='Plays mostly on'
+              value={this.getPlaysOnValue()}
+            />
+          }
+          {(this.props.summary.scores.mods ?? []).length > 0 &&
+            <WrappedStat
+              modifiers='fancy'
+              title='Most used mods'
+              value={<MostUsedMods mods={this.props.summary.scores.mods ?? []} />}
+            />
+          }
         </div>
         <div className='wrapped__bottom-stats'>
           <WrappedStatItems modifiers='fancy summary' title='Your favourite mappers'>
@@ -731,7 +795,7 @@ export default class WrappedShow extends React.Component<WrappedData> {
               <FavouriteMapper key={value.mapper_id} mapper={value} user={this.users.get(value.mapper_id)} />,
             )}
           </WrappedStatItems>
-          <WrappedStatItems modifiers='fancy summary' title='Your top plays'>
+          <WrappedStatItems modifiers='fancy summary summary-plays' title='Your top plays'>
             {summary.top_plays.map((value) => <TopPlay key={value.id} beatmap={this.beatmaps.get(value.beatmap_id)} play={value} />)}
           </WrappedStatItems>
         </div>
@@ -810,14 +874,11 @@ export default class WrappedShow extends React.Component<WrappedData> {
             )}
             <div className='wrapped__stats wrapped__stats--dense'>
               <WrappedStat round title='pp' tooltip={formatNumber(selectedItem.pp ?? 0)} value={selectedItem.pp} />
-              <WrappedStat
-                title='Rank'
-                value={
-                  <div className='wrapped__stat-value-icon'>
-                    <div className={classWithModifiers('score-rank', selectedItem.rank)} />
-                  </div>
-                }
-              />
+              <WrappedStatItems title='Rank'>
+                <div className='wrapped__stat-value-icon'>
+                  <div className={classWithModifiers('score-rank', selectedItem.rank)} />
+                </div>
+              </WrappedStatItems>
               <WrappedStat title='Score' value={selectedItem.total_score} />
               <WrappedStat percent title='Accuracy' value={selectedItem.accuracy} />
               <WrappedStat title='Max Combo' value={selectedItem.max_combo} />
@@ -828,14 +889,11 @@ export default class WrappedShow extends React.Component<WrappedData> {
                   value={attr.value}
                 />
               ))}
-              <WrappedStat
-                title='Mods'
-                value={
-                  <div className='wrapped__stat-value-icon'>
-                    {selectedItem.mods.map((mod) => <Mod key={mod.acronym} mod={mod} />)}
-                  </div>
-                }
-              />
+              <WrappedStatItems title='Mods'>
+                <div className='wrapped__stat-value-icon'>
+                  {selectedItem.mods.map((mod) => <Mod key={mod.acronym} mod={mod} />)}
+                </div>
+              </WrappedStatItems>
             </div>
           </div>
         )}
