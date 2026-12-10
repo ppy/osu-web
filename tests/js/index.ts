@@ -4,8 +4,6 @@
 // This builds the tests into a single bundle.
 
 import '../../resources/builds/locales/en';
-
-// Doesn't work when specified in karma config for some reason.
 import '../../resources/js/entrypoints/app';
 
 // webpack's require typings are different from node's

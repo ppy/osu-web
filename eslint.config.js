@@ -109,14 +109,14 @@ module.exports = defineConfig([
   },
   // globals for the cli stuff.
   {
-    files: ['*.js', 'resources/js/cli/*.js'],
+    files: ['*.js', 'resources/js/cli/*.js', 'tests/js/webpack.config.js'],
     languageOptions: {
       globals: globals.node,
     },
   },
   // globals for the browser stuff.
   {
-    files: ['resources/js/**/*.{js,ts,tsx}', 'tests/karma/**/*.{ts,tsx}'],
+    files: ['resources/js/**/*.{js,ts,tsx}', 'tests/js/**/*.{js,ts,tsx}'],
     languageOptions: {
       globals: globals.browser,
     },
@@ -127,7 +127,7 @@ module.exports = defineConfig([
       fixupConfigRules(react.configs.flat.recommended),
       reactHooks.configs.flat.recommended,
     ],
-    files: ['resources/js/**/*.{ts,tsx}', 'tests/karma/**/*.{ts,tsx}'],
+    files: ['resources/js/**/*.{ts,tsx}', 'tests/js/**/*.{ts,tsx}'],
     plugins: {
       perfectionist,
     },
@@ -274,10 +274,10 @@ module.exports = defineConfig([
     },
   },
   {
-    files: ['tests/karma/**/*.{ts,tsx}'],
+    files: ['tests/js/**/*.{ts,tsx}'],
     languageOptions: {
       parserOptions: {
-        project: 'tests/karma/tsconfig.json',
+        project: 'tests/js/tsconfig.json',
       },
     },
   },

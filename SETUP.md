@@ -345,12 +345,12 @@ The Dusk tests currently do not clean up completely, leaving behind test data in
 
 ## Javascript tests
 
-Javascript tests are run with Karma.
+JavaScript tests are bundled with Webpack and run in Headless Chrome with Jasmine Browser Runner.
 
-Karma is currently configured to use Headless Chrome by default; this will require Chrome or a standalone Headless Chrome to be already installed. If you are using Docker, Headless Chrome will already be installed in the container.
+Chrome or a standalone Headless Chrome must be installed. If you are using Docker, Headless Chrome is already installed in the container.
 
 ```
-yarn karma start --single-run
+yarn test
 ```
 
 or if using Docker:

@@ -54,7 +54,7 @@ _test() {
 
     case "$command" in
         browser) _test_browser "$@";;
-        js) exec yarn karma start --single-run --browsers ChromeCustom "$@";;
+        js) exec yarn test "$@";;
         phpunit) exec ./bin/phpunit.sh "$@";;
     esac
 }
