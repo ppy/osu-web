@@ -22,6 +22,7 @@ import UserRelationJson from './user-relation-json';
 import UserReplaysWatchedCountJson from './user-replays-watched-count-json';
 import UserStatisticsJson from './user-statistics-json';
 import UserStatisticsRulesetsJson from './user-statistics-rulesets-json';
+import UserVotingBannerJson from './user-voting-banner-json';
 
 type BeatmapsetStatusCountsJson = Partial<Record<BeatmapsetStatus, number>>;
 
@@ -86,6 +87,7 @@ interface UserJsonAvailableIncludes {
   unread_pm_count: number;
   user_achievements: UserAchievementJson[];
   user_preferences: UserPreferencesJson;
+  voting_banner: UserVotingBannerJson | null;
 }
 
 interface UserJsonDefaultAttributes {
@@ -114,7 +116,8 @@ export type ProfileHeaderIncludes =
   | 'groups'
   | 'mapping_follower_count'
   | 'previous_usernames'
-  | 'support_level';
+  | 'support_level'
+  | 'voting_banner';
 
 type UserJson = UserJsonDefaultAttributes & Partial<UserJsonAvailableIncludes>;
 
