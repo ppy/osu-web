@@ -151,7 +151,7 @@ export default class PlayDetailList extends React.Component<Props> {
     this.props.controller.apiShowMore(this.props.section);
   };
 
-  private readonly onUpdatePinOrder = (event: Event, ui: JQueryUI.SortableUIParams) => {
+  private readonly onUpdatePinOrder = (event: JQuery.TriggeredEvent<unknown, unknown, HTMLElement, unknown>, ui: JQueryUI.SortableUIParams) => {
     if (this.scores == null) {
       throw new Error('trying to update pin order with missing data');
     }
