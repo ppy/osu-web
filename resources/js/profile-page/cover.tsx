@@ -3,6 +3,7 @@
 
 import FlagCountry from 'components/flag-country';
 import FlagTeam from 'components/flag-team';
+import ProfileVotingBanner from 'components/profile-voting-banner';
 import { Spinner } from 'components/spinner';
 import UserAvatar from 'components/user-avatar';
 import UserGroupBadges from 'components/user-group-badges';
@@ -55,6 +56,12 @@ export default class Cover extends React.Component<Props> {
           </div>
         }
         <div className='profile-info__details'>
+          {showCover && this.props.user.voting_banner != null &&
+            <div className='profile-info__voting-banner'>
+              <ProfileVotingBanner banner={this.props.user.voting_banner} />
+            </div>
+          }
+
           {this.props.user.id === core.currentUser?.id ? (
             <a
               className='profile-info__avatar'

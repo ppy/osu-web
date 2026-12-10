@@ -587,6 +587,11 @@ return [
                 'title' => 'Activity Heatmap',
             ],
         ],
+
+        'voting_banner' => [
+            '_' => 'I  :voted',
+            'voted' => 'Voted',
+        ],
     ],
 
     'silenced_banner' => [

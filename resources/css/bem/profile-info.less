@@ -249,4 +249,15 @@
       font-size: @font-size--title-small-3;
     }
   }
+
+  &__voting-banner {
+    position: absolute;
+    bottom: 100%;
+    left: var(--gutter-size);
+    margin-bottom: 5px;
+
+    @media @desktop {
+      left: calc(var(--gutter-size) + var(--avatar-width) + var(--info-margin));
+    }
+  }
 }
