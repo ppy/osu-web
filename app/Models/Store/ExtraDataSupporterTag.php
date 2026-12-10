@@ -7,7 +7,6 @@ declare(strict_types=1);
 
 namespace App\Models\Store;
 
-use App\Exceptions\InvariantException;
 use App\Models\SupporterTag;
 use App\Models\User;
 use JsonSerializable;
@@ -31,25 +30,18 @@ class ExtraDataSupporterTag extends ExtraDataBase implements JsonSerializable
         ], ['null_missing' => true]);
 
         $targetId = $params['target_id'];
-        // Allow restricted users if it's themselves.
-        if ($targetId === $user->getKey()) {
-            $params['message'] = null;
-            $params['username'] = $user->username;
-        } else {
+        if ($targetId !== $user->getKey()) {
             $user = User::default()->where('user_id', $targetId)->firstOrFail();
-            $params['username'] = $user->username;
 
-            // fun
             if ($params['message'] !== null) {
-                $params['message'] = unzalgo(trim(str_replace("\r\n", "\n", $params['message'])));
-                if (mb_strlen($params['message']) > static::MAX_MESSAGE_LENGTH) {
-                    throw new InvariantException('message is too long');
-                }
-
-                $params['message'] = presence($params['message']);
+                $params['message'] = presence(unzalgo(trim(str_replace("\r\n", "\n", $params['message']))));
             }
+        } else {
+            // always force message to null for self and skip restricted user lookup.
+            $params['message'] = null;
         }
 
+        $params['username'] = $user->username;
         $params['duration'] = SupporterTag::getDuration($orderItemParams['cost']);
 
         return new static($params);
