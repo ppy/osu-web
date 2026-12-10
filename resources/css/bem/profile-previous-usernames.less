@@ -13,14 +13,14 @@
   transition: all 200ms cubic-bezier(0.22, 0.61, 0.36, 1);
   text-shadow: initial;
 
-  @media @desktop {
+  @media @{desktop} {
     width: 300px;
     pointer-events: none;
     margin: 5px;
   }
 
   &:hover {
-    @media @desktop {
+    @media @{desktop} {
       background-color: @osu-colour-b6;
       transform: translateY(-(@_icon-size + @_line-spacing));
       pointer-events: auto;
@@ -34,7 +34,7 @@
     transition: inherit;
     display: none;
 
-    @media @desktop {
+    @media @{desktop} {
       display: block;
       padding: @_spacing;
     }
@@ -56,7 +56,7 @@
       padding: @_spacing; // easier hover targeting
       display: none;
 
-      @media @desktop {
+      @media @{desktop} {
         display: block;
       }
     }
@@ -64,7 +64,7 @@
     &--with-title {
       margin-left: @_spacing; // better tooltip positioning
 
-      @media @desktop {
+      @media @{desktop} {
         display: none;
       }
     }

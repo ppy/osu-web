@@ -15,7 +15,7 @@
   transition: 50ms ease-in-out;
 
   &:hover {
-    @media @desktop {
+    @media @{desktop} {
       .@{_top}__image {
         transform: scale(1.02);
       }
@@ -27,7 +27,7 @@
     display: flex;
     justify-content: space-between;
 
-    @media @mobile {
+    @media @{mobile} {
       align-items: center;
     }
   }
@@ -46,7 +46,7 @@
     font-weight: bold;
     padding-bottom: 5px;
 
-    @media @mobile {
+    @media @{mobile} {
       font-size: 12px;
     }
   }
@@ -55,7 +55,7 @@
     color: @osu-colour-f1;
     font-size: 12px;
 
-    @media @mobile {
+    @media @{mobile} {
       font-size: 9px;
     }
   }
@@ -63,7 +63,7 @@
   &__registrations {
     font-size: @font-size--title-small-2;
 
-    @media @mobile {
+    @media @{mobile} {
       font-size: 12px;
       display: flex;
       flex-direction: column-reverse;

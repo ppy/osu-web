@@ -14,7 +14,7 @@
   z-index: @z-index--beatmaps-panel;
   --panel-height: @beatmapset-panel-height;
 
-  @media @desktop {
+  @media @{desktop} {
     padding-top: @border-radius-large;
     --panel-height: @beatmapset-panel-normal-height-desktop;
   }
@@ -33,7 +33,7 @@
   }
 
   &--size-extra {
-    @media @desktop {
+    @media @{desktop} {
       --panel-height: @beatmapset-panel-extra-height-desktop;
     }
   }

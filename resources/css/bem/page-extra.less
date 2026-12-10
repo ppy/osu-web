@@ -19,7 +19,7 @@
   font-size: @font-size--title-small;
   border-radius: @border-radius-large;
 
-  @media @desktop {
+  @media @{desktop} {
     --gutter: var(--gutter-desktop);
     --outer-gutter: var(--outer-gutter-desktop);
   }
@@ -45,7 +45,7 @@
     right: var(--inner-gutter);
     top: var(--padding-vertical);
 
-    @media @desktop {
+    @media @{desktop} {
       width: var(--inner-gutter);
       right: 0;
     }
@@ -74,7 +74,7 @@
     display: grid;
     gap: 10px;
 
-    @media @desktop {
+    @media @{desktop} {
       grid-template-columns: 1fr 1fr;
     }
   }

@@ -13,7 +13,7 @@
   display: grid;
   grid-template-rows: auto 1fr auto;
 
-  @media @desktop {
+  @media @{desktop} {
     width: auto;
     margin: @grid-gutter-width;
   }
@@ -30,7 +30,7 @@
   &__diff-mode {
     position: relative;
 
-    @media @desktop {
+    @media @{desktop} {
       overflow-y: auto;
     }
   }
@@ -58,7 +58,7 @@
       grid-template-columns: 1fr;
       overflow-y: auto;
 
-      @media @desktop {
+      @media @{desktop} {
         grid-auto-flow: column;
         grid-auto-columns: 1fr;
         overflow-y: hidden;

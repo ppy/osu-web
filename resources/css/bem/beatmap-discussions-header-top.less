@@ -7,7 +7,7 @@
   --box-height: 50px;
   --gutter: @gutter-beatmapset;
 
-  @media @desktop {
+  @media @{desktop} {
     --gutter: @gutter-beatmapset-desktop;
   }
 
@@ -23,7 +23,7 @@
     grid-template-columns: 1fr auto;
     background-color: hsl(var(--hsl-b4));
 
-    @media @narrow {
+    @media @{narrow} {
       grid-template-areas: "stats" "owners" "chart";
     }
   }
@@ -58,7 +58,7 @@
       margin-top: 10px;
     }
 
-    @media @desktop {
+    @media @{desktop} {
       align-self: flex-end;
 
       & + & {
@@ -80,7 +80,7 @@
     flex-direction: column;
     position: relative;
 
-    @media @desktop {
+    @media @{desktop} {
       justify-content: space-between;
       flex-direction: row;
     }
@@ -99,7 +99,7 @@
     display: flex;
     flex-wrap: wrap;
 
-    @media @desktop {
+    @media @{desktop} {
       margin-bottom: -5px;
       margin-left: 5px;
     }

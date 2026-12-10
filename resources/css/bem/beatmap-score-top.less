@@ -17,7 +17,7 @@
   padding: 10px 20px;
   pointer-events: none;
 
-  @media @desktop {
+  @media @{desktop} {
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
   }
@@ -122,7 +122,7 @@
     justify-content: space-around;
     gap: 10px;
 
-    @media @desktop {
+    @media @{desktop} {
       justify-content: flex-end;
     }
 
@@ -154,7 +154,7 @@
     position: relative;
 
     &--left {
-      @media @desktop {
+      @media @{desktop} {
         display: grid;
         grid-template-columns: subgrid;
         grid-column: 1 / 4;
@@ -165,7 +165,7 @@
       flex-wrap: wrap;
       align-items: flex-start;
 
-      @media @desktop {
+      @media @{desktop} {
         justify-content: flex-end;
       }
     }

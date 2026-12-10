@@ -14,7 +14,7 @@
   flex-direction: column;
   position: relative;
 
-  @media @desktop {
+  @media @{desktop} {
     flex-direction: row;
   }
 
@@ -23,12 +23,12 @@
     flex: 1;
     position: relative;
 
-    @media @desktop {
+    @media @{desktop} {
       flex: none;
     }
 
     &--buttons {
-      @media @desktop {
+      @media @{desktop} {
         margin: 0;
         position: absolute;
         right: @gutter-v2-desktop;
@@ -42,7 +42,7 @@
     }
 
     &--player {
-      @media @desktop {
+      @media @{desktop} {
         flex: 1;
       }
     }

@@ -9,14 +9,14 @@
   flex: 1 0 auto;
   flex-direction: column;
 
-  @media @desktop {
+  @media @{desktop} {
     flex-direction: row;
   }
 
   &--artist {
     flex-direction: column-reverse;
     background-color: @osu-colour-b5;
-    @media @desktop {
+    @media @{desktop} {
       flex-direction: row;
       background: none;
     }
@@ -29,7 +29,7 @@
   &__content {
     padding: 20px 20px 10px;
 
-    @media @desktop {
+    @media @{desktop} {
       flex-basis: (100% / 3);
       max-width: (100% / 3);
 
@@ -51,7 +51,7 @@
   }
 
   &__sidebar {
-    @media @desktop {
+    @media @{desktop} {
       height: 100%;
       margin-left: 10px;
     }

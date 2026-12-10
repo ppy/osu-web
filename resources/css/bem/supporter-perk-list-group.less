@@ -10,7 +10,7 @@
   width: calc(33% - 10px);
   margin-bottom: 20px;
 
-  @media @mobile {
+  @media @{mobile} {
     align-items: center;
     display: flex;
     width: calc(100% - 10px);
@@ -24,7 +24,7 @@
     flex-direction: row-reverse;
     margin-bottom: 5px;
 
-    @media @mobile {
+    @media @{mobile} {
       flex-direction: column-reverse;
       text-align: left;
       align-items: flex-start;
@@ -43,7 +43,7 @@
     flex-shrink: 0;
     object-fit: cover;
 
-    @media @mobile {
+    @media @{mobile} {
       align-self: center;
       flex-shrink: 1;
       max-width: calc(100% - 40px);
@@ -57,7 +57,7 @@
     padding: 0 20px;
 
     .@{top}--image & {
-      @media @desktop {
+      @media @{desktop} {
         margin-right: -45px;
       }
     }
@@ -81,7 +81,7 @@
       align-items: center;
       flex-direction: row-reverse;
 
-      @media @mobile {
+      @media @{mobile} {
         flex-direction: row;
       }
     }

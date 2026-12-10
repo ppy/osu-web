@@ -29,7 +29,7 @@
   &--list {
     --avatar-size: 40px;
 
-    @media @narrow {
+    @media @{narrow} {
       --card-item-spacing: 6px;
       --icon-gutter: 4px;
       --status-icon-margin: 0;
@@ -281,7 +281,7 @@
     flex: none;
 
     .@{top}--list &--card {
-      @media @narrow {
+      @media @{narrow} {
         display: none;
       }
     }
@@ -325,7 +325,7 @@
       font-size: 12px;
     }
 
-    @media @mobile {
+    @media @{mobile} {
       display: none;
     }
   }
@@ -342,7 +342,7 @@
       text-align: right;
     }
 
-    @media @narrow {
+    @media @{narrow} {
       display: none;
     }
   }

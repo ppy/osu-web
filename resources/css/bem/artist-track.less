@@ -17,7 +17,7 @@
   gap: 5px;
   align-items: center;
 
-  @media @desktop {
+  @media @{desktop} {
     --cover-size: 40px;
     gap: 0;
   }
@@ -33,7 +33,7 @@
   }
 
   &--large {
-    @media @desktop {
+    @media @{desktop} {
       --cover-size: 60px;
     }
   }
@@ -71,7 +71,7 @@
   }
 
   &__col {
-    @media @desktop {
+    @media @{desktop} {
       margin: 0 10px;
     }
 
@@ -81,13 +81,13 @@
       flex-direction: column;
       align-items: flex-end;
 
-      @media @desktop {
+      @media @{desktop} {
         margin: 0;
       }
     }
 
     &--buttons {
-      @media @desktop {
+      @media @{desktop} {
         margin: 0 5px;
       }
     }
@@ -98,7 +98,7 @@
       align-items: center;
       width: 60px;
 
-      @media @desktop {
+      @media @{desktop} {
         // first column should be just enough for two digits minute
         grid-template: "genre genre" auto "length bpm" auto / 35px 1fr;
         width: 100px;
@@ -108,7 +108,7 @@
     &--names {
       min-width: 0;
 
-      @media @desktop {
+      @media @{desktop} {
         margin-left: 20px;
       }
     }

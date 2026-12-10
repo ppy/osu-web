@@ -7,7 +7,7 @@
   background: @osu-colour-b5;
   flex-direction: column;
 
-  @media @desktop {
+  @media @{desktop} {
     padding: 0 @gutter-v2-desktop;
     flex-direction: row;
     align-items: flex-start;
@@ -41,7 +41,7 @@
     flex: none;
     width: 100%;
 
-    @media @desktop {
+    @media @{desktop} {
       margin-right: 10px;
       width: calc(60% - 10px);
     }
@@ -57,7 +57,7 @@
     display: flex;
     align-items: flex-end;
 
-    @media @desktop {
+    @media @{desktop} {
       padding-left: 0;
     }
   }
@@ -85,7 +85,7 @@
     margin: 0;
     padding: 20px var(--padding-x);
 
-    @media @desktop {
+    @media @{desktop} {
       .default-box-shadow();
       --padding-x: 10px;
       margin-left: 10px;

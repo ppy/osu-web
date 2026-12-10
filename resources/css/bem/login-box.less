@@ -13,7 +13,7 @@
   z-index: @z-index--nav-float;
   top: @navbar-height;
 
-  @media @desktop {
+  @media @{desktop} {
     top: @nav2-height;
     transition: top var(--header-pinned-animation-duration);
 
@@ -23,7 +23,7 @@
   }
 
   &--landing {
-    @media @desktop {
+    @media @{desktop} {
       position: relative;
       top: 0;
     }
@@ -42,14 +42,14 @@
     transition: none;
     color: #999;
 
-    @media @desktop {
+    @media @{desktop} {
       .default-border-radius();
       width: 300px;
       margin-top: 5px; // sync with Nav2#centerPopup
     }
 
     &--captcha {
-      @media @desktop {
+      @media @{desktop} {
         width: 342px; // so the captcha box (in dark mode) looks visually as wide as the input boxes
       }
     }
@@ -69,7 +69,7 @@
 
     font-size: @font-size--phone-input;
 
-    @media @desktop {
+    @media @{desktop} {
       font-size: inherit;
     }
 

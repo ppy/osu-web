@@ -6,7 +6,7 @@
   align-items: start;
   gap: 15px;
 
-  @media @desktop {
+  @media @{desktop} {
     grid-template-columns: 1fr auto auto;
   }
 
@@ -29,7 +29,7 @@
       --align-items-desktop: flex-start;
     }
 
-    @media @desktop {
+    @media @{desktop} {
       flex-direction: row;
       justify-content: space-between;
       align-items: var(--align-items-desktop);
@@ -42,7 +42,7 @@
     height: var(--separator-size);
     width: 100%;
 
-    @media @desktop {
+    @media @{desktop} {
       height: 100%;
       width: var(--separator-size);
     }

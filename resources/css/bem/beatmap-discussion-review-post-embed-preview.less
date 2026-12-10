@@ -33,7 +33,7 @@
     display: flex;
     align-items: flex-start;
 
-    @media @mobile {
+    @media @{mobile} {
       flex-direction: column;
     }
   }
@@ -64,13 +64,13 @@
     }
 
     .@{_top}__selectors > & {
-      @media @desktop {
+      @media @{desktop} {
         display: none;
       }
     }
 
     .@{_top}__content > & {
-      @media @mobile {
+      @media @{mobile} {
         display: none;
       }
     }
@@ -80,13 +80,13 @@
     padding: 5px;
 
     .@{_top}__selectors > & {
-      @media @desktop {
+      @media @{desktop} {
         display: none;
       }
     }
 
     .@{_top}__content > & {
-      @media @mobile {
+      @media @{mobile} {
         display: none;
       }
     }
@@ -119,11 +119,11 @@
     display: flex;
     user-select: none; // workaround for slatejs 'Cannot resolve a Slate point from DOM point' nonsense
 
-    @media @desktop {
+    @media @{desktop} {
       width: 130px;
     }
 
-    @media @mobile {
+    @media @{mobile} {
       width: 100%;
     }
   }
@@ -139,13 +139,13 @@
     align-self: stretch;
 
     .@{_top}__selectors > & {
-      @media @desktop {
+      @media @{desktop} {
         display: none;
       }
     }
 
     .@{_top}__content > & {
-      @media @mobile {
+      @media @{mobile} {
         display: none;
       }
     }

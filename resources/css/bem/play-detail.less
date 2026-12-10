@@ -23,7 +23,7 @@
   position: relative;
   margin: 2px 0;
 
-  @media @desktop {
+  @media @{desktop} {
     display: flex;
     min-height: auto;
     background-color: transparent;
@@ -42,7 +42,7 @@
   }
 
   &--pin-sortable {
-    @media @desktop {
+    @media @{desktop} {
       margin-left: calc(-1 * var(--pin-sortable-handle-width));
     }
   }
@@ -61,7 +61,7 @@
   &__artist {
     display: block;
 
-    @media @desktop {
+    @media @{desktop} {
       display: inline;
     }
   }
@@ -95,7 +95,7 @@
     pointer-events: none;
 
     &--bottom {
-      @media @desktop {
+      @media @{desktop} {
         display: flex;
         padding: 0;
       }
@@ -108,7 +108,7 @@
       align-items: center;
       min-width: 0;
 
-      @media @desktop {
+      @media @{desktop} {
         flex: 1;
         border-radius: var(--border-radius) 0 0 var(--border-radius);
         padding-top: @_padding-vertical-desktop;
@@ -125,7 +125,7 @@
     position: relative;
 
     &--extra {
-      @media @desktop {
+      @media @{desktop} {
         display: none;
       }
     }
@@ -135,7 +135,7 @@
       display: none;
       position: relative;
 
-      @media @desktop {
+      @media @{desktop} {
         display: block;
         height: 20px;
         width: 40px;
@@ -148,7 +148,7 @@
     margin-top: 10px;
     flex-wrap: wrap;
 
-    @media @desktop {
+    @media @{desktop} {
       max-width: 400px; // avoid squashing too much of the left side
       align-items: center;
       padding: @_padding-vertical-desktop 10px;
@@ -163,7 +163,7 @@
     justify-content: space-between;
     gap: 5px;
 
-    @media @desktop {
+    @media @{desktop} {
       display: contents;
     }
   }
@@ -177,7 +177,7 @@
     height: @_icon-height;
     pointer-events: auto;
 
-    @media @desktop {
+    @media @{desktop} {
       top: 0;
       left: 100%;
       width: var(--inner-gutter);
@@ -194,7 +194,7 @@
     color: @osu-colour-h1;
     pointer-events: auto;
 
-    @media @desktop {
+    @media @{desktop} {
       .center-content();
       position: relative;
       right: auto;
@@ -208,7 +208,7 @@
     }
 
     &::before {
-      @media @desktop {
+      @media @{desktop} {
         content: "";
         width: 10px;
         height: 100%;
@@ -235,7 +235,7 @@
     align-items: center;
     height: @_icon-height;
 
-    @media @desktop {
+    @media @{desktop} {
       height: initial;
       padding: @_padding-vertical-desktop 10px;
       background-color: var(--bg-main);

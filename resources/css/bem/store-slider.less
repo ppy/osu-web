@@ -13,7 +13,7 @@
   // the 2px is to add a gap between the callout and the page edge.
   padding: 0 (@slider-callout--width / 2 - @gutter-v2 + 2px);
 
-  @media @desktop {
+  @media @{desktop} {
     padding: 0
       (
         (@slider-callout--width + @callout-extension) / 2 - @gutter-v2-desktop +
@@ -45,7 +45,7 @@
     width: @slider-callout--width;
     position: relative;
 
-    @media @desktop {
+    @media @{desktop} {
       // make fatter for wider viewports.
       width: @slider-callout--width + @callout-extension;
     }

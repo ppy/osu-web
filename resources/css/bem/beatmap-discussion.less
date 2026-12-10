@@ -65,7 +65,7 @@
 
     // hightlighted will override ::after
     &::before {
-      @media @mobile {
+      @media @{mobile} {
         overflow-anchor: none;
         content: "";
         position: absolute;
@@ -97,7 +97,7 @@
       }
     }
 
-    @media @desktop {
+    @media @{desktop} {
       .default-border-radius();
     }
   }
@@ -120,7 +120,7 @@
     width: 5px;
     height: 100%;
 
-    @media @desktop {
+    @media @{desktop} {
       border-radius: @border-radius-base 0 0 @border-radius-base;
     }
 
@@ -177,7 +177,7 @@
     gap: 10px;
 
     .@{_top}--horizontal-desktop & {
-      @media @desktop {
+      @media @{desktop} {
         grid-template-areas: "user message actions";
         grid-template-columns: auto 1fr auto;
       }
@@ -214,7 +214,7 @@
     margin: 0 @_top-padding-x @_top-padding-y;
 
     .@{_top}--horizontal-desktop & {
-      @media @desktop {
+      @media @{desktop} {
         margin: @_top-padding-y 0;
       }
     }
@@ -225,7 +225,7 @@
     margin-left: @_top-padding-x;
 
     .@{_top}--horizontal-desktop & {
-      @media @desktop {
+      @media @{desktop} {
         margin-bottom: @_top-padding-y;
         border-right: 2px solid var(--group-colour, hsl(var(--hsl-b5)));
       }

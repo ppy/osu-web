@@ -5,7 +5,7 @@
   display: grid;
   gap: 15px 5px;
 
-  @media @desktop {
+  @media @{desktop} {
     gap: 5px;
   }
 
@@ -60,7 +60,7 @@
       --grid-rows: calc(var(--vh, 1vh) * 70) auto;
     }
 
-    @media @desktop {
+    @media @{desktop} {
       --grid-columns: var(--grid-columns-desktop);
       --grid-rows: var(--grid-rows-desktop);
       align-items: var(--align-items-desktop);
