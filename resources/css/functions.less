@@ -77,7 +77,7 @@
 .page-width-default() {
   .page-width();
 
-  @media @desktop {
+  @media @{desktop} {
     .page-width-desktop();
   }
 }
@@ -103,7 +103,7 @@
   padding-left: (@gutter-v2 + @adjustment);
   padding-right: (@gutter-v2 + @adjustment);
 
-  @media @desktop {
+  @media @{desktop} {
     padding-left: (@gutter-v2-desktop + @adjustment);
     padding-right: (@gutter-v2-desktop + @adjustment);
   }

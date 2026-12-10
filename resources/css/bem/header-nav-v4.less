@@ -15,7 +15,7 @@
   font-size: @font-size--normal;
   position: relative;
 
-  @media @desktop {
+  @media @{desktop} {
     --header-nav-item-padding-y: 15px;
     font-size: @font-size--title-small;
     display: flex;
@@ -62,7 +62,7 @@
       transform: scaleY(0);
     }
 
-    @media @desktop {
+    @media @{desktop} {
       &::before {
         content: "";
         position: absolute;

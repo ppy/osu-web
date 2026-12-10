@@ -20,7 +20,7 @@
     background-color: var(--forum-item-background-color-hover);
   }
 
-  @media @desktop {
+  @media @{desktop} {
     margin-left: -@forum-item-overflow-desktop;
     margin-right: -@forum-item-overflow-desktop;
     padding-left: (@forum-item-overflow-desktop - @_content-margin);
@@ -44,7 +44,7 @@
     align-self: center;
     flex: none;
 
-    @media @desktop {
+    @media @{desktop} {
       display: none;
     }
   }
@@ -61,7 +61,7 @@
     justify-content: center;
     position: relative;
 
-    @media @desktop {
+    @media @{desktop} {
       will-change: transform;
       transform: @forum-item-animate;
     }
@@ -76,7 +76,7 @@
     width: 300px;
     display: none;
 
-    @media @desktop {
+    @media @{desktop} {
       display: flex;
     }
   }
@@ -109,7 +109,7 @@
     flex-wrap: wrap;
     display: none;
 
-    @media @desktop {
+    @media @{desktop} {
       display: flex;
     }
   }

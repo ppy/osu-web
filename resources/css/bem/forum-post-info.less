@@ -11,7 +11,7 @@
   text-align: center;
   width: 45px;
 
-  @media @desktop {
+  @media @{desktop} {
     width: 180px;
     padding: 10px;
   }
@@ -20,7 +20,7 @@
     margin: 5px 0;
     display: none;
 
-    @media @desktop {
+    @media @{desktop} {
       display: block;
     }
 
@@ -28,7 +28,7 @@
       width: 100%;
       display: block;
 
-      @media @desktop {
+      @media @{desktop} {
         padding: 0 40px;
       }
     }
@@ -48,7 +48,7 @@
     &--group-badge-playmodes {
       display: none;
 
-      @media @mobile {
+      @media @{mobile} {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
@@ -76,7 +76,7 @@
       border-radius: 10000px;
       width: 100%;
 
-      @media @desktop {
+      @media @{desktop} {
         font-size: 8px; // icon size
         min-width: 50px;
         width: auto;

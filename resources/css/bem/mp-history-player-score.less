@@ -25,7 +25,7 @@
     --shapes-size: 10px;
   }
 
-  @media @desktop {
+  @media @{desktop} {
     grid-template-columns: subgrid;
     grid-column: 1 / -1;
   }
@@ -48,7 +48,7 @@
 
     border-radius: @border-radius-base 0 0 @border-radius-base;
 
-    @media @desktop {
+    @media @{desktop} {
       background-size: contain;
       background-position: bottom left;
       background-repeat: no-repeat;
@@ -73,7 +73,7 @@
     position: relative;
     pointer-events: none;
 
-    @media @desktop {
+    @media @{desktop} {
       padding-left: var(--padding-left-desktop);
       padding-right: var(--padding-h);
       display: grid;
@@ -87,7 +87,7 @@
     display: flex;
     grid-column: 1 / -1;
 
-    @media @desktop {
+    @media @{desktop} {
       padding: 0 10px; // TODO: replace with gap at __main if fixed in firefox
       grid-column: initial;
     }
@@ -95,7 +95,7 @@
     &--mods {
       order: 1;
       grid-column: 1 / 2;
-      @media @desktop {
+      @media @{desktop} {
         order: 0;
         grid-column: initial;
       }
@@ -104,7 +104,7 @@
     &--rank {
       order: 1;
       grid-column: 2 / 3;
-      @media @desktop {
+      @media @{desktop} {
         padding-right: 0; // TODO: replace with gap at __main if fixed in firefox
         order: 0;
         grid-column: initial;
@@ -116,7 +116,7 @@
       align-items: baseline;
       gap: 2px;
 
-      @media @desktop {
+      @media @{desktop} {
         align-items: center;
         display: grid;
         grid-template-columns: subgrid;
@@ -130,7 +130,7 @@
       justify-content: center;
       gap: 5px;
       min-width: 0;
-      @media @desktop {
+      @media @{desktop} {
         padding-left: 0; // TODO: replace with gap at __main if fixed in firefox
       }
     }
@@ -155,7 +155,7 @@
     flex: 1;
     gap: 3px;
 
-    @media @desktop {
+    @media @{desktop} {
       flex-direction: row;
       gap: 20px;
       grid-column: 1 / -1;
@@ -164,7 +164,7 @@
     &--first {
       flex-direction: column-reverse;
 
-      @media @desktop {
+      @media @{desktop} {
         display: grid;
         grid-template-columns: subgrid;
         gap: 40px;
@@ -220,7 +220,7 @@
       font-size: 20px;
       color: @osu-colour-pink-1;
 
-      @media @desktop {
+      @media @{desktop} {
         font-size: 25px;
       }
     }

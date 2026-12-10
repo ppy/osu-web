@@ -70,7 +70,7 @@
   min-width: 0;
   .own-layer();
 
-  @media @desktop {
+  @media @{desktop} {
     --global-beatmap-link-pointer-events: auto;
     --info-bg: linear-gradient(
       0.25turn,
@@ -112,13 +112,13 @@
   &--beatmaps-popup-visible {
     --border-cover-opacity: 1;
 
-    @media @desktop {
+    @media @{desktop} {
       .desktop-hover();
     }
   }
 
   &--mobile-expanded {
-    @media @mobile {
+    @media @{mobile} {
       --menu-opacity: 1;
       --menu-container-width: @_menu-width-visible;
       --play-bg: hsla(var(--hsl-b6), 0.8);
@@ -128,7 +128,7 @@
   }
 
   &--size-extra {
-    @media @desktop {
+    @media @{desktop} {
       --panel-height: @beatmapset-panel-extra-height-desktop;
       --stats-grid-template: "hype play-count date"
         "nominations favourite-count ." / auto auto auto;
@@ -138,7 +138,7 @@
   }
 
   &--size-normal {
-    @media @desktop {
+    @media @{desktop} {
       --source-display: none;
     }
   }
@@ -212,7 +212,7 @@
       border-radius: @border-radius-large - 1px;
       background-color: hsl(var(--hsl-b3));
 
-      @media @desktop {
+      @media @{desktop} {
         display: none;
       }
     }
@@ -261,7 +261,7 @@
       margin: 0 calc(var(--gutter) * -1);
       align-items: center;
 
-      @media @mobile {
+      @media @{mobile} {
         position: absolute;
         left: calc(var(--play-width) * -1);
         top: 100%;
@@ -296,7 +296,7 @@
       max-width: 100%;
       white-space: nowrap;
 
-      @media @desktop {
+      @media @{desktop} {
         margin-bottom: 2px;
       }
     }
@@ -337,7 +337,7 @@
     border-radius: 0 @border-radius-large @border-radius-large 0;
     transition: var(--transition);
 
-    @media @desktop {
+    @media @{desktop} {
       overflow: visible;
     }
 
@@ -394,7 +394,7 @@
     bottom: 0;
     right: 0;
 
-    @media @desktop {
+    @media @{desktop} {
       display: none;
     }
   }
@@ -412,7 +412,7 @@
       color: hsl(var(--hsl-orange-1));
     }
 
-    @media @mobile {
+    @media @{mobile} {
       transition: var(--transition);
     }
   }

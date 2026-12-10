@@ -28,13 +28,13 @@
     flex: none;
     min-width: 0;
 
-    @media @desktop {
+    @media @{desktop} {
       flex-direction: row;
       flex: 1;
     }
 
     .@{_top}--reply & {
-      @media @desktop {
+      @media @{desktop} {
         padding-left: @beatmap-discussion--reply-padding;
         padding-right: @beatmap-discussion--reply-padding;
       }

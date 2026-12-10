@@ -16,7 +16,7 @@
   font-size: @font-size--title-small;
   position: relative;
 
-  @media @desktop {
+  @media @{desktop} {
     &:hover {
       background: linear-gradient(
         to right,
@@ -27,7 +27,7 @@
     }
   }
 
-  @media @mobile {
+  @media @{mobile} {
     margin-left: 0;
     padding-left: 0;
   }
@@ -40,7 +40,7 @@
       @osu-colour-b4 33%,
       @osu-colour-b4 100%
     );
-    @media @mobile {
+    @media @{mobile} {
       background: @osu-colour-b4;
     }
   }
@@ -54,7 +54,7 @@
       color: white;
     }
 
-    @media @desktop {
+    @media @{desktop} {
       position: absolute;
       opacity: 0;
       height: 100%;
@@ -65,7 +65,7 @@
       }
     }
 
-    @media @mobile {
+    @media @{mobile} {
       display: none;
 
       .@{top}--selected & {
@@ -84,7 +84,7 @@
     margin-left: @tile-margin;
     min-width: 0;
 
-    @media @mobile {
+    @media @{mobile} {
       margin-left: @indicator-width * 2;
     }
   }
@@ -106,7 +106,7 @@
       animation: glow-pulse 2s infinite;
     }
 
-    @media @desktop {
+    @media @{desktop} {
       margin-left: -$width;
 
       .@{top}:hover & {
@@ -114,7 +114,7 @@
       }
     }
 
-    @media @mobile {
+    @media @{mobile} {
       margin-left: @indicator-width;
     }
   }
@@ -123,7 +123,7 @@
     flex: 1;
     text-align: left;
 
-    @media @mobile {
+    @media @{mobile} {
       display: none;
 
       .@{top}--selected & {
@@ -142,7 +142,7 @@
       opacity: 1;
     }
 
-    @media @mobile {
+    @media @{mobile} {
       display: none;
     }
   }
@@ -153,7 +153,7 @@
     margin-right: 10px;
     flex-shrink: 0;
 
-    @media @mobile {
+    @media @{mobile} {
       margin: 0 5px;
     }
   }

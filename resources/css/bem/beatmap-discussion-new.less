@@ -29,7 +29,7 @@
     padding: 10px @_side-padding;
     justify-content: space-between;
 
-    @media @mobile {
+    @media @{mobile} {
       flex-direction: column;
     }
   }
@@ -93,7 +93,7 @@
     flex: 1 0 auto;
     font-size: @font-size--phone-input;
 
-    @media @mobile {
+    @media @{mobile} {
       max-height: calc(40 * var(--vh, 1vh));
     }
 
@@ -101,7 +101,7 @@
       color: @osu-colour-b1;
     }
 
-    @media @desktop {
+    @media @{desktop} {
       font-size: inherit;
     }
   }

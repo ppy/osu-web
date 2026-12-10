@@ -8,7 +8,7 @@
   padding: 0 20px;
   font-size: @font-size--normal;
 
-  @media @desktop {
+  @media @{desktop} {
     flex-direction: row;
   }
 
@@ -17,7 +17,7 @@
     flex-direction: column;
     padding: 15px 0;
 
-    @media @desktop {
+    @media @{desktop} {
       flex: 1;
       margin: 0 10px;
     }
@@ -29,7 +29,7 @@
       padding-right: 15px;
       background-color: hsl(var(--hsl-b3));
 
-      @media @desktop {
+      @media @{desktop} {
         flex: none;
         width: @beatmapset-float-box-width;
       }

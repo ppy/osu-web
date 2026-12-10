@@ -10,7 +10,7 @@
   &__data {
     font-size: @font-size--title-small;
 
-    @media @desktop {
+    @media @{desktop} {
       font-size: inherit;
     }
     &--name {
@@ -40,7 +40,7 @@
       grid-template-areas: "name name name name" ". weight quantity value";
       grid-template-columns: 1fr repeat(3, minmax(50px, max-content));
 
-      @media @narrow-up {
+      @media @{narrow-up} {
         grid-template-areas: "name weight quantity value";
         grid-template-columns: 1fr repeat(3, minmax(100px, max-content));
         grid-template-rows: auto;

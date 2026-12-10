@@ -7,18 +7,18 @@
   // not needed for inertial scrolling but draws the scrollbar in front of the icons when scrolling on mobile safari.
   -webkit-overflow-scrolling: touch;
 
-  @media @desktop {
+  @media @{desktop} {
     padding: 0 0 10px;
   }
 
-  @media @mobile {
+  @media @{mobile} {
     display: flex;
     width: 100vw;
     overflow-x: auto;
   }
 
   &__group {
-    @media @mobile {
+    @media @{mobile} {
       display: flex;
     }
   }
@@ -36,7 +36,7 @@
     left: 0;
     z-index: 1; // keep above items
 
-    @media @mobile {
+    @media @{mobile} {
       padding: 5px;
     }
   }
@@ -44,13 +44,13 @@
   &__header-text {
     text-transform: uppercase;
 
-    @media @mobile {
+    @media @{mobile} {
       display: none;
     }
   }
 
   &__header-icon {
-    @media @mobile {
+    @media @{mobile} {
       align-self: center;
     }
   }
@@ -58,7 +58,7 @@
   &__layer {
     .own-layer();
 
-    @media @mobile {
+    @media @{mobile} {
       display: flex;
       flex-direction: row;
     }

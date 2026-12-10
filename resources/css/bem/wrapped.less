@@ -67,7 +67,7 @@
   display: flex;
   flex-direction: column;
 
-  @media @desktop {
+  @media @{desktop} {
     --content-left: 120px; // --page-gutter
     --header-height: 50px;
     --mark-offset: -60px;
@@ -95,7 +95,7 @@
     --mark-opacity: 0;
     --page-mark-top: 0;
 
-    @media @desktop {
+    @media @{desktop} {
       --avatar-padding: 4px;
       --header-height: 70px;
       --header-username-weight: bold;
@@ -286,14 +286,14 @@
       0 2px 4px 0 rgba(0, 0, 0, 0.25),
       0 4px 8px 0 rgba(0, 0, 0, 0.25);
 
-    @media @narrow-up {
+    @media @{narrow-up} {
       --border-radius: 12px; // also sets on beatmap-cover
       --list-item-height: 96px;
       --list-item-width: 96px;
     }
 
     &--beatmap {
-      @media @narrow-up {
+      @media @{narrow-up} {
         --list-item-selected-width: calc(var(--list-item-width) * 2);
       }
     }
@@ -332,7 +332,7 @@
       // based on cover image dimension
       --list-item-width: calc(400 / 140 * var(--list-item-height));
 
-      @media @narrow-up {
+      @media @{narrow-up} {
         --list-item-height: 48px;
       }
     }
@@ -348,13 +348,13 @@
     margin-left: var(--mark-offset);
     margin-bottom: 6px; // compensate for missing thingy
 
-    @media @narrow-up {
+    @media @{narrow-up} {
       flex-direction: row;
       align-items: center;
       gap: 6px;
     }
 
-    @media @desktop {
+    @media @{desktop} {
       margin-bottom: 0;
       transition: all ease-in-out 200ms;
       flex-wrap: nowrap;
@@ -370,7 +370,7 @@
     &--summary {
       display: none;
 
-      @media @narrow-up {
+      @media @{narrow-up} {
         display: flex;
       }
     }
@@ -391,7 +391,7 @@
     background-position: center;
     background-image: url("~@images/wrapped/circle.svg");
 
-    @media @desktop {
+    @media @{desktop} {
       position: absolute;
       // the positioning is magic.
       left: 134px;
@@ -406,7 +406,7 @@
     font-size: 30px;
     font-weight: bold;
 
-    @media @desktop {
+    @media @{desktop} {
       .center-content();
       // attempt to vertically align with page number
       position: absolute;
@@ -435,7 +435,7 @@
   &__share-label {
     display: none;
 
-    @media @desktop {
+    @media @{desktop} {
       display: initial;
     }
   }
@@ -463,7 +463,7 @@
   &__summary-logo {
     position: relative;
 
-    @media @narrow-up {
+    @media @{narrow-up} {
       display: none;
     }
   }
@@ -605,7 +605,7 @@
       display: flex;
       flex-direction: column;
 
-      @media @desktop {
+      @media @{desktop} {
         display: block;
       }
     }
@@ -627,7 +627,7 @@
     font-size: 12px;
     margin-top: var(--mobile-margin-top);
 
-    @media @desktop {
+    @media @{desktop} {
       font-size: 24px;
       margin-top: 0;
       margin-left: -$width - $margin-right;
@@ -658,7 +658,7 @@
       var(--header-bar-bg) var(--bg-height)
     );
 
-    @media @narrow-up {
+    @media @{narrow-up} {
       gap: 12px;
     }
   }
@@ -709,7 +709,7 @@
     flex-direction: row;
     gap: 6px;
 
-    @media @narrow-up {
+    @media @{narrow-up} {
       gap: 12px;
     }
 
@@ -727,7 +727,7 @@
     gap: var(--gap-inner) var(--gap);
     padding-bottom: var(--gap-mid);
 
-    @media @narrow-up {
+    @media @{narrow-up} {
       --column-width: 180px;
       &::after {
         content: "";
@@ -746,7 +746,7 @@
     flex-direction: column;
     gap: var(--gap-mid);
 
-    @media @narrow {
+    @media @{narrow} {
       flex-direction: column;
     }
   }

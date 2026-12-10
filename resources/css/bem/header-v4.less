@@ -135,12 +135,12 @@
 
     &--main {
       .large() {
-        @media @desktop {
+        @media @{desktop} {
           min-height: 450px;
         }
       }
 
-      @media @desktop {
+      @media @{desktop} {
         padding-top: @nav2-height + 15px;
         min-height: @header-container-min-height;
       }
@@ -284,14 +284,14 @@
       background-color: @osu-colour-d5;
       font-size: @font-size--title-small;
 
-      @media @desktop {
+      @media @{desktop} {
         font-size: @font-size--large;
         height: @header-title-height;
       }
     }
 
     .@{_top}--beatmapset & {
-      @media @desktop {
+      @media @{desktop} {
         padding-left: @gutter-beatmapset-desktop;
         padding-right: $padding-left;
       }
@@ -301,7 +301,7 @@
   &__title {
     display: none;
 
-    @media @desktop {
+    @media @{desktop} {
       display: flex;
     }
   }

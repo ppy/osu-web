@@ -12,7 +12,7 @@
   &__body {
     display: flex;
 
-    @media @mobile {
+    @media @{mobile} {
       flex-direction: column;
     }
   }
@@ -32,7 +32,7 @@
     &--left {
       align-self: flex-start;
       padding-right: 20px;
-      @media @mobile {
+      @media @{mobile} {
         margin-top: -20px;
       }
     }
@@ -40,7 +40,7 @@
     &--right {
       align-self: flex-end;
       padding-left: 20px;
-      @media @mobile {
+      @media @{mobile} {
         margin-top: -40px;
       }
     }

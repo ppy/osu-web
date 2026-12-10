@@ -7,7 +7,7 @@
   color: @osu-colour-c1;
   font-size: @font-size--normal;
 
-  @media @desktop {
+  @media @{desktop} {
     font-size: @font-size--title-small;
   }
 
@@ -17,13 +17,13 @@
     width: 100%;
     min-height: 150px;
 
-    @media @desktop {
+    @media @{desktop} {
       min-height: 300px;
     }
   }
 
   &--reply-preview {
-    @media @desktop {
+    @media @{desktop} {
       // arbitrary numbers
       max-height: calc(100vh - 300px);
       min-height: 150px;

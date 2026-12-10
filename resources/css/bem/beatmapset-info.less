@@ -16,7 +16,7 @@
   background-color: hsl(var(--hsl-b4));
   -webkit-overflow-scrolling: touch;
 
-  @media @desktop {
+  @media @{desktop} {
     padding: 15px @gutter-beatmapset-desktop 0;
     grid-template-columns: 1fr 175px @beatmapset-float-box-width;
   }
@@ -28,7 +28,7 @@
     position: relative;
     padding-top: 10px;
 
-    @media @desktop {
+    @media @{desktop} {
       min-height: @min-height;
       max-height: @max-height;
     }

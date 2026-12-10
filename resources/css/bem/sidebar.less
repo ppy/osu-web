@@ -9,19 +9,19 @@
     justify-content: space-between;
     width: 100%;
 
-    @media @desktop {
+    @media @{desktop} {
       cursor: default;
       margin-bottom: 5px;
     }
 
     &.js-mobile-toggle--active {
-      @media @mobile {
+      @media @{mobile} {
         margin-bottom: 10px;
       }
     }
 
     &--mobile-only {
-      @media @desktop {
+      @media @{desktop} {
         display: none;
       }
     }

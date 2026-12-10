@@ -18,7 +18,7 @@
     background-color: var(--forum-item-background-color-hover);
   }
 
-  @media @desktop {
+  @media @{desktop} {
     margin-left: -@forum-item-overflow-desktop;
     margin-right: -@forum-item-overflow-desktop;
     padding-left: @forum-item-overflow-desktop;
@@ -65,7 +65,7 @@
       word-break: break-word;
       min-width: 0;
 
-      @media @desktop {
+      @media @{desktop} {
         flex-direction: row;
         align-items: center;
       }
@@ -90,7 +90,7 @@
       margin-top: 10px;
       width: 100%;
 
-      @media @desktop {
+      @media @{desktop} {
         margin-top: 0;
         width: 200px;
       }
@@ -119,7 +119,7 @@
       text-decoration: none;
     });
 
-    @media @desktop {
+    @media @{desktop} {
       align-self: center;
     }
 
@@ -138,7 +138,7 @@
     padding: 5px 5px 0;
     order: 1;
 
-    @media @desktop {
+    @media @{desktop} {
       align-self: center;
       order: 0;
       padding-top: 0;
@@ -150,7 +150,7 @@
     font-size: 10px; // icon size
     margin-top: 5px;
 
-    @media @desktop {
+    @media @{desktop} {
       position: absolute;
       margin-top: 0;
       top: 0;
@@ -169,7 +169,7 @@
     top: calc(100% + 2px);
     right: calc(50% - var(--diameter) / 2);
 
-    @media @desktop {
+    @media @{desktop} {
       top: calc(50% - var(--diameter) / 2);
       right: calc(100% + 2px);
     }

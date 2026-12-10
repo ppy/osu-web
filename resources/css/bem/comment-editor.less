@@ -16,7 +16,7 @@
   position: relative;
 
   &--fancy {
-    @media @desktop {
+    @media @{desktop} {
       margin-left: (@_avatar + @_avatar-margin);
     }
   }
@@ -29,7 +29,7 @@
     margin-right: @_avatar-margin;
     display: none;
 
-    @media @desktop {
+    @media @{desktop} {
       display: block;
     }
   }
@@ -67,7 +67,7 @@
     background-color: @osu-colour-b5;
     resize: none;
 
-    @media @desktop {
+    @media @{desktop} {
       font-size: inherit;
     }
 

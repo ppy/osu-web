@@ -13,14 +13,14 @@
   grid-template-columns: 1fr auto;
   font-size: @font-size--title-small;
 
-  @media @narrow-up {
+  @media @{narrow-up} {
     grid-column: ~"1 / -1";
     grid-template-areas: "name quantity subtotal delete";
     grid-template-columns: subgrid;
     grid-template-rows: auto;
   }
 
-  @media @desktop {
+  @media @{desktop} {
     font-size: inherit;
   }
 
@@ -53,7 +53,7 @@
   &__subtotal {
     grid-area: subtotal;
 
-    @media @desktop {
+    @media @{desktop} {
       text-align: right;
     }
   }

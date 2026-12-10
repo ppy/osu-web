@@ -19,7 +19,7 @@
   --divider-colour: @red;
   --icon: url("~@images/layout/exclamation-icon.svg");
 
-  @media @desktop {
+  @media @{desktop} {
     flex-direction: row;
     border-radius: 40px;
     text-align: left;
@@ -36,7 +36,7 @@
     &--icon {
       height: 30px;
 
-      @media @desktop {
+      @media @{desktop} {
         height: auto;
         width: 30px;
       }
@@ -57,7 +57,7 @@
       // own padding + bar paddings (both sides)
       padding-bottom: (@_padding * 2 + @_bar-width);
 
-      @media @desktop {
+      @media @{desktop} {
         // horizontal edition
         padding-right: (@_padding * 3 + @_bar-width);
         padding-bottom: 0;
@@ -74,7 +74,7 @@
         bottom: 0;
         right: 0;
 
-        @media @desktop {
+        @media @{desktop} {
           width: @_bar-width;
           height: auto;
           top: 0;

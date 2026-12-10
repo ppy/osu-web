@@ -15,7 +15,7 @@
 
   border-right: 5px solid @osu-colour-b4;
 
-  @media @mobile {
+  @media @{mobile} {
     height: 90px;
   }
 
@@ -27,7 +27,7 @@
   }
 
   &:hover {
-    @media @desktop {
+    @media @{desktop} {
       .@{_top}__image {
         width: 160px;
       }
@@ -68,7 +68,7 @@
 
   &__date {
     font-size: 12px;
-    @media @mobile {
+    @media @{mobile} {
       font-size: 10px;
     }
     color: @osu-colour-f1;
@@ -81,7 +81,7 @@
     background-size: cover;
     background-position: center center;
     float: left;
-    @media @mobile {
+    @media @{mobile} {
       width: 50px;
       height: 90px;
     }
@@ -92,7 +92,7 @@
     padding: 15px;
     padding-top: 10px;
     overflow: hidden;
-    @media @mobile {
+    @media @{mobile} {
       padding-right: 0;
     }
   }
@@ -102,7 +102,7 @@
     padding-bottom: 5px;
     font-weight: bold;
 
-    @media @desktop {
+    @media @{desktop} {
       font-size: @font-size--title-small-4;
       text-overflow: ellipsis;
       overflow: hidden;
@@ -120,7 +120,7 @@
     color: @osu-colour-f1;
     text-transform: capitalize;
     font-size: 15px;
-    @media @mobile {
+    @media @{mobile} {
       font-size: 13px;
     }
   }
