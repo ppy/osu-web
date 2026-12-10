@@ -46,6 +46,8 @@ class Contest extends Model
 {
     use Memoizes;
 
+    const VOTING_BANNER_CONTESTS_CACHE_KEY = 'contests:voting_banners';
+
     private const DEFAULT_EXTENSIONS = [
         'art' => ['jpg', 'jpeg', 'png'],
         'beatmap' => ['osz'],
@@ -67,6 +69,38 @@ class Contest extends Model
         'voting_ends_at' => 'datetime',
         'voting_starts_at' => 'datetime',
     ];
+
+    public static function forVotingBanners(): Collection
+    {
+        return \Cache::remember(
+            static::VOTING_BANNER_CONTESTS_CACHE_KEY,
+            300,
+            fn () => static::where('voting_ends_at', '>', now())
+                ->get()
+                ->filter(fn (self $contest) => $contest->showVotingBanner())
+                ->values(),
+        )->filter(fn (self $contest) => $contest->isVotingOpen())->values();
+    }
+
+    public static function votingBannerForUser(User $user): ?static
+    {
+        $contests = static::forVotingBanners();
+
+        if ($contests->isEmpty()) {
+            return null;
+        }
+
+        $votedContestIds = ContestVote
+            ::where('user_id', $user->getKey())
+            ->whereIn('contest_id', $contests->modelKeys())
+            ->distinct()
+            ->pluck('contest_id')
+            ->all();
+
+        return $contests
+            ->sortByDesc('voting_starts_at')
+            ->first(fn (self $contest) => in_array($contest->getKey(), $votedContestIds, true));
+    }
 
     public function contestJudges(): HasMany
     {
@@ -437,6 +471,11 @@ class Contest extends Model
         return $this->memoize(__FUNCTION__, function () {
             return $this->extra_options;
         });
+    }
+
+    public function showVotingBanner(): bool
+    {
+        return $this->getExtraOptions()['show_voting_banner'] ?? false;
     }
 
     public function getForcedWidth()
