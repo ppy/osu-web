@@ -255,7 +255,7 @@ export default class StoreSupporterTag extends React.Component<Props> {
   };
 
   @action
-  private readonly handleSliderValueChanged = (_event: JQueryEventObject, ui: SliderUIParams) => {
+  private readonly handleSliderValueChanged = (_event: JQuery.TriggeredEvent<unknown, unknown, HTMLElement, unknown>, ui: SliderUIParams) => {
     if (ui.value == null) return;
     this.sliderValue = ui.value;
   };

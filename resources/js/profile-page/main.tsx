@@ -453,7 +453,7 @@ export default class Main extends React.Component<Props> {
     );
   }
 
-  private readonly updateOrder = (event: Event) => {
+  private readonly updateOrder = (event: JQuery.TriggeredEvent<unknown, unknown, HTMLElement, unknown>) => {
     const target = event.target;
 
     if (target == null) return;
