@@ -6,7 +6,9 @@ import { RulesetId, RulesetVariantId } from './ruleset';
 export default interface MatchmakingPoolJson {
   active: boolean;
   id: number;
+  inactivity_days: number | null;
   name: string;
+  placement_matches: number;
   ruleset_id: RulesetId;
   variant_id: RulesetVariantId;
 }

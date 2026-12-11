@@ -13,8 +13,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property bool $active
  * @property \Carbon\Carbon|null $created_at
  * @property int $id
+ * @property int|null $inactivity_days
  * @property int $lobby_size
  * @property string $name
+ * @property int $placement_matches
  * @property int $rating_search_radius
  * @property int $rating_search_radius_exp
  * @property int $ruleset_id

@@ -15,6 +15,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property array $elo_data
  * @property int $first_placements
  * @property int $pool_id
+ * @property int $placement_matches_remaining
+ * @property \Carbon\Carbon|null $placements_started_at
  * @property int $rating
  * @property float $sigma
  * @property int $total_points
@@ -24,12 +26,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class MatchmakingUserStats extends Model
 {
-    const PLACEMENT_MATCH_COUNT = 10;
-
     public $incrementing = false;
 
     protected $casts = [
         'elo_data' => 'array',
+        'placements_started_at' => 'datetime',
     ];
     protected $primaryKey = ':composite';
     protected $primaryKeys = ['user_id', 'pool_id'];
@@ -51,7 +52,7 @@ class MatchmakingUserStats extends Model
 
     public function scopeNonProvisional(Builder $query): void
     {
-        $query->where('plays', '>=', self::PLACEMENT_MATCH_COUNT);
+        $query->where('placement_matches_remaining', '=', 0);
     }
 
     public function scopeWithRank(Builder $query): void
@@ -83,7 +84,7 @@ class MatchmakingUserStats extends Model
 
     public function isRatingProvisional(): bool
     {
-        return $this->plays < self::PLACEMENT_MATCH_COUNT;
+        return $this->placement_matches_remaining > 0;
     }
 
     public function getRank(): int

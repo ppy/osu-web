@@ -24,7 +24,8 @@ class MatchmakingUserStatsTransformer extends TransformerAbstract
         return [
             'first_placements' => $stats->first_placements,
             'is_rating_provisional' => $stats->isRatingProvisional(),
-            'placements_remaining' => max(0, MatchmakingUserStats::PLACEMENT_MATCH_COUNT - $stats->plays),
+            'placement_matches_remaining' => $stats->placement_matches_remaining,
+            'placements_started_at' => $stats->getJsonTime('placements_started_at'),
             'plays' => $stats->plays,
             'pool_id' => $stats->pool_id,
             'rank' => $rank,
