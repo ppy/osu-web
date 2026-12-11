@@ -76,10 +76,9 @@ class Contest extends Model
             static::VOTING_BANNER_CONTESTS_CACHE_KEY,
             300,
             fn () => static::where('voting_ends_at', '>', now())
-                ->get()
-                ->filter(fn (self $contest) => $contest->showVotingBanner())
-                ->values(),
-        )->filter(fn (self $contest) => $contest->isVotingOpen())->values();
+                ->where('extra_options->show_voting_banner', true)
+                ->get(),
+        )->filter->isVotingOpen()->values();
     }
 
     public static function votingBannerForUser(User $user): ?static
@@ -471,11 +470,6 @@ class Contest extends Model
         return $this->memoize(__FUNCTION__, function () {
             return $this->extra_options;
         });
-    }
-
-    public function showVotingBanner(): bool
-    {
-        return $this->getExtraOptions()['show_voting_banner'] ?? false;
     }
 
     public function getForcedWidth()

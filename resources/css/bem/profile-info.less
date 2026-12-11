@@ -252,12 +252,11 @@
 
   &__voting-banner {
     position: absolute;
-    bottom: 100%;
-    left: var(--gutter-size);
-    margin-bottom: 5px;
+    bottom: 5px;
+    left: @gutter-v2;
 
     @media @desktop {
-      left: calc(var(--gutter-size) + var(--avatar-width) + var(--info-margin));
+      left: calc(@gutter-v2-desktop + var(--avatar-width) + var(--info-margin));
     }
   }
 }

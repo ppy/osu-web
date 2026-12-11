@@ -47,6 +47,11 @@ export default class Cover extends React.Component<Props> {
       <div className={classWithModifiers('profile-info', this.props.modifiers, { cover: showCover })}>
         {showCover &&
           <div className='profile-info__bg' style={{ backgroundImage: urlPresence(this.props.coverUrl) }}>
+            {this.props.user.voting_banner != null &&
+              <div className='profile-info__voting-banner'>
+                <ProfileVotingBanner banner={this.props.user.voting_banner} />
+              </div>
+            }
             {this.props.isUpdatingCover &&
               <div className='profile-info__spinner'>
                 <Spinner />
@@ -56,12 +61,6 @@ export default class Cover extends React.Component<Props> {
           </div>
         }
         <div className='profile-info__details'>
-          {showCover && this.props.user.voting_banner != null &&
-            <div className='profile-info__voting-banner'>
-              <ProfileVotingBanner banner={this.props.user.voting_banner} />
-            </div>
-          }
-
           {this.props.user.id === core.currentUser?.id ? (
             <a
               className='profile-info__avatar'

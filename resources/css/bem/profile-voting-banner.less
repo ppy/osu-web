@@ -7,22 +7,23 @@
   .link-plain();
   .link-white();
   position: relative;
-  isolation: isolate;
   display: flex;
   align-items: center;
   width: 155px;
   height: 35px;
   padding: 0 6px 0 10px;
   font-size: @font-size--title-small;
-  text-transform: uppercase;
+
+  > * {
+    position: relative;
+  }
 
   // matches the inside of border.svg
   &::before {
     content: "";
     position: absolute;
-    inset: 0.75px 1.5px 1.5px 0.25px;
-    z-index: -1;
-    border-radius: 6px 16.5px 16.5px 6px;
+    inset: 1.5px 1.5px 1.5px 0.25px;
+    border-radius: 5px 16px 16px 5px;
     background-image:
       linear-gradient(to right, hsl(var(--bg-hsl)), hsla(var(--bg-hsl), 0.5)),
       var(--bg);
@@ -35,7 +36,6 @@
     content: "";
     background-image: url("~@image_resources/icons/voting-banner/border.svg");
     background-size: 100% 100%;
-    pointer-events: none;
   }
 
   &__icon {
@@ -44,14 +44,11 @@
     height: 22px;
     margin-left: auto;
     background-image: url("~@image_resources/icons/voting-banner/check-circle.svg");
+    background-repeat: no-repeat;
     background-size: contain;
   }
 
   &__text {
-    white-space: pre;
-  }
-
-  &__voted {
     color: hsl(var(--hsl-lime-1));
   }
 }
