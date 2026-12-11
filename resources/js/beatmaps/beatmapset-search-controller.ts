@@ -9,6 +9,7 @@ import { route } from 'laroute';
 import { debounce, intersection } from 'lodash';
 import { action, computed, IObjectDidChange, Lambda, makeObservable, observable, observe, runInAction } from 'mobx';
 import core from 'osu-core-singleton';
+import { isJqXHR } from 'utils/ajax';
 import { trans, transArray } from 'utils/lang';
 import { popup } from 'utils/popup';
 import { updateHistory, currentUrl } from 'utils/turbolinks';
@@ -18,7 +19,7 @@ import { updateQueryString } from 'utils/url';
 const expandFilters: FilterKey[] = ['genre', 'language', 'extra', 'rank', 'played'];
 
 export interface SearchStatus {
-  error?: any;
+  error?: JQuery.jqXHR;
   from: number;
   restore?: boolean;
   state: 'completed' // search not doing anything
@@ -36,7 +37,6 @@ export class BeatmapsetSearchController {
   @observable isExpanded = false;
 
   @observable searchStatus: SearchStatus = {
-    error: null,
     from: 0,
     state: 'completed',
   };
@@ -129,7 +129,7 @@ export class BeatmapsetSearchController {
   @action
   async search(from = 0, restore = false) {
     if (this.isSupporterMissing || from < 0) {
-      this.searchStatus = { error: null, from, restore, state: 'completed' };
+      this.searchStatus = { from, restore, state: 'completed' };
       return;
     }
 
@@ -139,17 +139,20 @@ export class BeatmapsetSearchController {
       state: from === 0 ? 'searching' : 'paging',
     };
 
-    let error: any;
+    let error: JQuery.jqXHR;
     try {
       await this.beatmapsetSearch.get(this.filters, from);
     } catch (searchError) {
-      error = searchError.readyState !== 0 ? searchError : null;
+      if (!isJqXHR(searchError)) throw searchError;
+      if (searchError.readyState !== 0) {
+        error = searchError;
+      }
+    } finally {
+      runInAction(() => {
+        this.searchStatus = { error, from, restore, state: 'completed' };
+        this.currentResultSet = this.beatmapsetSearch.getResultSet(this.filters);
+      });
     }
-
-    runInAction(() => {
-      this.searchStatus = { error, from, restore, state: 'completed' };
-      this.currentResultSet = this.beatmapsetSearch.getResultSet(this.filters);
-    });
   }
 
   @action
