@@ -12,6 +12,7 @@ interface MatchmakingUserStatsJsonAvailableIncludes {
 interface MatchmakingUserStatsJsonDefaultAttributes {
   first_placements: number;
   is_rating_provisional: boolean;
+  placements_remaining: number;
   plays: number;
   pool_id: number;
   rank: number;

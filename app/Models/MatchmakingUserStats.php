@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class MatchmakingUserStats extends Model
 {
-    const MIN_SIGMA_PROVISIONAL = 100;
+    const PLACEMENT_MATCH_COUNT = 10;
 
     public $incrementing = false;
 
@@ -51,7 +51,7 @@ class MatchmakingUserStats extends Model
 
     public function scopeNonProvisional(Builder $query): void
     {
-        $query->where('sigma', '<', static::MIN_SIGMA_PROVISIONAL);
+        $query->where('plays', '>=', self::PLACEMENT_MATCH_COUNT);
     }
 
     public function scopeWithRank(Builder $query): void
@@ -83,7 +83,7 @@ class MatchmakingUserStats extends Model
 
     public function isRatingProvisional(): bool
     {
-        return $this->sigma >= static::MIN_SIGMA_PROVISIONAL;
+        return $this->plays < self::PLACEMENT_MATCH_COUNT;
     }
 
     public function getRank(): int
