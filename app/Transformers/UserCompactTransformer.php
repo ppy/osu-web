@@ -10,6 +10,7 @@ use App\Libraries\SessionVerification;
 use App\Libraries\User\ModdingActivityHeatmap;
 use App\Libraries\User\SeasonStats;
 use App\Models\Beatmap;
+use App\Models\Contest;
 use App\Models\User;
 use App\Models\UserProfileCustomization;
 use Illuminate\Support\Arr;
@@ -62,6 +63,7 @@ class UserCompactTransformer extends TransformerAbstract
         'mapping_follower_count',
         'previous_usernames',
         'support_level',
+        'voting_banner',
     ];
 
     protected string $mode;
@@ -126,6 +128,7 @@ class UserCompactTransformer extends TransformerAbstract
         'unread_pm_count',
         'user_achievements',
         'user_preferences',
+        'voting_banner',
 
         // TODO: should be alphabetically ordered but lazer relies on being after statistics.
         'rank_history',
@@ -579,6 +582,17 @@ class UserCompactTransformer extends TransformerAbstract
         return $this->primitive($customization === null
             ? Arr::only(UserProfileCustomization::DEFAULTS, $fields)
             : $customization->only($fields));
+    }
+
+    public function includeVotingBanner(User $user)
+    {
+        $contest = Contest::votingBannerForUser($user);
+
+        return $this->primitive($contest === null ? null : [
+            'contest_id' => $contest->getKey(),
+            'image' => $contest->header_url,
+            'name' => $contest->name,
+        ]);
     }
 
     public function setMode(string $mode)

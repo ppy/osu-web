@@ -81,6 +81,7 @@ support_level              | | |
 unread_pm_count            | | |
 user_achievements          | | |
 user_preferences           | | |
+voting_banner              | | |
 
 <div id="user-kudosu" data-unique="user-kudosu"></div>
 

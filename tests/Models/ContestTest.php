@@ -223,6 +223,40 @@ class ContestTest extends TestCase
         }
     }
 
+    public function testVotingBannerForUser(): void
+    {
+        $contest = Contest::factory()->voting()->showVotingBanner()->create();
+        $user = User::factory()->create();
+
+        $this->assertNull(Contest::votingBannerForUser($user));
+
+        $this->vote($contest, $user);
+
+        $this->assertSame($contest->getKey(), Contest::votingBannerForUser($user)?->getKey());
+    }
+
+    public function testVotingBannerForUserMostRecent(): void
+    {
+        $user = User::factory()->create();
+        $older = Contest::factory()->voting()->showVotingBanner()->create();
+        $newer = Contest::factory()->voting()->showVotingBanner()->create([
+            'voting_starts_at' => $older->voting_starts_at->copy()->addDay(),
+        ]);
+        $this->vote($older, $user);
+        $this->vote($newer, $user);
+
+        $this->assertSame($newer->getKey(), Contest::votingBannerForUser($user)?->getKey());
+    }
+
+    public function testVotingBannerForUserNotShown(): void
+    {
+        $user = User::factory()->create();
+        $this->vote(Contest::factory()->voting()->create(), $user);
+        $this->vote(Contest::factory()->completed()->showVotingBanner()->create(), $user);
+
+        $this->assertNull(Contest::votingBannerForUser($user));
+    }
+
     #[DataProvider('dataProviderForTestShowEntryUser')]
     public function testShowEntryUser(bool $showVotes, ?bool $showEntryUserOption, bool $result): void
     {
@@ -272,5 +306,27 @@ class ContestTest extends TestCase
             'extra_options' => $extraOptions,
         ]);
         $this->assertSame($expectedResult, $contest->getMaxFilesize());
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        \Cache::forget(Contest::VOTING_BANNER_CONTESTS_CACHE_KEY);
+    }
+
+    protected function tearDown(): void
+    {
+        \Cache::forget(Contest::VOTING_BANNER_CONTESTS_CACHE_KEY);
+
+        parent::tearDown();
+    }
+
+    private function vote(Contest $contest, User $user): void
+    {
+        $contest->votes()->create([
+            'contest_entry_id' => ContestEntry::factory()->create(['contest_id' => $contest->getKey()])->getKey(),
+            'user_id' => $user->getKey(),
+        ]);
     }
 }

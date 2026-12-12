@@ -70,6 +70,13 @@ class ContestFactory extends Factory
         ]);
     }
 
+    public function showVotingBanner(): static
+    {
+        return $this->state(fn (array $attr) => [
+            'extra_options' => [...$attr['extra_options'] ?? [], 'show_voting_banner' => true],
+        ]);
+    }
+
     public function voting(): static
     {
         return $this->state([

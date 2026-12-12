@@ -204,6 +204,7 @@ return [
         'origin_country' => 'From :country',
         'previous_usernames' => 'formerly known as',
         'plays_with' => 'Plays with :devices',
+        'voting_banner' => 'I voted!',
 
         'badge' => [
             'pin' => [

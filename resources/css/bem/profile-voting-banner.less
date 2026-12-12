@@ -1,0 +1,54 @@
+// Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the GNU Affero General Public License v3.0.
+// See the LICENCE file in the repository root for full licence text.
+
+.profile-voting-banner {
+  --bg-hsl: var(--colour-lime-hue), 30%, 15%;
+
+  .link-plain();
+  .link-white();
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 155px;
+  height: 35px;
+  padding: 0 6px 0 10px;
+  font-size: @font-size--title-small;
+
+  > * {
+    position: relative;
+  }
+
+  // matches the inside of border.svg
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 1.5px 1.5px 1.5px 0;
+    border-radius: 5px 16px 16px 5px;
+    background-image:
+      linear-gradient(to right, hsl(var(--bg-hsl)), hsla(var(--bg-hsl), 0.5)),
+      var(--bg);
+    background-position: right center;
+    background-size: cover;
+  }
+
+  &::after {
+    .full-size();
+    content: "";
+    background-image: url("~@image_resources/icons/voting-banner/border.svg");
+    background-size: 100% 100%;
+  }
+
+  &__icon {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-left: auto;
+    background-image: url("~@image_resources/icons/voting-banner/check-circle.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+
+  &__text {
+    color: hsl(var(--hsl-lime-1));
+  }
+}
