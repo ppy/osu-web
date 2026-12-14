@@ -18,11 +18,11 @@
     <div class="js-react u-contents" data-react="scores-show"></div>
 
     <script id="json-show" type="application/json">
-        {!! json_encode($scoreJson) !!}
+        {!! json_encode_safe($scoreJson) !!}
     </script>
 
     <script id="json-raw" type="application/json">
-        {!! json_encode($score->getAttributes()) !!}
+        {!! json_encode_safe($score->getAttributes()) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/scores-show.js'])

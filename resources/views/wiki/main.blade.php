@@ -27,7 +27,7 @@
         <div
             class="js-react"
             data-react="wiki-search"
-            data-props="{{ json_encode([
+            data-props="{{ json_encode_safe([
                 'locale' => $displayLocale,
                 'placeholder' => osu_trans('common.input.search', [], $displayLocale),
             ]) }}"></div>

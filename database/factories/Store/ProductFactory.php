@@ -83,7 +83,7 @@ NOTE: These are Japanese sizes. Overseas customers are advised to check the size
 EOF,
             'header_description' => '# osu! t-shirt swag',
             'header_image' => 'https://assets.ppy.sh/osu-web-test-resources/pippi-pink-close-up.jpg',
-            'images_json' => json_encode([
+            'images_json' => json_encode_safe([
                 [
                     'https://assets.ppy.sh/osu-web-test-resources/pippi-pink-close-up.jpg',
                     'https://assets.ppy.sh/osu-web-test-resources/pippi-pink-close-up.jpg',

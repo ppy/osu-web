@@ -42,7 +42,7 @@ class ScoreSearch extends RecordSearch
         $schemas ??= static::getActiveSchemas();
 
         $values = array_map(
-            static fn (int $id): string => json_encode(['ScoreId' => $id]),
+            static fn (int $id): string => json_encode_safe(['ScoreId' => $id]),
             $ids,
         );
 

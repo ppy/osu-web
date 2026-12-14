@@ -33,7 +33,7 @@
     {!! $contest->defaultJson(Auth::user()) !!}
   </script>
   <script id="json-userEntries" type="application/json">
-    {!! json_encode($contest->userEntries(Auth::user())) !!}
+    {!! json_encode_safe($contest->userEntries(Auth::user())) !!}
   </script>
   @include('layout._react_js', ['src' => 'js/contest-entry.js'])
 @stop

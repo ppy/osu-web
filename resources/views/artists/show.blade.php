@@ -74,7 +74,7 @@
                                     data-src="album-json-{{$album['id']}}"
                                 ></div>
                                 <script id="album-json-{{$album['id']}}" type="application/json">
-                                    {!! json_encode($album['tracks']) !!}
+                                    {!! json_encode_safe($album['tracks']) !!}
                                 </script>
                             </div>
                         @endforeach
@@ -93,7 +93,7 @@
                             data-src="singles-json-{{$artist->id}}"
                         ></div>
                         <script id="singles-json-{{$artist->id}}" type="application/json">
-                            {!! json_encode($json['tracks']) !!}
+                            {!! json_encode_safe($json['tracks']) !!}
                         </script>
                     </div>
                 @endif
@@ -137,7 +137,7 @@
     </div>
 
     <script id="{{ $artistJsonId }}" type="application/json">
-        {!! json_encode($json['artist']) !!}
+        {!! json_encode_safe($json['artist']) !!}
     </script>
 @endsection
 

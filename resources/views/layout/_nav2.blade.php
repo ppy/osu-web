@@ -132,7 +132,7 @@
                         data-click-menu-id="nav2-chat-notification-widget"
                         data-react="notification-widget"
                         data-visibility="hidden"
-                        data-notification-widget="{{ json_encode(['extraClasses' => 'js-nav2--centered-popup hidden', 'only' => 'channel']) }}"
+                        data-notification-widget="{{ json_encode_safe(['extraClasses' => 'js-nav2--centered-popup hidden', 'only' => 'channel']) }}"
                         data-turbo-permanent
                         id="notification-widget-chat"
                     ></div>
@@ -155,7 +155,7 @@
                         data-click-menu-id="nav2-notification-widget"
                         data-react="notification-widget"
                         data-visibility="hidden"
-                        data-notification-widget="{{ json_encode(['extraClasses' => 'js-nav2--centered-popup hidden', 'excludes' => ['channel']]) }}"
+                        data-notification-widget="{{ json_encode_safe(['extraClasses' => 'js-nav2--centered-popup hidden', 'excludes' => ['channel']]) }}"
                         data-turbo-permanent
                         id="notification-widget"
                     ></div>

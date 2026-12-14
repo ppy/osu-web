@@ -173,7 +173,7 @@ class OrderCheckoutTest extends TestCase
             ],
         ];
 
-        $product->type_mappings_json = json_encode($type_mappings_json, JSON_PRETTY_PRINT);
+        $product->type_mappings_json = json_encode_safe($type_mappings_json, JSON_PRETTY_PRINT);
         $product->saveOrExplode();
 
         return $product;

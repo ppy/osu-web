@@ -86,7 +86,7 @@
             @if ($contest->getExtraOptions() !== null)
                 <div>
                     <div class="admin-contest__title">Extra Options</div>
-                    <div><pre>{{json_encode($contest->getExtraOptions(), JSON_PRETTY_PRINT)}}</pre></div>
+                    <div><pre>{{json_encode_safe($contest->getExtraOptions(), JSON_PRETTY_PRINT)}}</pre></div>
                 </div>
             @endif
 
@@ -122,11 +122,11 @@
   @parent
 
   <script id="json-contest" type="application/json">
-    {!! json_encode($contest) !!}
+    {!! json_encode_safe($contest) !!}
   </script>
 
   <script id="json-contest-entries" type="application/json">
-    {!! json_encode($entries) !!}
+    {!! json_encode_safe($entries) !!}
   </script>
 
   @include('layout._react_js', ['src' => 'js/admin-contest.js'])

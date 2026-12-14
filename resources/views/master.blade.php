@@ -135,7 +135,7 @@
         @include('layout._user_verification_popup')
 
         <script id="json-route-section" type="application/json">
-            {!! json_encode($currentRoute) !!}
+            {!! json_encode_safe($currentRoute) !!}
         </script>
 
         @yield("script")

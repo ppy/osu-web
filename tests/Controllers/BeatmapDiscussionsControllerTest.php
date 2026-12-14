@@ -145,7 +145,7 @@ class BeatmapDiscussionsControllerTest extends TestCase
         $timestampedIssueText = '00:01:234 '.self::$faker->sentence();
         $issueText = self::$faker->sentence();
 
-        $document = json_encode(
+        $document = json_encode_safe(
             [
                 [
                     'type' => 'embed',

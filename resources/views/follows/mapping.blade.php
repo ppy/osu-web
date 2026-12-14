@@ -8,7 +8,7 @@
     <div class="js-react u-contents" data-react="follows-mapping"></div>
 
     <script id="json-follows-mapping" type="application/json">
-        {!! json_encode($followsJson) !!}
+        {!! json_encode_safe($followsJson) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/follows-mapping.js'])

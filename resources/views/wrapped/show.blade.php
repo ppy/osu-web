@@ -11,7 +11,7 @@
 
 @section('content')
     <script id="json-wrapped-show" type="application/json">
-        {!! json_encode($json) !!}
+        {!! json_encode_safe($json) !!}
     </script>
     <div class="js-react u-contents" data-react="wrapped-show"></div>
 

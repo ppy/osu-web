@@ -11,7 +11,7 @@
 @section("script")
     @parent
     <script id="json-events" type="application/json">
-        {!! json_encode($eventsJson) !!}
+        {!! json_encode_safe($eventsJson) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/legacy-match.js'])

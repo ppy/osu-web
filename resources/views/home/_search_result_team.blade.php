@@ -58,7 +58,7 @@
             </span>
             <div
                 class="js-react u-contents u-hover" data-react="team-extra-menu"
-                data-props="{{ json_encode([
+                data-props="{{ json_encode_safe([
                     'leaderUsername' => $leader->username,
                     'teamId' => $team->getKey(),
                     'modifiers' => ['page-toggle', 'page-toggle-team-card'],

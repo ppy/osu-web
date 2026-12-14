@@ -27,15 +27,15 @@
     <div class="js-react u-contents" data-react="changelog-index"></div>
 
     <script id="json-index" type="application/json">
-        {!! json_encode($indexJson) !!}
+        {!! json_encode_safe($indexJson) !!}
     </script>
 
     <script id="json-update-streams" type="application/json">
-        {!! json_encode($updateStreams) !!}
+        {!! json_encode_safe($updateStreams) !!}
     </script>
 
     <script id="json-chart-config" type="application/json">
-        {!! json_encode($chartConfig) !!}
+        {!! json_encode_safe($chartConfig) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/changelog-index.js'])

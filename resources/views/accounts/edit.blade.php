@@ -187,11 +187,11 @@
 
 @section("script")
   <script id="json-authorized-clients" type="application/json">
-    {!! json_encode($authorizedClients) !!}
+    {!! json_encode_safe($authorizedClients) !!}
   </script>
 
   <script id="json-own-clients" type="application/json">
-    {!! json_encode($ownClients) !!}
+    {!! json_encode_safe($ownClients) !!}
   </script>
 
   @include('layout._react_js', ['src' => 'js/account-edit.js'])

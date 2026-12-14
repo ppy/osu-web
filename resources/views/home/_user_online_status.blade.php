@@ -35,6 +35,6 @@
 
     <div
         class="js-fancy-graph user-online-status__chart"
-        data-chart-data="{{ json_encode($stats->graphData) }}"
+        data-chart-data="{{ json_encode_safe($stats->graphData) }}"
     ></div>
 </div>

@@ -117,7 +117,7 @@
             <div class="landing-hero__graph js-landing-graph"></div>
 
             <script id="json-stats" type="application/json">
-                {!! json_encode($stats->graphData) !!}
+                {!! json_encode_safe($stats->graphData) !!}
             </script>
         </div>
     </div>
@@ -158,7 +158,7 @@
     @parent
 
     <script id="json-posts" type="application/json">
-        {!! json_encode($news) !!}
+        {!! json_encode_safe($news) !!}
     </script>
 
     <script type="application/ld+json">

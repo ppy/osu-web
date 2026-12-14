@@ -402,7 +402,7 @@ class RankingController extends Controller
                 // use slower row count as there's no country statistics entry for variants
                 if ($params['variant'] !== null) {
                     sort($params);
-                    $cacheKey = 'ranking_count:'.json_encode($params);
+                    $cacheKey = 'ranking_count:'.json_encode_safe($params);
 
                     return cache_remember_mutexed(
                         $cacheKey,

@@ -11,7 +11,7 @@
     @foreach ($search->data() as $entry)
         <div
             class="js-react u-contents"
-            data-props="{{ json_encode([
+            data-props="{{ json_encode_safe([
                 'modifiers' => 'search',
                 'showAlbum' => true,
                 'track' => json_item(

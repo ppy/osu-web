@@ -333,7 +333,7 @@ class BeatmapsetEvent extends Model
             if (!isset($value['beatmap_discussion_post_id'])) {
                 unset($value['beatmap_discussion_post_id']);
             }
-            $value = empty($value) ? null : json_encode($value);
+            $value = empty($value) ? null : json_encode_safe($value);
         }
 
         $this->attributes['comment'] = $value;

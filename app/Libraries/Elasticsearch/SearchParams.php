@@ -37,7 +37,7 @@ abstract class SearchParams
      */
     public function getCacheKey(): string
     {
-        return 'search:'.static::class.':'.json_encode($this->getCacheKeyVars());
+        return 'search:'.static::class.':'.json_encode_safe($this->getCacheKeyVars());
     }
 
     /**

@@ -38,7 +38,7 @@
                     <div>
                         <div
                             class="js-react u-contents"
-                            data-props="{{ json_encode([
+                            data-props="{{ json_encode_safe([
                                 'label' => osu_trans('user_totp.create.key_copy'),
                                 'showIcon' => true,
                                 'value' => $totp->getSecret(),

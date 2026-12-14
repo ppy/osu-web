@@ -36,7 +36,7 @@
                 </div>
 
                 <script id="json-variant-filter" type="application/json">
-                    {!! json_encode([
+                    {!! json_encode_safe([
                         'current' => $params['variant'],
                         'current_ruleset' => $params['mode'],
                         'items' => $variants,

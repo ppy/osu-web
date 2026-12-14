@@ -230,7 +230,7 @@ class ReviewTest extends TestCase
             $this->user
         );
 
-        $discussionJson = json_encode($this->beatmapset->defaultDiscussionJson());
+        $discussionJson = json_encode_safe($this->beatmapset->defaultDiscussionJson());
         $this->assertStringContainsString("\"message\":\"{$timestampedIssueText}\"", $discussionJson);
         $this->assertStringContainsString('"timestamp":1234', $discussionJson);
         $this->assertStringContainsString("\"message\":\"{$issueText}\"", $discussionJson);

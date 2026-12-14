@@ -14,7 +14,7 @@
 
     <div
         class="js-react u-contents"
-        data-initial-data="{{ json_encode($initialData) }}"
+        data-initial-data="{{ json_encode_safe($initialData) }}"
         data-react="profile-page"
     ></div>
 @endsection

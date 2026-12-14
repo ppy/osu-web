@@ -17,7 +17,7 @@ class XsollaControllerTest extends TestCase
     {
         $data = $this->getPostData();
         // fake a valid signature, we only want to test if the response is working.
-        $trollSignature = XsollaSignature::calculateSignature(json_encode($data));
+        $trollSignature = XsollaSignature::calculateSignature(json_encode_safe($data));
         $response = $this->json(
             'POST',
             route('payments.xsolla.callback'),
