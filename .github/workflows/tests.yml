@@ -21,6 +21,8 @@ jobs:
           cat > .env <<EOF
           APP_ENV=testing
           APP_URL=http://nginx
+          LOG_DEPRECATIONS_CHANNEL=stderr
+          LOG_DEPRECATIONS_WHILE_TESTING=true
           PAYMENT_SANDBOX=true
           EOF
 
