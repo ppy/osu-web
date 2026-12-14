@@ -5,6 +5,12 @@ import FormErrorJson from 'interfaces/form-error-json';
 import { action, makeObservable, observable } from 'mobx';
 import { flattenFormErrorJson } from 'utils/json';
 
+function hasFormErrorJson(arg: unknown): arg is { form_error: FormErrorJson | null } {
+  return typeof arg === 'object'
+    && arg != null
+    && 'form_error' in arg;
+}
+
 export class FormErrors {
   @observable private errors = new Map<string, string[]>();
 
@@ -45,11 +51,13 @@ export class FormErrors {
 
   @action
   handleResponse = (xhr: JQuery.jqXHR<unknown>) => {
-    // TODO: extra checks
-    const errors = xhr.responseJSON?.form_error as FormErrorJson | undefined;
+    if (!hasFormErrorJson(xhr.responseJSON)) return;
+    const errors = xhr.responseJSON.form_error;
 
-    // only handle responses with form_error
-    if (errors == null) return;
+    if (errors == null) {
+      this.errors.clear();
+      return;
+    }
 
     this.errors = flattenFormErrorJson(errors);
   };
