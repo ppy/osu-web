@@ -253,10 +253,10 @@
   &__voting-banner {
     position: absolute;
     bottom: 5px;
-    left: @gutter-v2;
+    left: var(--page-gutter);
 
     @media @{desktop} {
-      left: calc(@gutter-v2-desktop + var(--avatar-width) + var(--info-margin));
+      left: calc(var(--page-gutter) + var(--avatar-width) + var(--info-margin));
     }
   }
 }
