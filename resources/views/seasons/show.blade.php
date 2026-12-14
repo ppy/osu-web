@@ -44,15 +44,15 @@
     @parent
 
     <script id="json-currentSeason" type="application/json">
-        {!! json_encode($seasonJson) !!}
+        {!! json_encode_safe($seasonJson) !!}
     </script>
 
     <script id="json-rooms" type="application/json">
-        {!! json_encode($roomsJson) !!}
+        {!! json_encode_safe($roomsJson) !!}
     </script>
 
     <script id="json-seasons" type="application/json">
-        {!! json_encode($seasonsJson) !!}
+        {!! json_encode_safe($seasonsJson) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/seasons-show.js'])

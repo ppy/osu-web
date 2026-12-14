@@ -116,7 +116,7 @@ class UserNotificationOption extends Model
         }
 
         if (!empty($details)) {
-            $detailsString = json_encode($details);
+            $detailsString = json_encode_safe($details);
         }
 
         $this->attributes['details'] = $detailsString ?? null;

@@ -4,7 +4,7 @@
 --}}
 <div
     class="js-react"
-    data-basic-select-options="{{ json_encode($selectOptions) }}"
+    data-basic-select-options="{{ json_encode_safe($selectOptions) }}"
     data-react="basic-select-options"
 >
     <div class="{{ class_with_modifiers('select-options', $selectOptions['modifiers'] ?? null) }}">

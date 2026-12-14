@@ -139,7 +139,7 @@
                 @endif
                 <div
                     class="js-react u-contents"
-                    data-props="{{ json_encode([
+                    data-props="{{ json_encode_safe([
                         'leaderUsername' => $leader['username'],
                         'teamId' => $team->getKey(),
                     ]) }}"
@@ -341,7 +341,7 @@
                         <div
                             class="js-react u-contents"
                             data-react="user-card"
-                            data-user="{{ json_encode($leader) }}"
+                            data-user="{{ json_encode_safe($leader) }}"
                         ></div>
                     </div>
 
@@ -358,7 +358,7 @@
                             <div
                                 class="js-react u-contents"
                                 data-react="user-card"
-                                data-user="{{ json_encode($memberJson) }}"
+                                data-user="{{ json_encode_safe($memberJson) }}"
                             ></div>
                         @endforeach
                     </div>

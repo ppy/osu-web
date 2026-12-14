@@ -48,7 +48,7 @@ class StoreGetShopifyOrder extends Command
         $client = ShopifyOrder::storefontClient('unauthenticated_read_checkouts,unauthenticated_read_customers');
 
         $body = $client->query($query)->getDecodedBody() ?? '';
-        $this->line(is_array($body) ? json_encode($body, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) : $body);
+        $this->line(is_array($body) ? json_encode_safe($body, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) : $body);
 
         if (isset($body['errors'])) {
             return static::FAILURE;
@@ -68,7 +68,7 @@ class StoreGetShopifyOrder extends Command
 
     private function makeQuery(string $gid): ?string
     {
-        $id = json_encode($gid, JSON_UNESCAPED_SLASHES);
+        $id = json_encode_safe($gid, JSON_UNESCAPED_SLASHES);
 
         return match ($this->order->gidType) {
             'Cart' => <<<QUERY

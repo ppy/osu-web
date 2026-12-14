@@ -12,11 +12,11 @@
     @parent
 
     <script id="json-group" type="application/json">
-        {!! json_encode($groupJson) !!}
+        {!! json_encode_safe($groupJson) !!}
     </script>
 
     <script id="json-users" type="application/json">
-        {!! json_encode($usersJson) !!}
+        {!! json_encode_safe($usersJson) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/groups-show.js'])

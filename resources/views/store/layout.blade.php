@@ -6,7 +6,7 @@
 
 @section('script')
     <script id="json-shopify-storefront-options" type="application/json">
-        {!! json_encode([
+        {!! json_encode_safe([
             'storeDomain' => $GLOBALS['cfg']['store']['shopify']['domain'],
             'apiVersion' => \Shopify\ApiVersion::JANUARY_2026,
             'publicAccessToken' => $GLOBALS['cfg']['store']['shopify']['storefront_token'],

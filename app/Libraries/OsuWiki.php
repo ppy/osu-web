@@ -142,7 +142,7 @@ class OsuWiki
                 ->show(static::user(), static::repository(), $this->path, static::branch());
 
             if (!is_array($ret) || !isset($ret['content'])) {
-                $json = json_encode($ret);
+                $json = json_encode_safe($ret);
                 throw new GitHubInvalidDataException("Received object for '{$this->path}' is missing content field: {$json}");
             }
 

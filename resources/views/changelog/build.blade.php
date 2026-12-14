@@ -10,19 +10,19 @@
     <div class="js-react u-contents" data-react="changelog-build"></div>
 
     <script id="json-build" type="application/json">
-        {!! json_encode($buildJson) !!}
+        {!! json_encode_safe($buildJson) !!}
     </script>
 
     <script id="json-update-streams" type="application/json">
-        {!! json_encode($updateStreams) !!}
+        {!! json_encode_safe($updateStreams) !!}
     </script>
 
     <script id="json-chart-config" type="application/json">
-        {!! json_encode($chartConfig) !!}
+        {!! json_encode_safe($chartConfig) !!}
     </script>
 
     <script id="json-comments" type="application/json">
-        {!! json_encode($commentBundle->toArray()) !!}
+        {!! json_encode_safe($commentBundle->toArray()) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/changelog-build.js'])

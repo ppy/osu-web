@@ -32,15 +32,15 @@
     @parent
 
     <script id="json-contest" type="application/json">
-        {!! json_encode($contestJson) !!}
+        {!! json_encode_safe($contestJson) !!}
     </script>
 
     <script id="json-entry" type="application/json">
-        {!! json_encode($entryJson) !!}
+        {!! json_encode_safe($entryJson) !!}
     </script>
 
     <script id="json-entries" type="application/json">
-        {!! json_encode($entriesJson) !!}
+        {!! json_encode_safe($entriesJson) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/contest-judge-results.js'])

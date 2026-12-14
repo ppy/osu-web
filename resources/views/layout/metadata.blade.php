@@ -90,8 +90,8 @@
 <link rel="stylesheet" media="all" href="{{ unmix('css/app.css') }}" data-turbo-track="reload">
 
 <script>
-    var currentLocale = {!! json_encode($currentLocale) !!};
-    var fallbackLocale = {!! json_encode($fallbackLocale) !!};
+    var currentLocale = {!! json_encode_safe($currentLocale) !!};
+    var fallbackLocale = {!! json_encode_safe($fallbackLocale) !!};
     var jsPluralLocaleMap = {!! $currentLocaleMeta::jsPluralMap() !!};
 </script>
 

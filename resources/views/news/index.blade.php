@@ -7,7 +7,7 @@
 @section('content')
     <div
         class="js-react u-contents" data-react="news-index"
-        data-props="{{ json_encode(['data' => $postsJson]) }}"
+        data-props="{{ json_encode_safe(['data' => $postsJson]) }}"
     ></div>
 
     <div class="js-news-sidebar-record"></div>

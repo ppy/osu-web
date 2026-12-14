@@ -233,7 +233,7 @@ class LocaleMeta
                     $map[$locale] = $data['jsPlural'];
                 }
             }
-            $ret = json_encode($map);
+            $ret = json_encode_safe($map);
         }
 
         return $ret;

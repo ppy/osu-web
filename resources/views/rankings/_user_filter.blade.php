@@ -18,7 +18,7 @@
     </div>
 
     <script id="json-user-filter" type="application/json">
-        {!! json_encode([
+        {!! json_encode_safe([
             'current' => $params['filter'],
         ]) !!}
     </script>

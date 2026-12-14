@@ -12,7 +12,7 @@
     @parent
 
     <script id="json-users" type="application/json">
-        {!! json_encode($usersJson) !!}
+        {!! json_encode_safe($usersJson) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/friends-index.js'])

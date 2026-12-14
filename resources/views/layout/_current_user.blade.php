@@ -7,7 +7,7 @@
 
     $currentUserJson = $currentUser === null
         ? '{}'
-        : json_encode(json_item($currentUser, new App\Transformers\CurrentUserTransformer()));
+        : json_encode_safe(json_item($currentUser, new App\Transformers\CurrentUserTransformer()));
 @endphp
 <script id="json-current-user" type="application/json">
     {!! $currentUserJson !!}

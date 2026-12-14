@@ -113,6 +113,6 @@ class BeatmapsetQueryParserTest extends TestCase
     #[DataProvider('queryDataProvider')]
     public function testParse(?string $query, ?array $expected)
     {
-        $this->assertSame(json_encode($expected), json_encode(BeatmapsetQueryParser::parse($query)));
+        $this->assertSame(json_encode_safe($expected), json_encode_safe(BeatmapsetQueryParser::parse($query)));
     }
 }

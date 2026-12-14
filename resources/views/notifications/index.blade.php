@@ -12,7 +12,7 @@
     @parent
 
     <script id="json-notifications" type="application/json">
-        {!! json_encode($bundleJson) !!}
+        {!! json_encode_safe($bundleJson) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/notifications-index.js'])

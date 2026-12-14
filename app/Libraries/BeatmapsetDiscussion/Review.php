@@ -201,7 +201,7 @@ class Review
             if (!$this->isUpdate) {
                 $this->discussion = $this->createDiscussion(
                     'review',
-                    json_encode($output)
+                    json_encode_safe($output)
                 );
                 // associate embeds created from parsing with new parent review.
                 BeatmapDiscussion::whereIn('id', $childIds)
@@ -215,7 +215,7 @@ class Review
 
                 // update the review post
                 $post = $this->discussion->startingPost;
-                $post['message'] = json_encode($output);
+                $post['message'] = json_encode_safe($output);
                 $post['last_editor_id'] = $this->user->getKey();
                 $post->saveOrExplode();
 

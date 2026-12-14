@@ -550,7 +550,7 @@ class Score extends Model implements Traits\ReportableInterface
 
     public function queueForProcessing(): void
     {
-        LaravelRedis::lpush($GLOBALS['cfg']['osu']['scores']['processing_queue'], json_encode([
+        LaravelRedis::lpush($GLOBALS['cfg']['osu']['scores']['processing_queue'], json_encode_safe([
             'Score' => $this->getAttributes(),
         ]));
     }

@@ -13,7 +13,7 @@
         <div
             class="account-edit__input-group js-react"
             data-react="github-user"
-            data-user="{{ json_encode($githubUser) }}"
+            data-user="{{ json_encode_safe($githubUser) }}"
         ></div>
     </div>
 </div>

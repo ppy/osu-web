@@ -18,7 +18,7 @@
     @parent
 
     <script id="json-bundle" type="application/json">
-        {!! json_encode($jsonChunks) !!}
+        {!! json_encode_safe($jsonChunks) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/modding-profile.js'])

@@ -58,7 +58,7 @@ class ProductSeeder extends Seeder
             ];
             $i++;
         }
-        $master_tshirt->type_mappings_json = json_encode($type_mappings_json, JSON_PRETTY_PRINT);
+        $master_tshirt->type_mappings_json = json_encode_safe($type_mappings_json, JSON_PRETTY_PRINT);
         $master_tshirt->save();
     }
 
@@ -96,7 +96,7 @@ class ProductSeeder extends Seeder
             ];
         }
 
-        $master->type_mappings_json = json_encode($type_mappings_json, JSON_PRETTY_PRINT);
+        $master->type_mappings_json = json_encode_safe($type_mappings_json, JSON_PRETTY_PRINT);
         $master->saveOrExplode();
     }
 }

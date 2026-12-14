@@ -206,6 +206,6 @@
     @parent
 
     <script id="json-menu-images" type="application/json">
-        {!! json_encode($menuImages) !!}
+        {!! json_encode_safe($menuImages) !!}
     </script>
 @endsection

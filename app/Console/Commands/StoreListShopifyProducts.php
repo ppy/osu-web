@@ -58,6 +58,6 @@ class StoreListShopifyProducts extends Command
         QUERY;
 
         $body = $client->query($query)->getDecodedBody() ?? '';
-        $this->line(is_array($body) ? json_encode($body, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) : $body);
+        $this->line(is_array($body) ? json_encode_safe($body, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) : $body);
     }
 }

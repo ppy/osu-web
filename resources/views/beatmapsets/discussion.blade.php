@@ -18,7 +18,7 @@
 
     @foreach ($initialData as $name => $data)
         <script id="json-{{ $name }}" type="application/json">
-            {!! json_encode($data) !!}
+            {!! json_encode_safe($data) !!}
         </script>
     @endforeach
 

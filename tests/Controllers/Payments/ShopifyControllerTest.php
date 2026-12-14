@@ -157,7 +157,7 @@ class ShopifyControllerTest extends TestCase
 
     private function sendCallbackRequest(array $extraHeaders = [])
     {
-        $validSignature = ShopifySignature::calculateSignature(json_encode($this->payload));
+        $validSignature = ShopifySignature::calculateSignature(json_encode_safe($this->payload));
         $headers = array_merge(['X-Shopify-Hmac-Sha256' => $validSignature], $extraHeaders);
 
         return $this->json('POST', $this->url, $this->payload, $headers);

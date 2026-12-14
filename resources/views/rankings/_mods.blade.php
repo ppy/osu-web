@@ -5,7 +5,7 @@
 
 <div
     class="js-react"
-    data-props="{{ json_encode($props) }}"
+    data-props="{{ json_encode_safe($props) }}"
     data-react="mods"
 >
 </div>

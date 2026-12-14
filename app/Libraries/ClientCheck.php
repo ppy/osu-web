@@ -93,7 +93,7 @@ class ClientCheck
         $validationRequestId = bin2hex(random_bytes(16));
         $validationKey = "osu-queue:token-validation:{$validationRequestId}";
 
-        \LaravelRedis::lpush($GLOBALS['cfg']['osu']['client']['token_queue'], json_encode([
+        \LaravelRedis::lpush($GLOBALS['cfg']['osu']['client']['token_queue'], json_encode_safe([
             'body' => $tokenData['body'],
             'multipart_data' => $tokenData['multipart'],
             'score_id' => $scoreId,

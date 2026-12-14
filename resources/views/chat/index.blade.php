@@ -14,7 +14,7 @@
     @parent
 
     <script id="json-chat-initial" type="application/json">
-        {!! json_encode($json) !!}
+        {!! json_encode_safe($json) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/chat.js'])

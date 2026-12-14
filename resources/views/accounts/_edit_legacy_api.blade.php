@@ -17,7 +17,7 @@
                     <div
                         class="js-react"
                         data-react="legacy-api-key"
-                        data-state="{{ json_encode(['legacy_api_key' => $legacyApiKeyJson]) }}"
+                        data-state="{{ json_encode_safe(['legacy_api_key' => $legacyApiKeyJson]) }}"
                     ></div>
                 </div>
             </div>
@@ -30,7 +30,7 @@
                     <div
                         class="js-react"
                         data-react="legacy-irc-key"
-                        data-state="{{ json_encode(['legacy_irc_key' => $legacyIrcKeyJson]) }}"
+                        data-state="{{ json_encode_safe(['legacy_irc_key' => $legacyIrcKeyJson]) }}"
                     ></div>
                 </div>
             </div>

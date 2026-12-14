@@ -414,7 +414,7 @@ class Contest extends Model
         $entries = $showVotes ? $this->entriesWithScore() : $this->entriesForUser($user);
         $entries->loadMissing($preloads);
 
-        return json_encode([
+        return json_encode_safe([
             'contest' => json_item($this, $transformer, $includes),
             'userVotes' => ($this->isVotingStarted() ? $this->votesForUser($user) : []),
         ]);

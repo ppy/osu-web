@@ -57,8 +57,8 @@ class BeatmapsetsController extends Controller
                 'beatmapsets_guest_str',
                 600,
                 '{}',
-                fn () => json_encode($this->getSearchResponse([])['content'])
-            ) : json_encode($this->getSearchResponse()['content']);
+                fn () => json_encode_safe($this->getSearchResponse([])['content'])
+            ) : json_encode_safe($this->getSearchResponse()['content']);
 
         return ext_view('beatmapsets.index', [
             'beatmapsetsJsonString' => $beatmapsetsJsonString,

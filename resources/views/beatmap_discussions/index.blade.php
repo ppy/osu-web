@@ -155,7 +155,7 @@
     @parent
 
     <script id="json-index" type="application/json">
-        {!! json_encode($json) !!}
+        {!! json_encode_safe($json) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/beatmap-discussions-history.js'])

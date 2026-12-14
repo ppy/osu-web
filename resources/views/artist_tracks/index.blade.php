@@ -9,7 +9,7 @@
 @section('content')
     <div
         class="js-react"
-        data-data="{{ json_encode(compact('availableGenres', 'index')) }}"
+        data-data="{{ json_encode_safe(compact('availableGenres', 'index')) }}"
         data-react="artist-tracks-index"
     ></div>
 
