@@ -30,7 +30,7 @@
     </div>
 
     <script id="json-show" type="application/json">
-        {!! json_encode($json) !!}
+        {!! json_encode($json, JSON_HEX_TAG) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/comments-show.js'])

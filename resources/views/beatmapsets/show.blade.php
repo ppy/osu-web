@@ -51,11 +51,11 @@
     @parent
 
     <script id="json-beatmapset" type="application/json">
-        {!! json_encode($set) !!}
+        {!! json_encode($set, JSON_HEX_TAG) !!}
     </script>
 
     <script id="json-comments" type="application/json">
-        {!! json_encode($commentBundle->toArray()) !!}
+        {!! json_encode($commentBundle->toArray(), JSON_HEX_TAG) !!}
     </script>
 
     <script id="json-config" type="application/json">
