@@ -16,8 +16,8 @@ class ChatFilterFactory extends Factory
     public function definition(): array
     {
         return [
-            'match' => fn() => $this->faker->unique()->word,
-            'replacement' => fn() => $this->faker->word,
+            'match' => fn() => $this->faker->unique()->word(),
+            'replacement' => fn() => $this->faker->word(),
         ];
     }
 }

@@ -34,7 +34,7 @@ class ProductFactory extends Factory
             'base_shipping' => 5.00,
             'cost' => 16.00,
             'max_quantity' => 5,
-            'name' => fn() => "osu! t-shirt (triangles) / {$this->faker->colorName}",
+            'name' => fn() => "osu! t-shirt (triangles) / {$this->faker->colorName()}",
             'next_shipping' => 4.00,
             'stock' => rand(1, 100),
             'weight' => 100,
