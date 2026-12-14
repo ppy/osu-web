@@ -32,9 +32,9 @@ class RankedPlayDecayRatings extends Command
     public function handle()
     {
         DB::statement('UPDATE matchmaking_user_stats SET elo_data = JSON_SET(elo_data, \'$.approximate_posterior.sig\', LEAST(150, elo_data->\'$.approximate_posterior.sig\' + 1)) WHERE pool_id IN (SELECT id FROM matchmaking_pools WHERE active = 1);');
-        DB::statement("UPDATE matchmaking_user_stats mus
+        DB::statement('UPDATE matchmaking_user_stats mus
                              INNER JOIN matchmaking_pools mp ON mus.pool_id = mp.id
                              SET mus.placement_matches_remaining = mp.placement_matches, mus.placements_started_at = NOW()
-                             WHERE mp.active = 1 AND mp.placement_matches > 0 AND mus.placement_matches_remaining = 0 AND mus.placements_started_at IS NULL AND mus.updated_at < CURRENT_DATE() - INTERVAL mp.inactivity_days DAY");
+                             WHERE mp.active = 1 AND mp.placement_matches > 0 AND mus.placement_matches_remaining = 0 AND mus.placements_started_at IS NULL AND mus.updated_at < CURRENT_DATE() - INTERVAL mp.inactivity_days DAY');
     }
 }
