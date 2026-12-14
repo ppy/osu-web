@@ -17,8 +17,8 @@ class TournamentFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fn () => "Such {$this->faker->word}",
-            'description' => fn () => $this->faker->sentence,
+            'name' => fn () => "Such {$this->faker->word()}",
+            'description' => fn () => $this->faker->sentence(),
             'play_mode' => 0,
             'rank_min' => 1,
             'rank_max' => 5000,

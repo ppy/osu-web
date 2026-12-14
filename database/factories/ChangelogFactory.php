@@ -21,7 +21,7 @@ class ChangelogFactory extends Factory
             'prefix' => fn() => $this->faker->randomElement(['*', '+', '?']),
             'category' => fn() => $this->faker->randomElement(['Web', 'Audio', 'Code', 'Editor', 'Gameplay', 'Graphics']),
             'message' => fn() => $this->faker->catchPhrase(),
-            'checksum' => fn() => $this->faker->md5,
+            'checksum' => fn() => $this->faker->md5(),
             'date' => fn() => $this->faker->dateTimeBetween('-6 weeks'),
         ];
     }

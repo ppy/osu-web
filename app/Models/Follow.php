@@ -75,7 +75,7 @@ class Follow extends Model
     {
         $this->validationErrors()->reset();
 
-        if (!in_array($this->notifiable_type, static::SUBTYPES[$this->subtype] ?? [], true)) {
+        if (!in_array($this->notifiable_type, static::SUBTYPES[$this->subtype ?? ''] ?? [], true)) {
             $this->validationErrors()->add('subtype', '.invalid');
         // this requires valid notifiable_type
         } elseif ($this->notifiable === null) {
