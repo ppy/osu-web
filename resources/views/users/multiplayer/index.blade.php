@@ -18,11 +18,11 @@
     @parent
 
     <script id="json-user-multiplayer-index" type="application/json">
-        {!! json_encode($json) !!}
+        {!! json_encode_safe($json) !!}
     </script>
 
     <script id="json-user" type="application/json">
-        {!! json_encode($jsonUser) !!}
+        {!! json_encode_safe($jsonUser) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/user-multiplayer-index.js'])

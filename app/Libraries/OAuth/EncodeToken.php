@@ -45,7 +45,7 @@ class EncodeToken
 
     public static function encodeRefreshToken(RefreshToken $refreshToken, Token $accessToken): string
     {
-        return Crypto::encryptWithPassword(json_encode([
+        return Crypto::encryptWithPassword(json_encode_safe([
             'client_id' => (string) $accessToken->client_id,
             'refresh_token_id' => $refreshToken->getKey(),
             'access_token_id' => $accessToken->getKey(),

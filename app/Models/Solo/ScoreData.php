@@ -63,7 +63,7 @@ class ScoreData implements Castable, JsonSerializable
                     $value = new ScoreData($value);
                 }
 
-                return ['data' => json_encode($value)];
+                return ['data' => json_encode_safe($value)];
             }
         };
     }

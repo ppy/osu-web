@@ -9,7 +9,7 @@
 @section('content')
     <div class="u-contents js-react" data-react="multiplayer-room-events"></div>
     <script id="json-events" type="application/json">
-        {!! json_encode($json) !!}
+        {!! json_encode_safe($json) !!}
     </script>
     @include('layout._react_js', ['src' => 'js/multiplayer-room-events.js'])
 @endsection

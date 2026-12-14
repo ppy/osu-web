@@ -25,7 +25,7 @@
     @parent
 
     <script id="json-contest" type="application/json">
-        {!! json_encode($contestJson) !!}
+        {!! json_encode_safe($contestJson) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/contest-judge.js'])

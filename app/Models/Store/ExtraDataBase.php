@@ -41,7 +41,7 @@ abstract class ExtraDataBase implements Castable, JsonSerializable
                     $value = ExtraDataBase::toExtraDataClass($value);
                 }
 
-                return [$key => $value !== null ? json_encode($value) : null];
+                return [$key => $value !== null ? json_encode_safe($value) : null];
             }
         };
     }

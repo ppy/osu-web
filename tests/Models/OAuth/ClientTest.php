@@ -221,7 +221,7 @@ class ClientTest extends TestCase
         $this->client->authCodes()->create([
             'id' => '1',
             'revoked' => false,
-            'scopes' => json_encode(['identify']),
+            'scopes' => json_encode_safe(['identify']),
             'user_id' => $user->getKey(),
         ]);
 

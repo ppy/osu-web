@@ -45,7 +45,7 @@
     <script src="{{ unmix('js/docs.js') }}"></script>
 </head>
 
-<body data-languages="{{ json_encode($metadata['example_languages'] ?? []) }}">
+<body data-languages="{{ json_encode_safe($metadata['example_languages'] ?? []) }}">
 
 @include("docs.sidebar")
 

@@ -3,7 +3,7 @@
     See the LICENCE file in the repository root for full licence text.
 --}}
 window.setTimeout(function() {
-    var $new = $({!! json_encode(view('forum.topics._watch', [
+    var $new = $({!! json_encode_safe(view('forum.topics._watch', [
         'topic' => $topic,
         'state' => $state,
     ])->render()) !!});

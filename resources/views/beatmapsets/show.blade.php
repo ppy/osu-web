@@ -51,23 +51,23 @@
     @parent
 
     <script id="json-beatmapset" type="application/json">
-        {!! json_encode($set) !!}
+        {!! json_encode_safe($set) !!}
     </script>
 
     <script id="json-comments" type="application/json">
-        {!! json_encode($commentBundle->toArray()) !!}
+        {!! json_encode_safe($commentBundle->toArray()) !!}
     </script>
 
     <script id="json-config" type="application/json">
-        {!! json_encode($config) !!}
+        {!! json_encode_safe($config) !!}
     </script>
 
     <script id="json-genres" type="application/json">
-        {!! json_encode($genres) !!}
+        {!! json_encode_safe($genres) !!}
     </script>
 
     <script id="json-languages" type="application/json">
-        {!! json_encode($languages) !!}
+        {!! json_encode_safe($languages) !!}
     </script>
 
     @include('beatmapsets._recommended_star_difficulty_all')

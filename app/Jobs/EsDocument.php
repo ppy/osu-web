@@ -49,7 +49,7 @@ class EsDocument implements ShouldQueue
         $id = $this->modelMeta['id'];
 
         if (!is_scalar($id)) {
-            log_error(new Exception("can't index models with unsupported primary key: ".json_encode($id)));
+            log_error(new Exception("can't index models with unsupported primary key: ".json_encode_safe($id)));
 
             return;
         }

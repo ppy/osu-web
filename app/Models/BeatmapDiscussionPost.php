@@ -274,7 +274,7 @@ class BeatmapDiscussionPost extends Model implements Traits\ReportableInterface
     {
         // don't shoot me ;_;
         if ($this->system || is_array($value)) {
-            $value = json_encode($value);
+            $value = json_encode_safe($value);
         }
 
         $this->attributes['message'] = trim($value);

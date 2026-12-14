@@ -71,6 +71,6 @@ class UpdateMultiplayerMods extends Migration
             }
         }
 
-        return json_encode($mods);
+        return json_encode_safe($mods);
     }
 }

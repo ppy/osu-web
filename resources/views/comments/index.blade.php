@@ -40,7 +40,7 @@
     </div>
 
     <script id="json-index" type="application/json">
-        {!! json_encode($commentBundleJson) !!}
+        {!! json_encode_safe($commentBundleJson) !!}
     </script>
     @include('layout._react_js', ['src' => 'js/comments-index.js'])
 @endsection

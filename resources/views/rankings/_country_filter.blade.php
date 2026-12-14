@@ -20,7 +20,7 @@
 </div>
 
 <script id="json-country-filter" type="application/json">
-    {!! json_encode(json_options(
+    {!! json_encode_safe(json_options(
         $country,
         App\Models\Country::whereHasRuleset($params['mode'])->get(),
     )) !!}

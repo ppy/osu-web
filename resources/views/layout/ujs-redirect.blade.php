@@ -4,4 +4,4 @@
 --}}
 $(document).off('.ujsHideLoadingOverlay');
 Turbo.cache.clear();
-Turbo.visit({!! json_encode($url) !!});
+Turbo.visit({!! json_encode_safe($url) !!});

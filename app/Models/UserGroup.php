@@ -38,7 +38,7 @@ class UserGroup extends Model
 
     public function setPlaymodesAttribute(?array $value): void
     {
-        $this->attributes['playmodes'] = $this->group->has_playmodes ? json_encode($value ?? []) : null;
+        $this->attributes['playmodes'] = $this->group->has_playmodes ? json_encode_safe($value ?? []) : null;
     }
 
     public function actualRulesets(): array

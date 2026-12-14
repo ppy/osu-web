@@ -22,7 +22,7 @@
     @section('scores')
         <div
             class="u-contents js-react"
-            data-props="{{ json_encode([
+            data-props="{{ json_encode_safe([
                 'first_score_rank' => $scores->firstItem(),
                 'scores' => $scoresJson,
             ]) }}"

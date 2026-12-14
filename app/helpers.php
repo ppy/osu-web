@@ -353,7 +353,7 @@ function cursor_encode(?array $cursor): ?string
 {
     return $cursor === null
         ? null
-        : Base64Url::encode(json_encode($cursor));
+        : Base64Url::encode(json_encode_safe($cursor));
 }
 
 function cursor_for_response(?array $cursor): array
@@ -1486,6 +1486,11 @@ function json_collection($model, TransformerAbstract|callable $transformer, arra
     $collection = new League\Fractal\Resource\Collection($model, $transformer);
 
     return $manager->createData($collection)->toArray();
+}
+
+function json_encode_safe($object, int $flags = 0): string|false
+{
+    return json_encode($object, $flags | JSON_HEX_TAG);
 }
 
 function json_item($model, TransformerAbstract|callable $transformer, array|string|null $includes = null)

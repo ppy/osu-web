@@ -5,7 +5,7 @@
 <form
     action="{{ route('forum.topics.vote', $topic->getKey()) }}"
     class="js-checkbox-validation js-forum-poll forum-poll"
-    data-checkbox-validation="{{ json_encode([
+    data-checkbox-validation="{{ json_encode_safe([
         'forum_topic_vote[option_ids][]' => [
             'min' => 1,
             'max' => $topic->poll_max_options,

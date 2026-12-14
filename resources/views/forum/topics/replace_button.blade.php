@@ -20,10 +20,10 @@ window.setTimeout(function() {
     $('.js-forum-topic-{{ $type }}--state[data-topic-id={{ $topic->topic_id }}]')
         .attr('data-topic-{{ $type }}', '{{ $stateText }}');
     $('.js-forum-topic-{{ $type }}[data-topic-id={{ $topic->topic_id }}]')
-        .replaceWith({!! json_encode(view(
+        .replaceWith({!! json_encode_safe(view(
             'forum.topics._'.$type,
             compact('topic', 'state', 'userCanModerate')
         )->render()) !!});
 
-    window.popup({!! json_encode(osu_trans('forum.topics.'.$type.'.to_'.$stateText.'_done')) !!}, 'success');
+    window.popup({!! json_encode_safe(osu_trans('forum.topics.'.$type.'.to_'.$stateText.'_done')) !!}, 'success');
 });

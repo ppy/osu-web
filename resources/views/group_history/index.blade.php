@@ -7,7 +7,7 @@
 @section('content')
     <div
         class="js-react u-contents" data-react="group-history"
-        data-json="{{ json_encode($json) }}"
+        data-json="{{ json_encode_safe($json) }}"
     ></div>
     @include('layout._react_js', ['src' => 'js/group-history.js'])
 @endsection

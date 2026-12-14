@@ -157,7 +157,7 @@ class ScoresController extends Controller
         }
 
         return \Cache::remember(
-            'score_index:'.($rulesetId ?? '').':'.json_encode($cursor),
+            'score_index:'.($rulesetId ?? '').':'.json_encode_safe($cursor),
             $isOldScores ? 600 : 5,
             function () use ($cursor, $isOldScores, $rulesetId) {
                 $cursorHelper = Score::makeDbCursorHelper('old');

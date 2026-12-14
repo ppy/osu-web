@@ -11,15 +11,15 @@
     <div class="js-react u-contents" data-react="news-show"></div>
 
     <script id="json-show" type="application/json">
-        {!! json_encode($postJson) !!}
+        {!! json_encode_safe($postJson) !!}
     </script>
 
     <script id="json-comments" type="application/json">
-        {!! json_encode($commentBundle->toArray()) !!}
+        {!! json_encode_safe($commentBundle->toArray()) !!}
     </script>
 
     <script id="json-sidebar" type="application/json">
-        {!! json_encode($sidebarMeta) !!}
+        {!! json_encode_safe($sidebarMeta) !!}
     </script>
 
     <div class="js-news-sidebar-record"></div>

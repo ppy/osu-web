@@ -8,7 +8,7 @@
 <div class="js-react"
     data-modifiers="search"
     data-react="user-cards"
-    data-users="{{ json_encode(json_collection(
+    data-users="{{ json_encode_safe(json_collection(
         $search->data(),
         new UserCompactTransformer(),
         UserCompactTransformer::CARD_INCLUDES,

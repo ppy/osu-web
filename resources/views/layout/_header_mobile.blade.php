@@ -138,7 +138,7 @@
                 <div
                     class="mobile-menu__item js-click-menu js-react"
                     data-click-menu-id="mobile-chat-notification"
-                    data-notification-widget="{{ json_encode(['only' => 'channel']) }}"
+                    data-notification-widget="{{ json_encode_safe(['only' => 'channel']) }}"
                     data-react="notification-widget"
                     data-visibility="hidden"
                     data-turbo-permanent
@@ -148,7 +148,7 @@
                 <div
                     class="mobile-menu__item js-click-menu js-react"
                     data-click-menu-id="mobile-notification"
-                    data-notification-widget="{{ json_encode(['excludes' => ['channel']]) }}"
+                    data-notification-widget="{{ json_encode_safe(['excludes' => ['channel']]) }}"
                     data-react="notification-widget"
                     data-visibility="hidden"
                     data-turbo-permanent

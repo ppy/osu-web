@@ -36,6 +36,6 @@ class StoreGetPaypalOrder extends Command
         $client = PaypalApiContext::client();
         $response = $client->execute(new OrdersGetRequest($paypalOrderId));
 
-        $this->line(json_encode((array) $response->result, JSON_PRETTY_PRINT));
+        $this->line(json_encode_safe((array) $response->result, JSON_PRETTY_PRINT));
     }
 }

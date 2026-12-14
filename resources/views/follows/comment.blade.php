@@ -8,7 +8,7 @@
     <div class="js-react u-contents" data-react="follows-comment"></div>
 
     <script id="json-follows-comment" type="application/json">
-        {!! json_encode($followsJson) !!}
+        {!! json_encode_safe($followsJson) !!}
     </script>
 
     @include('layout._react_js', ['src' => 'js/follows-comment.js'])
