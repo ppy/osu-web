@@ -92,6 +92,8 @@ class TopicCoversController extends Controller
                 Request::file('cover_file')->getRealPath(),
                 Auth::user()
             );
+        } else {
+            abort(422);
         }
 
         return json_item($cover, new TopicCoverTransformer());

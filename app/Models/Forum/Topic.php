@@ -25,11 +25,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\QueryException;
 
 /**
- * @property Beatmapset $beatmapset
- * @property TopicCover $cover
+ * @property ?Beatmapset $beatmapset
+ * @property ?TopicCover $cover
  * @property \Carbon\Carbon|null $deleted_at
  * @property \Illuminate\Database\Eloquent\Collection $featureVotes FeatureVote
- * @property Forum $forum
+ * @property ?Forum $forum
  * @property int $forum_id
  * @property int $icon_id
  * @property \Illuminate\Database\Eloquent\Collection $logs Log
