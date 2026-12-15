@@ -44,6 +44,8 @@ class TopicCoversController extends Controller
         } else {
             $topic = Topic::with('forum')->findOrFail($params['topic_id']);
 
+            priv_check('ForumTopicCoverEdit', $topic)->ensureCan();
+
             if ($topic->cover !== null) {
                 abort(422);
             }
