@@ -8,6 +8,7 @@ namespace App\Http\Controllers\InterOp;
 use App\Exceptions\ModelNotSavedException;
 use App\Exceptions\ValidationException;
 use App\Http\Controllers\Controller;
+use App\Jobs\RemoveUserFromBeatmapLeaders;
 use App\Libraries\UserRegistration;
 use App\Models\Beatmap;
 use App\Models\Event;
@@ -72,6 +73,13 @@ class UsersController extends Controller
             'user' => User::findOrFail($userId),
         ]);
         return response()->noContent();
+    }
+
+    public function removeFromLeaders(int $id)
+    {
+        dispatch(new RemoveUserFromBeatmapLeaders($id));
+
+        return \Response::noContent();
     }
 
     public function store()

@@ -25,6 +25,7 @@ class ScoreSearchParams extends SearchParams
     public bool $excludeConverts = false;
     public ?array $excludeMods = null;
     public ?bool $isLegacy = null;
+    public ?int $excludeUserId = null; // used for BeatmapLeader after restricting a user
     public bool $excludeWithoutPp = false;
     public ?array $mods = null;
     public ?int $rulesetId = null;

@@ -83,6 +83,9 @@ class ScoreSearch extends RecordSearch
         if ($this->params->excludeWithoutPp === true) {
             $query->filter(['exists' => ['field' => 'pp']]);
         }
+        if (isset($this->params->excludeUserId)) {
+            $query->mustNot(['term' => ['user_id' => $this->params->excludeUserId]]);
+        }
 
         $this->addModsFilter($query);
 
