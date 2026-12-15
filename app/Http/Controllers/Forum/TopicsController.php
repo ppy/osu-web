@@ -628,11 +628,16 @@ class TopicsController extends Controller
             }
         }
 
+        $cover = TopicCover::findForUse($params['cover_id'], $user);
+        if ($cover !== null) {
+            priv_check('ForumTopicCoverStore', $forum)->ensureCan();
+        }
+
         $topicParams = [
             'title' => $params['title'],
             'user' => $user,
             'body' => $params['body'],
-            'cover' => TopicCover::findForUse($params['cover_id'], $user),
+            'cover' => $cover,
         ];
 
         $topic = Topic::createNew($forum, $topicParams, $poll ?? null);
