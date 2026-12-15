@@ -10,10 +10,12 @@ namespace Tests\Controllers\Forum;
 use App\Models\Forum\Forum;
 use App\Models\Forum\Post;
 use App\Models\Forum\Topic;
+use App\Models\Forum\TopicCover;
 use App\Models\Forum\TopicTrack;
 use App\Models\Log;
 use App\Models\OAuth\Client;
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -84,6 +86,14 @@ class TopicsControllerTest extends TestCase
             [true, 'post', true],
             [true, 'reply', false],
             [true, null, false],
+        ];
+    }
+
+    public static function dataProviderForTestStoreWithCover(): array
+    {
+        return [
+            [true],
+            [false],
         ];
     }
 
@@ -478,6 +488,31 @@ class TopicsControllerTest extends TestCase
                 'body' => 'This is test post',
             ])
             ->assertSuccessful();
+    }
+
+    #[DataProvider('dataProviderForTestStoreWithCover')]
+    public function testStoreWithCover(bool $allowTopicCovers): void
+    {
+        \Storage::fake('local');
+        $forum = Forum::factory()->withAuthorize('post')->create(['allow_topic_covers' => $allowTopicCovers]);
+        $user = User::factory()->withPlays($GLOBALS['cfg']['osu']['forum']['minimum_plays'])->create();
+        $file = UploadedFile::fake()->image('cover.png');
+        $cover = TopicCover::upload($file->getRealPath(), $user);
+        $this
+            ->actingAsVerified($user)
+            ->post(route('forum.topics.store', ['forum_id' => $forum->getKey()]), [
+                'body' => 'This is test post',
+                'cover_id' => $cover->getKey(),
+                'title' => 'Test post',
+            ])
+            ->assertStatus($allowTopicCovers ? 302 : 403);
+
+        $coverTopic = $cover->fresh()->topic;
+        if ($allowTopicCovers) {
+            $this->assertNotNull($coverTopic);
+        } else {
+            $this->assertNull($coverTopic);
+        }
     }
 
     #[DataProvider('dataProviderForClientCredentialsWithPermissionGroupTests')]
