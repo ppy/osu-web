@@ -70,13 +70,9 @@ class TopicCoversController extends Controller
 
     public function destroy($id)
     {
-        $cover = TopicCover::find($id);
-
-        if ($cover !== null) {
-            priv_check('ForumTopicCoverEdit', $cover)->ensureCan();
-
-            $cover->delete();
-        }
+        $cover = TopicCover::findOrFail($id);
+        priv_check('ForumTopicCoverEdit', $cover)->ensureCan();
+        $cover->delete();
 
         return json_item($cover, new TopicCoverTransformer());
     }
@@ -92,6 +88,8 @@ class TopicCoversController extends Controller
                 Request::file('cover_file')->getRealPath(),
                 Auth::user()
             );
+        } else {
+            abort(422);
         }
 
         return json_item($cover, new TopicCoverTransformer());
