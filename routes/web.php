@@ -8,6 +8,7 @@ use App\Http\Middleware\ThrottleRequests;
 Route::get('wiki/images/{path}', 'WikiController@image')->name('wiki.image')->where('path', '.+');
 Route::get('media-url', 'ProxyMediaController')->name('media-url');
 Route::get('ss/{screenshot}/{hash?}', 'ScreenshotsController@show')->name('screenshots.show');
+Route::get('status', 'StatusController@show')->name('status');
 
 Route::group(['middleware' => ['web']], function () {
     Route::group(['as' => 'admin.', 'prefix' => 'admin', 'namespace' => 'Admin'], function () {
