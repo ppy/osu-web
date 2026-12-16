@@ -1079,8 +1079,12 @@ function route_redirect($path, $target, string $method = 'get')
     return Route::$method($path, '\App\Http\Controllers\RedirectController')->name("redirect:{$target}");
 }
 
-function timeago(\DateTimeInterface|string $date): string
+function timeago(\DateTimeInterface|string|null $date): ?string
 {
+    if ($date === null) {
+        return null;
+    }
+
     $formatted = is_string($date) ? $date : json_time($date);
 
     return "<time class='js-timeago' datetime='{$formatted}'>{$formatted}</time>";
