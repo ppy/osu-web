@@ -25,6 +25,44 @@ class BeatmapLeader extends Model
 
     protected $primaryKey = 'score_id';
 
+    public static function sync(int $beatmapId, int $rulesetId, ?int $excludeUserId = null): ?static
+    {
+        $searchParams = ScoreSearchParams::fromArray([
+            'beatmap_ids' => [$beatmapId],
+            'limit' => 1,
+            'ruleset_id' => $rulesetId,
+            'sort' => 'score_desc',
+        ]);
+        $searchParams->excludeUserId = $excludeUserId;
+
+        $score = (new ScoreSearch($searchParams))->records()->first();
+
+        return DB::transaction(function () use ($beatmapId, $rulesetId, $score): ?static {
+            $scoreLeader = static::where([
+                'beatmap_id' => $beatmapId,
+                'ruleset_id' => $rulesetId,
+            ])->lockForUpdate()->first();
+
+            if ($score === null) {
+                $scoreLeader?->delete();
+
+                return null;
+            }
+
+            $params = [
+                'beatmap_id' => $beatmapId,
+                'ruleset_id' => $rulesetId,
+                'score_id' => $score->getKey(),
+                'user_id' => $score->user_id,
+            ];
+
+            $scoreLeader ??= new static();
+            $scoreLeader->fill($params)->save();
+
+            return $scoreLeader;
+        });
+    }
+
     public function scopeDefault(Builder $query): void
     {
         $query->whereHas('beatmap')->whereHas('score');
@@ -43,43 +81,5 @@ class BeatmapLeader extends Model
     public function score(): BelongsTo
     {
         return $this->belongsTo(Score::class, 'score_id', 'id');
-    }
-
-    public static function sync(int $beatmapId, int $rulesetId): void
-    {
-        $searchParams = ScoreSearchParams::fromArray([
-            'beatmap_ids' => [$beatmapId],
-            'limit' => 1,
-            'ruleset_id' => $rulesetId,
-            'sort' => 'score_desc',
-        ]);
-
-        $score = (new ScoreSearch($searchParams))->records()->first();
-
-        DB::transaction(function () use ($beatmapId, $rulesetId, $score): void {
-            $scoreLeader = static::where([
-                'beatmap_id' => $beatmapId,
-                'ruleset_id' => $rulesetId,
-            ])->lockForUpdate()->first();
-
-            if ($score === null) {
-                $scoreLeader?->delete();
-
-                return;
-            }
-
-            $params = [
-                'beatmap_id' => $beatmapId,
-                'ruleset_id' => $rulesetId,
-                'score_id' => $score->getKey(),
-                'user_id' => $score->user_id,
-            ];
-
-            if ($scoreLeader === null) {
-                static::create($params);
-            } else {
-                $scoreLeader->update($params);
-            }
-        });
     }
 }
