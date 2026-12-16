@@ -11,13 +11,23 @@
     <div class="beatmap-discussion beatmap-discussion--single beatmapset-activities__post-grow">
         <div class="beatmap-discussion-timestamp__icons-container">
             <div class="beatmap-discussion-timestamp__icons">
-                <a class="link link--no-underline" href="{{ route('beatmapsets.discussion', $beatmapset) }}#/{{ $post->beatmap_discussion_id }}">
-                    @include('objects._beatmapset_cover', [
-                        'beatmapset' => $beatmapset,
-                        'modifiers' => null,
-                        'size' => 'list',
-                    ])
-                </a>
+                @if ($beatmapset !== null)
+                    <a class="link link--no-underline" href="{{ route('beatmapsets.discussion', $beatmapset).'#/'.$post->beatmap_discussion_id }}">
+                        @include('objects._beatmapset_cover', [
+                            'beatmapset' => $beatmapset ?? new \App\Models\DeletedBeatmapset(),
+                            'modifiers' => null,
+                            'size' => 'list',
+                        ])
+                    </a>
+                @else
+                    <span class="link link--no-underline">
+                        @include('objects._beatmapset_cover', [
+                            'beatmapset' => new \App\Models\DeletedBeatmapset(),
+                            'modifiers' => null,
+                            'size' => 'list',
+                        ])
+                    </span>
+                @endif
                 <div class="beatmap-discussion-timestamp__icon beatmapset-activities__timeline-icon-margin">
                     <span class="fas fa-reply" title="{{ osu_trans('common.buttons.reply') }}"></span>
                 </div>
