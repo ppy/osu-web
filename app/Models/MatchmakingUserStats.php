@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property \Carbon\Carbon|null $created_at
+ * @property ?\Carbon\Carbon $created_at
  * @property array $elo_data
  * @property int $first_placements
  * @property int $pool_id
@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $rating
  * @property float $sigma
  * @property int $total_points
- * @property \Carbon\Carbon|null $updated_at
+ * @property ?\Carbon\Carbon $updated_at
  * @property User $user
  * @property int $user_id
  */

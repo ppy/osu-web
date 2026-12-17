@@ -3,12 +3,12 @@
 
 import MatchmakingTierBadge from 'components/matchmaking-tier-badge';
 import ValueDisplay from 'components/value-display';
+import MatchmakingUserEloHistoryJson from 'interfaces/matchmaking-user-elo-history-json';
 import { rulesetIds, rulesetVariantIdToName } from 'interfaces/ruleset';
 import { route } from 'laroute';
 import { times } from 'lodash';
 import { action, computed, makeObservable } from 'mobx';
 import { observer } from 'mobx-react';
-import moment from 'moment';
 import Controller from 'profile-page/controller';
 import { ProfilePageMatchmakingStatsJson } from 'profile-page/extra-page-props';
 import { getHighestRankStats, tier } from 'profile-page/matchmaking';
@@ -35,7 +35,6 @@ export default class Matchmaking extends React.PureComponent<Props> {
       first_placements: 0,
       is_rating_provisional: true,
       placement_matches_remaining: 0,
-      placements_started_at: null,
       plays: 0,
       pool: {
         active: true,
@@ -202,28 +201,31 @@ export default class Matchmaking extends React.PureComponent<Props> {
       );
   }
 
+  private renderMatch(match: MatchmakingUserEloHistoryJson) {
+    return (
+      <a
+        key={match.id}
+        className={`js-tooltip-time ${classWithModifiers('matchmaking-result-icon', `result-${match.result}`)}`}
+        href={route('multiplayer.rooms.show', { room: match.room_id })}
+        title={match.created_at}
+      />
+    );
+  }
+
   private renderPlacementMatches() {
-    const matches = this.stats.recent_history.filter(
-      (m) => moment(m.created_at).isSameOrAfter(this.stats.placements_started_at),
-    ).reverse();
+    const current = this.stats.pool.placement_matches - this.stats.placement_matches_remaining;
+    const total = this.stats.pool.placement_matches;
+
+    const matches = this.stats.recent_history.slice(0, current).reverse();
 
     return (
       <div className='matchmaking-result'>
         <div className='matchmaking-result__title'>
-          {trans('users.show.matchmaking.recent_history_placements', {
-            current: this.stats.pool.placement_matches - this.stats.placement_matches_remaining,
-            total: this.stats.pool.placement_matches })}
+          {trans('users.show.matchmaking.placement_matches')} {`(${formatNumber(current)}/${formatNumber(total)})`}
         </div>
         <div className='matchmaking-result__icons'>
-          {matches.map((entry) => (
-            <a
-              key={entry.id}
-              className={`js-tooltip-time ${classWithModifiers('matchmaking-result-icon', `result-${entry.result}`)}`}
-              href={route('multiplayer.rooms.show', { room: entry.room_id })}
-              title={entry.created_at}
-            />
-          ))}
-          {times(this.stats.placement_matches_remaining).map((i) => <div key={i} className='matchmaking-result-icon matchmaking-result-icon--placement' />)}
+          {matches.map((entry) => this.renderMatch(entry))}
+          {times(this.stats.placement_matches_remaining).map((i) => <div key={`placement-${i}`} className='matchmaking-result-icon matchmaking-result-icon--placement' />)}
         </div>
       </div>
     );
@@ -231,7 +233,7 @@ export default class Matchmaking extends React.PureComponent<Props> {
 
   private renderRecentHistory() {
     if (this.stats.is_rating_provisional) {
-      if (this.stats.placement_matches_remaining > 0 && this.stats.pool.placement_matches > 0 && this.stats.placements_started_at !== null) {
+      if (this.stats.placement_matches_remaining > 0 && this.stats.pool.placement_matches > 0) {
         return this.renderPlacementMatches();
       }
 
@@ -254,14 +256,7 @@ export default class Matchmaking extends React.PureComponent<Props> {
       <div className='matchmaking-result'>
         <div className='matchmaking-result__title'>{trans('users.show.matchmaking.recent_history')}</div>
         <div className='matchmaking-result__icons'>
-          {this.stats.recent_history.map((entry) => (
-            <a
-              key={entry.id}
-              className={`js-tooltip-time ${classWithModifiers('matchmaking-result-icon', `result-${entry.result}`)}`}
-              href={route('multiplayer.rooms.show', { room: entry.room_id })}
-              title={entry.created_at}
-            />
-          ))}
+          {this.stats.recent_history.map((entry) => this.renderMatch(entry))}
         </div>
       </div>
     );

@@ -492,11 +492,11 @@ return [
 
         'matchmaking' => [
             'losses' => 'Losses',
+            'placement_matches' => 'Placement Matches',
             'plays' => 'Total Matches',
             'rank' => 'Rank',
             'rating' => 'Rating',
             'recent_history' => 'Latest Match History',
-            'recent_history_placements' => 'Placement Matches (:current/:total)',
             'recent_history_empty' => 'No plays yet!',
             'recent_history_provisional' => 'Not enough data to display accurate stats. Play more games!',
             'tier' => 'Tier',
