@@ -20,7 +20,6 @@ return new class extends Migration
 
         Schema::table('matchmaking_user_stats', function (Blueprint $table) {
             $table->unsignedTinyInteger('placement_matches_remaining')->nullable(false)->default(0);
-            $table->timestamp('placements_started_at')->nullable();
         });
     }
 
@@ -33,7 +32,6 @@ return new class extends Migration
 
         Schema::table('matchmaking_user_stats', function (Blueprint $table) {
             $table->dropColumn('placement_matches_remaining');
-            $table->dropColumn('placements_started_at');
         });
     }
 };

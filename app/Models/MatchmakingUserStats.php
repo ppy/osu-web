@@ -16,7 +16,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $first_placements
  * @property int $pool_id
  * @property int $placement_matches_remaining
- * @property \Carbon\Carbon|null $placements_started_at
  * @property int $rating
  * @property float $sigma
  * @property int $total_points
@@ -30,7 +29,6 @@ class MatchmakingUserStats extends Model
 
     protected $casts = [
         'elo_data' => 'array',
-        'placements_started_at' => 'datetime',
     ];
     protected $primaryKey = ':composite';
     protected $primaryKeys = ['user_id', 'pool_id'];
