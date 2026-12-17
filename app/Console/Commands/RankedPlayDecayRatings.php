@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use App\Models\MatchmakingPool;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -32,9 +33,17 @@ class RankedPlayDecayRatings extends Command
     public function handle()
     {
         DB::statement('UPDATE matchmaking_user_stats SET elo_data = JSON_SET(elo_data, \'$.approximate_posterior.sig\', LEAST(150, elo_data->\'$.approximate_posterior.sig\' + 1)) WHERE pool_id IN (SELECT id FROM matchmaking_pools WHERE active = 1);');
-        DB::statement('UPDATE matchmaking_user_stats mus
-                             INNER JOIN matchmaking_pools mp ON mus.pool_id = mp.id
-                             SET mus.placement_matches_remaining = mp.placement_matches, mus.placements_started_at = NOW()
-                             WHERE mp.active = 1 AND mp.placement_matches > 0 AND mus.placement_matches_remaining = 0 AND mus.placements_started_at IS NULL AND mus.updated_at < CURRENT_DATE() - INTERVAL mp.inactivity_days DAY');
+
+        $pools = MatchmakingPool::where('active', true)
+            ->where('placement_matches', '>', 0)
+            ->get();
+
+        foreach ($pools as $pool) {
+            DB::statement('UPDATE matchmaking_user_stats SET placement_matches_remaining = :match_count WHERE pool_id = :pool_id AND updated_at < DATE_SUB(CURRENT_DATE(), INTERVAL :days DAY)', [
+                'pool_id' => $pool->id,
+                'match_count' => $pool->placement_matches,
+                'days' => $pool->inactivity_days,
+            ]);
+        }
     }
 }
