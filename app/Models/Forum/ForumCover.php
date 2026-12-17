@@ -5,7 +5,6 @@
 
 namespace App\Models\Forum;
 
-use App\Casts\LegacyFilename;
 use App\Libraries\Uploader;
 use App\Models\User;
 use DB;
@@ -13,8 +12,6 @@ use DB;
 /**
  * @property \Carbon\Carbon|null $created_at
  * @property mixed $default_topic_cover
- * @property array|null $default_topic_cover_json
- * @property string|null $ext
  * @property Forum $forum
  * @property int|null $forum_id
  * @property string|null $hash
@@ -28,10 +25,6 @@ class ForumCover extends Model
 {
     const MAX_DIMENSIONS = [2000, 400];
 
-    protected $casts = [
-        'default_topic_cover_json' => 'array',
-        'filename' => LegacyFilename::class,
-    ];
     protected $table = 'forum_forum_covers';
 
     private Uploader $defaultTopicCoverUploader;
@@ -81,17 +74,6 @@ class ForumCover extends Model
         }
     }
 
-    public function getDefaultTopicCoverFilenameAttribute($value): ?string
-    {
-        return $value ?? LegacyFilename::makeFromAttributes($this->default_topic_cover_json);
-    }
-
-    public function setDefaultTopicCoverFilenameAttribute(?string $value): void
-    {
-        $this->attributes['default_topic_cover_json'] = null;
-        $this->attributes['default_topic_cover_filename'] = $value;
-    }
-
     public function setMainCoverAttribute($value): void
     {
         if ($value['_delete'] ?? false) {
@@ -114,7 +96,7 @@ class ForumCover extends Model
         return $this->file ??= new Uploader(
             'forum-covers',
             $this,
-            'filename',
+            'hash',
             ['image' => ['maxDimensions' => static::MAX_DIMENSIONS]],
         );
     }
