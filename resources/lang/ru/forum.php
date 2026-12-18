@@ -291,11 +291,11 @@ return [
 
             'feature_vote' => [
                 'current' => 'Текущий приоритет: +:count',
-                'do_generic' => '',
+                'do_generic' => 'Поддержать :feature',
 
                 'info_generic' => [
-                    '_' => '',
-                    'supporters' => '',
+                    '_' => 'Это :info_type. За :info_name можно проголосовать только с тегом :supporters.',
+                    'supporters' => 'osu!supporter',
                 ],
 
                 'user' => [
@@ -306,15 +306,15 @@ return [
 
                 'variations' => [
                     'feature_requests' => [
-                        'button' => '',
-                        'info_name' => '',
-                        'info_type' => '',
+                        'button' => 'эту функцию',
+                        'info_name' => 'неё',
+                        'info_type' => 'запрос на разработку новой функции',
                     ],
 
                     'ranking_criteria' => [
-                        'button' => '',
-                        'info_name' => '',
-                        'info_type' => '',
+                        'button' => 'это предложение',
+                        'info_name' => 'него',
+                        'info_type' => 'предложение по изменению критериев ранкинга',
                     ],
                 ],
             ],

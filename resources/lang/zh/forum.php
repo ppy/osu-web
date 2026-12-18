@@ -291,11 +291,11 @@ return [
 
             'feature_vote' => [
                 'current' => '当前优先级: +:count',
-                'do_generic' => '',
+                'do_generic' => '支持该:feature',
 
                 'info_generic' => [
-                    '_' => '',
-                    'supporters' => '',
+                    '_' => '这是一个 :info_type。:info_name 可以由 :supporters 投赞成票。',
+                    'supporters' => 'osu! 支持者',
                 ],
 
                 'user' => [
@@ -306,15 +306,15 @@ return [
 
                 'variations' => [
                     'feature_requests' => [
-                        'button' => '',
-                        'info_name' => '',
-                        'info_type' => '',
+                        'button' => '请求',
+                        'info_name' => '功能请求',
+                        'info_type' => '功能请求',
                     ],
 
                     'ranking_criteria' => [
-                        'button' => '',
-                        'info_name' => '',
-                        'info_type' => '',
+                        'button' => '提议',
+                        'info_name' => '提议',
+                        'info_type' => '上架标准提议',
                     ],
                 ],
             ],

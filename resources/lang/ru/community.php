@@ -90,8 +90,8 @@ return [
             ],
 
             'colour_galore' => [
-                'title' => '',
-                'description' => '',
+                'title' => 'Изобилие цветов',
+                'description' => 'Будьте узнаваемыми в игре с новым ярким цветом ника.',
             ],
 
             'speedy_downloads' => [

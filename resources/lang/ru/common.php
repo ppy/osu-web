@@ -67,7 +67,7 @@ return [
     ],
 
     'count' => [
-        'badges' => ':count_delimited награда|:count_delimited награды|:count_delimited наград',
+        'badges' => ':count_delimited значок|:count_delimited значка|:count_delimited значков',
         'days' => ':count_delimited день|:count_delimited дня|:count_delimited дней',
         'hour_short_unit' => 'ч',
         'hours' => ':count_delimited час|:count_delimited часа|:count_delimited часов',

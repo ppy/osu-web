@@ -169,7 +169,7 @@ return [
 
         'lazer_only' => [
             'title' => 'Lazer เท่านั้น',
-            'description' => 'เนื่่องจากมีกลไกบางอย่างทำให้บีทแมพนี้สามารถเล่นได้บน osu!lazer เท่านั้น',
+            'description' => 'เนื่องจากมีกลไกบางอย่างทำให้บีทแมพนี้สามารถเล่นได้บน osu!lazer เท่านั้น',
 
             'scoreboard_switch_mode' => [
                 '_' => '',
