@@ -204,7 +204,7 @@ return [
         'origin_country' => '来自 :country',
         'previous_usernames' => '曾用名',
         'plays_with' => '用 :devices 游玩',
-        'voting_banner' => '',
+        'voting_banner' => '我已投票！',
 
         'badge' => [
             'pin' => [
@@ -214,8 +214,8 @@ return [
         ],
 
         'beatmapsets' => [
-            'empty' => '',
-            'title' => '',
+            'empty' => '提交谱面后，这里\n将显示谱面统计！',
+            'title' => '谱面',
         ],
 
         'comments_count' => [
@@ -497,7 +497,7 @@ return [
             'rank' => '排名',
             'rating' => '等级分',
             'recent_history' => '最新比赛历史',
-            'recent_history_empty' => '',
+            'recent_history_empty' => '还没有游玩！',
             'recent_history_provisional' => '没有足够的数据来计算并展示准确的信息。参加更多对局吧！',
             'tier' => '段位',
             'title' => '排位模式',
@@ -505,7 +505,7 @@ return [
         ],
 
         'modding' => [
-            'title' => '',
+            'title' => '摸图',
         ],
 
         'not_found' => [
@@ -567,25 +567,25 @@ return [
             'total_hits' => '总命中次数',
             'total_score' => '总分',
             // beatmap counts
-            'approved_beatmapset_count' => '',
-            'beatmaps_modded_count' => '',
+            'approved_beatmapset_count' => '达标 (Approved) 谱面',
+            'beatmaps_modded_count' => '摸图数',
             'graveyard_beatmapset_count' => '坟场里的谱面',
             'guest_beatmapset_count' => '客串制作的谱面',
-            'issues_resolved_count' => '',
+            'issues_resolved_count' => '解决问题数',
             'loved_beatmapset_count' => '社区喜爱 (Loved) 谱面',
             'nominated_beatmapset_count' => '提名并上架 (Ranked) 的谱面',
             'pending_beatmapset_count' => '待定 (Pending) 谱面',
-            'qualified_beatmapset_count' => '',
+            'qualified_beatmapset_count' => '过审 (Qualified) 谱面',
             'ranked_beatmapset_count' => '上架 (Ranked) 谱面',
-            'wip_beatmapset_count' => '',
+            'wip_beatmapset_count' => '制作中 (WIP) 谱面',
             // modding stats
             'activity_heatmap' => [
-                'less' => '',
-                'more' => '',
-                'nominations' => '',
-                'posts' => '',
-                'ranks' => '',
-                'title' => '',
+                'less' => '更少',
+                'more' => '更多',
+                'nominations' => '提名',
+                'posts' => '摸图活动',
+                'ranks' => '谱面上架',
+                'title' => '活动热力图',
             ],
         ],
     ],

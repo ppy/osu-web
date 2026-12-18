@@ -90,8 +90,8 @@ return [
             ],
 
             'colour_galore' => [
-                'title' => '',
-                'description' => '',
+                'title' => '色彩缤纷',
+                'description' => '用全新的亮眼聊天昵称颜色，在游戏中脱颖而出。',
             ],
 
             'speedy_downloads' => [
