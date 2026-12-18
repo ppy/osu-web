@@ -89,9 +89,9 @@ return [
                 'description' => 'Filtruj wyniki wyszukiwania beatmap według zagranych i niezagranych lub osiągniętego wyniku.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Złoty nick',
-                'description' => 'Bądź rozpoznawalny w grze dzięki swojemu złotemu nickowi.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

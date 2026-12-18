@@ -55,8 +55,8 @@ return [
                 'general' => '',
 
                 'users' => [
-                    'header' => '',
-                    'cover_presets' => '',
+                    'header' => 'Uporabnik',
+                    'cover_presets' => 'Predloge naslovnice profila',
                 ],
             ],
         ],

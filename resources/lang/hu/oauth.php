@@ -60,9 +60,9 @@ return [
         ],
 
         'secret' => [
-            'copy' => '',
-            'generate_new' => '',
-            'visible_once' => '',
+            'copy' => 'Mielőtt elnavigálnál, feltétlenül másold ki az értéket.',
+            'generate_new' => 'Ügyfél titkos kódja visszállítása, újrageneráláshoz.',
+            'visible_once' => 'Az ügyfél titkos kód csak első készítésekor látható.',
         ],
     ],
 ];

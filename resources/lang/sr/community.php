@@ -100,9 +100,9 @@ return [
 ',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Жути Ортак',
-                'description' => 'Будите препознатљиви у игри са својом новом светло жутом бојом корисничког имена за ћаскање.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

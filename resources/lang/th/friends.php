@@ -4,7 +4,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 return [
-    'blocked' => '',
+    'blocked' => 'คุณได้ถูกบล็อกโดยผู้ใช้รายนี้แล้ว',
     'title_compact' => 'เพื่อน',
     'too_many' => 'จำนวนเพื่อนถึงขีดจำกัดแล้ว',
 

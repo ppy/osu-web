@@ -40,7 +40,7 @@ return [
     'teams' => [
         'created' => '',
         'relevance' => '',
-        'name' => '',
+        'name' => 'Naam',
         'short-name' => '',
     ],
 

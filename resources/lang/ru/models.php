@@ -4,11 +4,11 @@
 // See the LICENCE file in the repository root for full licence text.
 
 return [
-    'not_found' => ":model по этой ссылке не найден(-а).",
+    'not_found' => "Не удалось найти :model.",
 
     'name' => [
         'App\Models\Beatmap' => 'сложность карты',
-        'App\Models\Beatmapset' => 'карта',
+        'App\Models\Beatmapset' => 'карту',
         'App\Models\Solo\Score' => 'рекорд',
     ],
 ];

@@ -49,7 +49,7 @@ return [
     ],
 
     'card' => [
-        'gift_supporter' => '',
+        'gift_supporter' => 'Podarite kolega značko',
         'loading' => 'Nalaganje...',
         'send_message' => 'Pošlji sporočilo',
     ],
@@ -97,7 +97,7 @@ return [
 
     'force_reactivation' => [
         'reason' => [
-            'inactive' => "",
+            'inactive' => "Vaš račun ni bil že dolgo uporabljen.",
             'inactive_different_country' => "Tvoj račun že dlje časa ni bil uporabljen.",
         ],
     ],
@@ -126,19 +126,19 @@ return [
 
     'multiplayer' => [
         'index' => [
-            'active' => '',
-            'ended' => '',
+            'active' => 'Aktivno',
+            'ended' => 'Končano',
         ],
     ],
 
     'ogp' => [
-        'modding_description' => '',
-        'modding_description_empty' => '',
+        'modding_description' => 'Mape :counts',
+        'modding_description_empty' => 'Uporabnik nima map ...',
 
         'description' => [
-            '_' => '',
-            'country' => '',
-            'global' => '',
+            '_' => 'Položaj (:ruleset): :global | :country',
+            'country' => 'V državi :rank',
+            'global' => 'Na svetu :rank',
         ],
     ],
 
@@ -168,16 +168,16 @@ return [
 
         'dmca' => [
             'message_1' => [
-                '_' => '',
-                'policy' => '',
+                '_' => 'Kršitve avtorskih pravic prijavite preko DMCA zahteve na :mail po :policy.',
+                'policy' => 'osu! pravila o avtorskih pravicah',
             ],
-            'message_2' => '',
+            'message_2' => 'To se nanaša za primere ko so pesmi, vizualne podobe ali vsebina map uporabljene brez pravilnega dovoljenja. ',
         ],
 
         'options' => [
             'cheating' => 'Goljufanje',
-            'copyright_infringement' => '',
-            'inappropriate_chat' => '',
+            'copyright_infringement' => 'Kršitve avtorskih pravic',
+            'inappropriate_chat' => 'Neprimerno obnašanje v klepetu',
             'insults' => 'Žaljenje mene / drugih',
             'multiple_accounts' => 'Uporaba več računov',
             'nonsense' => 'Nesmisel',
@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Iz :country',
         'previous_usernames' => 'prej znan kot',
         'plays_with' => 'Igra z :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => 'Odpni broško',
+                'to_1' => 'Pripni broško',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -221,32 +227,32 @@ return [
             'to_1' => 'Prikaži naslovno sliko',
         ],
         'daily_challenge' => [
-            'daily' => '',
-            'daily_streak_best' => '',
-            'daily_streak_current' => '',
-            'playcount' => '',
-            'title' => '',
-            'top_10p_placements' => '',
-            'top_50p_placements' => '',
-            'weekly' => '',
-            'weekly_streak_best' => '',
-            'weekly_streak_current' => '',
+            'daily' => 'Dnevni niz',
+            'daily_streak_best' => 'Najboljši dnevni niz',
+            'daily_streak_current' => 'Trenutni dnevni niz',
+            'playcount' => 'Skupna udeleženost',
+            'title' => 'Izziv\ndneva',
+            'top_10p_placements' => 'Položaji v najboljših 10%',
+            'top_50p_placements' => 'Položaji v najboljših 50%',
+            'weekly' => 'Tedenski niz',
+            'weekly_streak_best' => 'Najboljši tedenski niz',
+            'weekly_streak_current' => 'Trenuten tedenski niz',
 
             'unit' => [
-                'day' => '',
-                'week' => '',
+                'day' => ':valued',
+                'week' => ':valuew',
             ],
         ],
         'detail_switch' => [
-            'to_v1' => '',
-            'to_v2' => '',
+            'to_v1' => 'Skrij',
+            'to_v2' => 'Pokaži več',
         ],
         'edit' => [
             'cover' => [
                 'button' => 'Spremeni naslovno sliko profila',
                 'defaults_info' => 'Več možnosti za naslovne slike bo na voljo v prihodnosti',
-                'holdover_remove_confirm' => "",
-                'title' => '',
+                'holdover_remove_confirm' => "Izbrana naslovnica ni več na voljo. Če jo zamenjate zdaj je ne boste morali več izbrat.",
+                'title' => 'Naslovnica',
 
                 'upload' => [
                     'broken_file' => 'Neuspešna obdelava slike. Preveri naloženo sliko in poskusi znova.',
@@ -270,12 +276,12 @@ return [
             ],
 
             'hue' => [
-                'reset_no_supporter' => '',
-                'title' => '',
+                'reset_no_supporter' => 'Ponastavite na privzeto barvo? Da jo spet spremenite boste potrebovali Kolega značko.',
+                'title' => 'Barva',
 
                 'supporter' => [
-                    '_' => '',
-                    'link' => '',
+                    '_' => 'Barve po meri so na voljo samo za :link.',
+                    'link' => 'osu!kolegi',
                 ],
             ],
         ],
@@ -303,16 +309,16 @@ return [
                     'title' => 'Beatmape s sodelovanjem gostov',
                 ],
                 'loved' => [
-                    'title' => 'Loved beatmape',
+                    'title' => 'Ljubljene mape',
                 ],
                 'nominated' => [
-                    'title' => 'Nominirane rankirane beatmape',
+                    'title' => 'Nominirane Uvrščene Mape',
                 ],
                 'pending' => [
                     'title' => 'Beatmape v teku',
                 ],
                 'ranked' => [
-                    'title' => 'Rankirane beatmape',
+                    'title' => 'Uvrščene Mape',
                 ],
             ],
             'discussions' => [
@@ -341,11 +347,11 @@ return [
                     'title' => 'Zadnja igranja (24h)',
                 ],
                 'replays_watched_counts' => [
-                    'title' => 'Zgodovina gledanih replayev',
-                    'count_label' => 'Gledanih replayev',
+                    'title' => 'Zgodovina ogledanih posnetkov',
+                    'count_label' => 'Število ogledanih posnetkov',
                 ],
                 'score_replay_stats' => [
-                    'title' => '',
+                    'title' => 'Najbolj gledani posnetki',
                 ],
             ],
             'kudosu' => [
@@ -414,7 +420,7 @@ return [
                 'show_more' => 'prikaži več objav',
             ],
             'ranked-play' => [
-                'title' => '',
+                'title' => 'Tekmovalne Igre',
             ],
             'recent_activity' => [
                 'title' => 'Nedavno',
@@ -423,8 +429,8 @@ return [
                 'title' => 'Večigralske igre',
             ],
             'top_ranks' => [
-                'download_replay' => 'Prenesi replay',
-                'not_ranked' => 'Samo rankirane beatmape se nagrajujejo s pp',
+                'download_replay' => 'Prenesi posnetek',
+                'not_ranked' => 'Samo uvrščene mape te nagradijo s pp',
                 'pp_weight' => 'preračunano :percentage',
                 'view_details' => 'Poglej podrobnosti',
                 'title' => 'Uvrstitve',
@@ -462,7 +468,7 @@ return [
                     'date' => 'datum',
                     'action' => 'dejanje',
                     'length' => 'trajanje',
-                    'length_indefinite' => '',
+                    'length_indefinite' => 'Nedoločeno',
                     'description' => 'opis',
                     'actor' => 'od :username',
 
@@ -486,15 +492,20 @@ return [
         ],
 
         'matchmaking' => [
-            'losses' => '',
-            'plays' => '',
-            'rank' => '',
-            'rating' => '',
-            'recent_history' => '',
-            'recent_history_provisional' => '',
-            'tier' => '',
+            'losses' => 'Izgube',
+            'plays' => 'Skupna količina iger',
+            'rank' => 'Položaj',
+            'rating' => 'Ocena',
+            'recent_history' => 'Nedavna zgodovina iger',
+            'recent_history_empty' => '',
+            'recent_history_provisional' => 'Ni dovolj podatkov za natančno prikazovanje podatkov. Igraj več!',
+            'tier' => 'Stopnja',
+            'title' => 'Tekmovalno igranje',
+            'wins' => 'Zmage',
+        ],
+
+        'modding' => [
             'title' => '',
-            'wins' => '',
         ],
 
         'not_found' => [
@@ -525,43 +536,57 @@ return [
             'global' => 'Svetovna uvrstitev pri :mode',
             'global_simple' => 'Svetovna lestvica',
             'highest' => 'Najvišja uvrstitev: :rank dne :date',
-            'kudosu_outside_top_1000' => '',
-            'kudosu_simple' => '',
+            'kudosu_outside_top_1000' => 'Položaj je prikazan le za najboljših 1000',
+            'kudosu_simple' => 'Položaj kudosu',
         ],
         'score_processing' => [
-            'title' => '',
-            'title_link' => '',
-            'message' => '',
+            'title' => 'Nov sistem za ocenjevanje / izračun PP je :link.',
+            'title_link' => 'v delu',
+            'message' => 'Najnoveši rezultati morda ne bodo takoj prikazani na uporabniških profilih.',
         ],
         'season_stats' => [
-            'division_top_percentage' => '',
-            'label' => '',
-            'total_score' => '',
+            'division_top_percentage' => 'Najboljših :value',
+            'label' => 'Pod žarometom',
+            'total_score' => 'Skupni rezultat',
         ],
         'solo' => [
-            'title' => '',
+            'title' => 'Samostojno',
         ],
         'stats' => [
             'hit_accuracy' => 'Natančnost',
-            'hits_per_play' => '',
+            'hits_per_play' => 'Zadetkov Na Igro',
             'level' => 'Raven: :level',
             'level_progress' => 'Do napredovanja na naslednjo raven',
             'maximum_combo' => 'Največji combo',
             'medals' => 'Medalje',
             'play_count' => 'Število igranj',
             'play_time' => 'Skupni čas igranja',
-            'ranked_score' => 'Število rangiranih točk',
-            'replays_watched_by_others' => 'Ogledi',
+            'ranked_score' => 'Število tekmovalnih točk',
+            'replays_watched_by_others' => 'Število posnetkov, ki so si jih ogledali drugi',
             'score_ranks' => 'Razvrstitev po točkah',
             'total_hits' => 'Skupno število udarcev',
             'total_score' => 'Skupaj točk',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Graveyarded beatmape',
-            'guest_beatmapset_count' => '',
-            'loved_beatmapset_count' => 'Loved beatmape',
-            'nominated_beatmapset_count' => '',
+            'guest_beatmapset_count' => 'Gost na mapah',
+            'issues_resolved_count' => '',
+            'loved_beatmapset_count' => 'Ljubljene mape',
+            'nominated_beatmapset_count' => 'Nominirane Uvrščene Mape',
             'pending_beatmapset_count' => 'Beatmape v teku',
-            'ranked_beatmapset_count' => 'Rankirane beatmape',
+            'qualified_beatmapset_count' => '',
+            'ranked_beatmapset_count' => 'Uvrščene Mape',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 
@@ -572,14 +597,14 @@ return [
 
     'status' => [
         'all' => 'Vse',
-        'online' => 'Online',
+        'online' => 'Dosegljiv',
         'offline' => 'Offline',
     ],
     'relationship' => [
-        'title' => '',
-        'all' => '',
-        'mutual' => '',
-        'non_mutual' => '',
+        'title' => 'Prijateljstvo',
+        'all' => 'Vse',
+        'mutual' => 'Obojestransko',
+        'non_mutual' => 'Enostransko',
     ],
     'store' => [
         'from_client' => 'namesto tega se registriraj prek odjemalca igre!',

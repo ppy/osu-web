@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Текущ приоритет: +:count',
-                'do' => 'Разгласи тази молба',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Това е :feature_request. Заявките за нови функции може да се гласуват само от :supporters.',
-                    'feature_request' => 'заявка за функция',
-                    'supporters' => 'поддръжници',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} няма гласове | {1} :count_delimited | [2,*] :count_delimited гласа',
                     'current' => 'Имате :votes оставащи гласа.',
                     'not_enough' => "Не разполагате с повече гласове",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

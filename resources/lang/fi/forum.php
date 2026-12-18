@@ -46,7 +46,7 @@ return [
     'post' => [
         'confirm_destroy' => 'Haluatko varmasti poistaa viestin?',
         'confirm_restore' => 'Haluatko varmasti palauttaa viestin?',
-        'edited' => 'Viimeksi muokannut :user :when, muokattu yhteensä :count kertaa.',
+        'edited' => 'Viimeksi muokannut :user :when, muokattu yhteensä :count_delimited kerran.|Viimeksi muokannut :user :when, muokattu yhteensä :count_delimited kertaa.',
         'posted_at' => 'lähetetty :when',
         'posted_by_in' => 'lähettänyt :username foorumille :forum',
 
@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Tärkeys tällä hetkellä: +:count',
-                'do' => 'Ehdota tätä pyyntöä',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Tämä on :feature_request. :supporters voivat äänestää ominaisuuspyyntöjä.',
-                    'feature_request' => 'ominaisuuspyyntö',
-                    'supporters' => 'Tukijat',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} ei ääniä |{1}:count ääni|[2,*]:count ääntä',
                     'current' => 'Sinulla on :votes jäljellä.',
                     'not_enough' => "Sinulla ei ole enää ääniä jäljellä",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

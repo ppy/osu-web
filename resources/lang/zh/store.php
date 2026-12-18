@@ -54,8 +54,8 @@ return [
     'invoice' => [
         'contact' => '联系：',
         'date' => '日期：',
-        'echeck_delay' => '由于您的支付是通过 eCheck 进行的，请再等待至多 10 天来让 PayPal 完成支付。',
-        'echeck_denied' => 'Paypal 拒绝受理 eCheck 支付。',
+        'echeck_delay' => '由于你的支付方式是 eCheck，请再等待至多 10 天以让 PayPal 完成付款清算。',
+        'echeck_denied' => 'eCheck 付款被 PayPal 退回。',
         'hide_from_activity' => '此订单的支持者标签购买未显示在你的个人活动中。',
         'sent_via' => '通过：',
         'shipping_to' => '送货到：',
@@ -71,7 +71,7 @@ return [
                 ],
             ],
             'delivered' => [
-                'title' => '您的订单已经送达！享受这一刻吧！',
+                'title' => '您的订单已经送达！希望你喜欢选购的商品！',
                 'line_1' => [
                     '_' => '如果您对此次购买有任何疑问，请联系 :link。',
                     'link_text' => 'osu!store 支持',
@@ -94,7 +94,7 @@ return [
                 'title' => '您的订单已发货！',
                 'tracking_details' => '物流信息如下：',
                 'no_tracking_details' => [
-                    '_' => "由于商品包裹通过航空邮件寄送，我们无法提供物流追踪信息，通常包裹预计 1 至 3 周内可送达。对于欧洲地区，清关流程可能导致包裹延误（此情况非商店可控）。如有疑问，请直接回复您收到的订单确认邮件（或通过 :link 联系）。",
+                    '_' => "我们没有物流追踪详情可提供，因为你的包裹是通过 Air Mail 发运的。预计你可以在 1-3 周内收到包裹。对于欧盟地区，海关有时会导致包裹延迟送达，这并不在我们的掌控范围内。如有疑问，请直接回复你收到的订单确认邮件（或通过 :link 联系）。",
                     'link_text' => '给我们发送邮件',
                 ],
             ],
@@ -105,7 +105,7 @@ return [
         'cancel' => '取消订单',
         'cancel_confirm' => '您确定取消订单吗？（支付平台可能不会立即退回已支付款项或即时解冻预授权资金）',
         'cancel_not_allowed' => '目前无法取消订单。',
-        'invoice' => '查看购物小票',
+        'invoice' => '查看收据',
         'no_orders' => '没有可显示的订单。',
         'paid_on' => '订单支付于 :date',
         'resume' => '继续结算',

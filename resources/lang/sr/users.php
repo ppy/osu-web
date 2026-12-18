@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Из :country',
         'previous_usernames' => 'претходно познати као',
         'plays_with' => 'Игра са :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
                 'to_0' => '',
                 'to_1' => '',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => '',
             'rating' => '',
             'recent_history' => '',
+            'recent_history_empty' => '',
             'recent_history_provisional' => '',
             'tier' => '',
             'title' => '',
             'wins' => '',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Ранг по укупној цифри резултата',
             'total_hits' => 'Укупан број удараца',
             'total_score' => 'Укупан резултат',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Запуштене Мапе',
             'guest_beatmapset_count' => '',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Loved Мапе',
             'nominated_beatmapset_count' => '',
             'pending_beatmapset_count' => 'Мапе на чекању',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Ранговане Мапе',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 

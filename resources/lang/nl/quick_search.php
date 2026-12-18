@@ -9,7 +9,7 @@ return [
         'beatmapset' => 'Beatmap',
         'forum_post' => 'Forum',
         'other' => 'Anders',
-        'team' => '',
+        'team' => 'Team',
         'user' => 'Speler',
         'wiki_page' => 'Wiki',
     ],
@@ -19,14 +19,14 @@ return [
         'title' => ':mode zoekresultaten',
 
         'no_results' => [
-            '_' => '',
+            '_' => 'Geen resultaten voor :mode',
 
             'artist_track' => '',
             'beatmapset' => '',
             'forum_post' => '',
             'other' => '',
             'team' => '',
-            'user' => '',
+            'user' => 'Spelers',
             'wiki_page' => '',
         ],
     ],

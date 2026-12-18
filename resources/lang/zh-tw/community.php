@@ -89,9 +89,9 @@ return [
                 'description' => '篩選圖譜搜尋結果，可依據已遊玩或未遊玩地圖，或依據達成的排名進行篩選。',
             ],
 
-            'yellow_fellow' => [
-                'title' => '突顯使用者名稱',
-                'description' => '聊天時，使用者名稱會變成亮黃色。',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

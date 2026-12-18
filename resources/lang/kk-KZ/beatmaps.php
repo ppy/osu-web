@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'кудосуға рұқсат беру',
-        'beatmap_information' => 'Карта Беті',
         'delete' => 'жою',
         'deleted' => ':editor :delete_time уақытында жойды.',
         'deny_kudosu' => 'кудосуға рұқсат бермеу',

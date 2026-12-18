@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Aus :country',
         'previous_usernames' => 'auch bekannt als',
         'plays_with' => 'Spielt mit :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => 'Abzeichen lösen',
+                'to_1' => 'Abzeichen anpinnen',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -414,7 +420,7 @@ return [
                 'show_more' => 'weitere Beiträge anschauen',
             ],
             'ranked-play' => [
-                'title' => 'Ranked-Play-Spiele',
+                'title' => 'Spiele im Ranglistenmodus',
             ],
             'recent_activity' => [
                 'title' => 'Neulich',
@@ -491,10 +497,15 @@ return [
             'rank' => 'Rang',
             'rating' => 'Wertung',
             'recent_history' => 'Neuester Spielverlauf',
+            'recent_history_empty' => '',
             'recent_history_provisional' => 'Nicht genügend Daten, um präzise Statistiken anzuzeigen. Spiel mehr!',
             'tier' => 'Stufe',
-            'title' => 'Ranked Play',
+            'title' => 'Ranglistenspiel',
             'wins' => 'Siege',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Ränge durch Punkte',
             'total_hits' => 'Anzahl Treffer',
             'total_score' => 'Gesamtpunktzahl',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Begrabene Beatmaps',
             'guest_beatmapset_count' => 'Als Gast beigetragene Beatmaps',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Loved Beatmaps',
             'nominated_beatmapset_count' => 'Nominierte Ranked Beatmaps',
             'pending_beatmapset_count' => 'Ausstehende Beatmaps',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Ranked & Approved Beatmaps',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 
@@ -576,10 +601,10 @@ return [
         'offline' => 'Offline',
     ],
     'relationship' => [
-        'title' => '',
-        'all' => '',
-        'mutual' => '',
-        'non_mutual' => '',
+        'title' => 'Verhältnis',
+        'all' => 'Alle',
+        'mutual' => 'Freunde',
+        'non_mutual' => 'Abonnenten',
     ],
     'store' => [
         'from_client' => 'Bitte registriere dich stattdessen über den Spiel-Client!',

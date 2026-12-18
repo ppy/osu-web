@@ -26,7 +26,7 @@ return [
 
     'message' => [
         'button' => 'Rapporteer Bericht',
-        'title' => '',
+        'title' => 'Rapporteer :username\'s bericht?',
     ],
 
     'scores' => [

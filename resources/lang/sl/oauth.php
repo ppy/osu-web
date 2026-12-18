@@ -7,7 +7,7 @@ return [
     'cancel' => 'Prekliči',
 
     'authorise' => [
-        'app_owner' => '',
+        'app_owner' => 'aplikacija :owner',
         'request' => 'želi dovoljenje za dostop do tvojega računa.',
         'scopes_title' => 'Ta aplikacija bo lahko:',
         'title' => 'Avtorizacijska zahteva',
@@ -60,9 +60,9 @@ return [
         ],
 
         'secret' => [
-            'copy' => '',
-            'generate_new' => '',
-            'visible_once' => '',
+            'copy' => 'Kopirajte kodo preden zapustite stran.',
+            'generate_new' => 'Ponastavite skrivnost da lahko ustvarite novo.',
+            'visible_once' => 'Skrivnost je vidna samo takoj ko je ustvarjena.',
         ],
     ],
 ];

@@ -89,9 +89,9 @@ return [
                 'description' => 'Filtrē ritma-karšu meklēšanu pēc spēlētām un nespēlētām mapēm vai pēc sasniegtā ranga.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Dzeltenais Biedrs',
-                'description' => 'Esi atpazīstams spēlē ar savu jauno spilgti dzelteno tērzētavas lietotājvārda krāsu.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

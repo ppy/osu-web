@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Iz :country',
         'previous_usernames' => 'prethodno znan kao',
         'plays_with' => 'Igra sa :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
                 'to_0' => '',
                 'to_1' => '',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => '',
             'rating' => '',
             'recent_history' => '',
+            'recent_history_empty' => '',
             'recent_history_provisional' => '',
             'tier' => '',
             'title' => '',
             'wins' => '',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Bodovi poredak',
             'total_hits' => 'Ukupno pogodaka',
             'total_score' => 'Ukupni Bodovi',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Beatmape na groblju',
             'guest_beatmapset_count' => '',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Voljene beatmape',
             'nominated_beatmapset_count' => '',
             'pending_beatmapset_count' => 'Beatmape na čekanju',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Rangirane beatmape',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 

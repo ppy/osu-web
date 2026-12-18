@@ -129,7 +129,7 @@ return [
             '_' => 'alapértelmezett beatmap letöltési típus',
             'all' => 'videóval, ha elérhető',
             'direct' => 'megnyitás osu!direct-ben',
-            'lazer' => '',
+            'lazer' => 'osu!-ban megnyitás',
             'no_video' => 'videó nélkül',
         ],
     ],

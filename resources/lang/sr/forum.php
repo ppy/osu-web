@@ -291,11 +291,10 @@ return [
 
             'feature_vote' => [
                 'current' => 'Тренутни Приоритет: +:count',
-                'do' => 'Промовишите овај захтев',
+                'do_generic' => '',
 
-                'info' => [
+                'info_generic' => [
                     '_' => '',
-                    'feature_request' => '',
                     'supporters' => '',
                 ],
 
@@ -303,6 +302,20 @@ return [
                     'count' => '{0} нема гласова|{1} :count_delimited глас|[2,*] :count_delimited гласа',
                     'current' => 'Преостало још :votes гласова.',
                     'not_enough' => "Немате више гласова",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

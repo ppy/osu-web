@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Uit :country',
         'previous_usernames' => 'vroeger bekend als',
         'plays_with' => 'Speelt met :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
                 'to_0' => '',
                 'to_1' => '',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => '',
             'rating' => '',
             'recent_history' => '',
-            'recent_history_provisional' => '',
+            'recent_history_empty' => '',
+            'recent_history_provisional' => 'Niet genoeg gegevens om statistieken te weergeven. Speel meer spellen!',
             'tier' => '',
             'title' => 'Ranked Spelen',
             'wins' => '',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Score Ranks',
             'total_hits' => 'Totaal Aantal Hits',
             'total_score' => 'Totale Score',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Graveyarded Beatmaps',
             'guest_beatmapset_count' => '',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Loved Beatmaps',
             'nominated_beatmapset_count' => '',
             'pending_beatmapset_count' => 'Afwachtende Beatmaps',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Gerankte & Goedgekeurde Beatmaps',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 

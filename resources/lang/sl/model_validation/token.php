@@ -5,15 +5,15 @@
 
 return [
     'invalid_scope' => [
-        'all_scope_no_client_credentials' => '',
-        'all_scope_no_mix' => '',
-        'client_missing_owner' => '',
-        'client_unauthorized' => '',
-        'delegate_bot_only' => '',
-        'client_credentials_only' => '',
-        'delegate_invalid_combination' => '',
-        'delegate_required' => '',
-        'empty' => '',
-        'bot_only' => '',
+        'all_scope_no_client_credentials' => '* ni dovoljeno s poverilnicami odjemalca',
+        'all_scope_no_mix' => '* ni veljavno z ostalimi obsegi',
+        'client_missing_owner' => 'Odjemalcu manjka lastnik.',
+        'client_unauthorized' => 'Odjemalec ni avtoriziran.',
+        'delegate_bot_only' => 'Pooblastilo s poverilnicami odjemalca je na voljo samo robotom.',
+        'client_credentials_only' => 'Ta obseg je veljaven samo za žetone client_credentials.',
+        'delegate_invalid_combination' => 'Pooblastilo ni podprto za to kombinacijo obsegov.',
+        'delegate_required' => 'Potreben je obseg pooblastila.',
+        'empty' => 'Žetoni brez obsega niso veljavni.',
+        'bot_only' => 'Ta obseg je na voljo samo robotom in vašim odjemalcem.',
     ],
 ];

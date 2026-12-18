@@ -19,12 +19,12 @@ return [
     ],
 
     'formatting' => [
-        'blockquote' => '',
-        'bold' => '',
+        'blockquote' => 'Citaat',
+        'bold' => 'Vet',
         'code_block' => '',
         'code_inline' => '',
-        'image' => '',
-        'italic' => '',
+        'image' => 'Afbeelding',
+        'italic' => 'Cursief',
         'link' => '',
     ],
 

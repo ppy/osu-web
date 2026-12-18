@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Pochodzi z :country',
         'previous_usernames' => 'poprzednie nazwy użytkownika',
         'plays_with' => 'Gra za pomocą :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => 'Odepnij odznakę',
+                'to_1' => 'Przypnij odznakę',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => 'Ranga',
             'rating' => 'Ocena',
             'recent_history' => 'Najnowsza historia meczu',
+            'recent_history_empty' => '',
             'recent_history_provisional' => 'Nie wystarczająco danych, by wyświetlić dokładne statystyki. Zagraj więcej gier!',
             'tier' => 'Stopień',
             'title' => 'Gra rankingowa',
             'wins' => 'Wygrane',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Wyniki',
             'total_hits' => 'Łączna liczba uderzeń',
             'total_score' => 'Łączny wynik',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Porzucone beatmapy',
             'guest_beatmapset_count' => 'Beatmapy z udziałem gości',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Ulubione beatmapy społeczności',
             'nominated_beatmapset_count' => 'Nominowane Rankingowe Beatmapy',
             'pending_beatmapset_count' => 'Oczekujące beatmapy',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Rankingowe beatmapy',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 
@@ -577,7 +602,7 @@ return [
     ],
     'relationship' => [
         'title' => '',
-        'all' => '',
+        'all' => 'Wszyscy',
         'mutual' => '',
         'non_mutual' => '',
     ],

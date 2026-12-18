@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Текущий приоритет: +:count',
-                'do' => 'Продвинуть эту идею',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Это :feature_request. За неё можно проголосовать только с тегом :supporters.',
-                    'feature_request' => 'запрос на разработку новой функции',
-                    'supporters' => 'osu!supporter',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} не осталось голосов|{1} остался :count_delimited голос|[2,4] осталось :count_delimited голоса|[5,*] осталось :count_delimited голосов',
                     'current' => 'У вас :votes.',
                     'not_enough' => "У вас больше нет голосов",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

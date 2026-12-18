@@ -129,7 +129,7 @@ return [
             '_' => 'Bevorzuge Beatmap-Download-Typ',
             'all' => 'mit Video, falls verfügbar',
             'direct' => 'in osu!direct öffnen',
-            'lazer' => '',
+            'lazer' => 'in osu! öffnen',
             'no_video' => 'ohne Video',
         ],
     ],
@@ -145,7 +145,7 @@ return [
 
     'privacy' => [
         'friends_only' => 'Blockiere Nachrichten von Benutzern, die nicht in deiner Freundesliste sind',
-        'friends_only_info' => 'Dadurch werden in osu!lazer auch Einladungen in den Mehrspielermodus und zu Duellen im "Ranked Play"-Modus blockiert',
+        'friends_only_info' => 'Dadurch werden in osu!lazer auch Einladungen in den Mehrspielermodus und zu Duellen im Ranglistenspiel blockiert',
         'hide_online' => 'Online-Status verbergen',
         'hide_online_info' => 'Dies entspricht dem "Offline"-Modus in osu!lazer',
         'title' => 'Privatsphäre',

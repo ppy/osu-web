@@ -15,7 +15,7 @@ return [
         'destroy' => [
             'is_hype' => 'Hype nelze vrátit zpět.',
             'has_reply' => 'Nelze odstranit diskusi s odpověďmi',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => 'Nelze odstranit diskusi, která způsobila diskvalifikaci nebo resetování nominace.',
         ],
         'nominate' => [
             'exhausted' => 'Dosáhl jsi dnešního limitu nominací, zkus to prosím zítra.',
@@ -44,14 +44,14 @@ return [
             'not_owner' => 'Můžeš odstranit pouze svoje příspěvky.',
             'resolved' => 'Nemůžete odstranit příspěvek v vyřešené diskusi.',
             'system_generated' => 'Automaticky generované příspěvky nelze odstranit.',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => 'Nelze odstranit příspěvek, který způsobil diskvalifikaci nebo resetování nominace.',
         ],
 
         'edit' => [
             'not_owner' => 'Pouze autor může příspěvek upravovat.',
             'resolved' => 'Nemůžete upravit příspěvek ve vyřešené diskusi.',
             'system_generated' => 'Nelze upravovat automaticky generovaný příspěvek.',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => 'Nelze upravit příspěvek, který způsobil diskvalifikaci nebo resetování nominace.',
         ],
     ],
 
@@ -95,7 +95,7 @@ return [
     ],
 
     'contest' => [
-        'judging_not_active' => 'Souzení pro tuto soutěž není aktivní.',
+        'judging_not_active' => 'Posuzování pro tuto soutěž není aktivní.',
         'voting_over' => 'Po skončení hlasovací doby pro tuto soutěž již nemůžeš změnit svůj hlas.',
 
         'entry' => [

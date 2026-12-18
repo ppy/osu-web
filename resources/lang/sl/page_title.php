@@ -32,7 +32,7 @@ return [
             'verify_link' => 'verifikacija računa',
         ],
         'artists_controller' => [
-            '_' => 'predstavljeni ustvarjalci',
+            '_' => 'izpostavljeni izvajalci',
         ],
         'beatmap_discussion_posts_controller' => [
             '_' => 'objave beatmap razprav',
@@ -53,7 +53,7 @@ return [
             'discussion' => 'beatmap razprava',
             'index' => 'seznam beatmap',
             'show' => 'info beatmape',
-            'versions' => '',
+            'versions' => 'zgodovina različic mape',
         ],
         'changelog_controller' => [
             '_' => 'dnevnik sprememb',
@@ -65,14 +65,14 @@ return [
             '_' => 'komentarji',
         ],
         'contest_entries_controller' => [
-            'judge_results' => '',
+            'judge_results' => 'rezultati presoje tekmovanj',
         ],
         'contests_controller' => [
             '_' => 'tekmovanja',
-            'judge' => '',
+            'judge' => 'presoja tekmovanj',
         ],
         'group_history_controller' => [
-            '_' => '',
+            '_' => 'zgodovina skupine',
         ],
         'groups_controller' => [
             'show' => 'skupine',
@@ -85,7 +85,7 @@ return [
             'testflight' => 'testflight',
         ],
         'legacy_matches_controller' => [
-            '_' => '',
+            '_' => 'igre',
         ],
         'legal_controller' => [
             '_' => 'informacije',
@@ -112,20 +112,20 @@ return [
             '_' => 'uvrstitve',
         ],
         'teams_controller' => [
-            '_' => '',
-            'create' => '',
-            'edit' => '',
-            'leaderboard' => '',
-            'show' => '',
+            '_' => 'ekipe',
+            'create' => 'ustvari ekipo',
+            'edit' => 'nastavitve ekipe',
+            'leaderboard' => 'lestvica ekipe',
+            'show' => 'informacije o ekipi',
         ],
         'tournaments_controller' => [
             '_' => 'turnirji',
         ],
         'user_cover_presets_controller' => [
-            '_' => '',
+            '_' => 'predloge uporabniške naslovnice',
         ],
         'user_totp_controller' => [
-            '_' => '',
+            '_' => 'overilniška aplikacija',
         ],
         'users_controller' => [
             '_' => 'informacije o igralcu',
@@ -138,7 +138,7 @@ return [
     ],
     'multiplayer' => [
         'rooms_controller' => [
-            'events' => '',
+            'events' => 'zgodovina sobe',
         ],
     ],
     'passport' => [
@@ -151,7 +151,7 @@ return [
     ],
     'teams' => [
         'members_controller' => [
-            'index' => '',
+            'index' => 'člani ekipe',
         ],
     ],
     'users' => [

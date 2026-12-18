@@ -15,7 +15,7 @@ return [
         'destroy' => [
             'is_hype' => 'Pemberian hype tidak bisa diurungkan.',
             'has_reply' => 'Topik diskusi yang memiliki balasan tidak bisa dihapus',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => 'Topik diskusi yang menyebabkan diskualifikasi atau penganuliran nominasi tidak bisa dihapus.',
         ],
         'nominate' => [
             'exhausted' => 'Kamu sudah mencapai batas nominasi kamu untuk hari ini. Silakan coba lagi besok.',
@@ -44,14 +44,14 @@ return [
             'not_owner' => 'Kamu hanya bisa menghapus postingan milikmu sendiri.',
             'resolved' => 'Kamu tidak bisa menghapus postingan pada topik diskusi yang sudah terjawab.',
             'system_generated' => 'Postingan yang dihasilkan secara otomatis tidak bisa dihapus.',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => 'Postingan yang menyebabkan diskualifikasi atau penganuliran nominasi tidak bisa dihapus.',
         ],
 
         'edit' => [
             'not_owner' => 'Postingan ini hanya bisa disunting oleh pengirimnya.',
             'resolved' => 'Kamu tidak bisa menyunting postingan pada topik diskusi yang sudah terjawab.',
             'system_generated' => 'Kiriman yang dihasilkan secara otomatis tidak dapat disunting.',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => 'Postingan yang menyebabkan diskualifikasi atau penganuliran nominasi tidak bisa disunting.',
         ],
     ],
 

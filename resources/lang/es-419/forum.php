@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Prioridad actual: +:count',
-                'do' => 'Apoyar esta solicitud',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Esto es una :feature_request. Las solicitudes de funciones pueden ser votadas por los :supporters.',
-                    'feature_request' => 'solicitud de función',
-                    'supporters' => 'supporters',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} cero votos|{1} :count_delimited voto|[2,*] :count_delimited votos',
                     'current' => 'Tienes :votes restantes.',
                     'not_enough' => "No tienes más votos restantes",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

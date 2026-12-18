@@ -89,9 +89,9 @@ return [
                 'description' => 'Filtere Beatmap-Suchanfragen nach gespielten und ungespielten Maps oder nach erreichtem Rang.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Gelber Name',
-                'description' => 'Werde im Spiel an deinem hellen, gelben Namen im Chat erkannt.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

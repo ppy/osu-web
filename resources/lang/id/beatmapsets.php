@@ -42,7 +42,7 @@ return [
             'video' => 'unduh dengan video',
             'no_video' => 'unduh tanpa video',
             'direct' => 'buka di osu!direct',
-            'lazer' => '',
+            'lazer' => 'buka di osu!',
         ],
     ],
 
@@ -100,7 +100,7 @@ return [
             'download' => [
                 '_' => 'Unduh',
                 'direct' => 'osu!direct',
-                'lazer' => '',
+                'lazer' => 'Buka di osu!',
                 'no-video' => 'tanpa Video',
                 'video' => 'dengan Video',
             ],

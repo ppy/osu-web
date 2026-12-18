@@ -7,12 +7,12 @@ return [
     'beatmapset_update_notice' => [
         'new' => '提醒您，谱面 ":title" 在您上次访问之后有更新。',
         'subject' => '谱面“:title”有更新',
-        'unwatch' => '如果您不想再关注该谱面，您可以点击之前页面或谱面关注列表中的 “取消关注” 链接：',
+        'unwatch' => '如果你不想再关注该谱面，可以点击上方页面中的”取消关注“按钮，或从谱面关注列表中操作取消关注：',
         'visit' => '点击此处访问讨论区：',
     ],
 
     'common' => [
-        'closing' => '祝您生活顺利',
+        'closing' => '此致',
         'hello' => '您好 :user ，',
         'report' => '如果您没有进行此操作，请立刻回复此邮件！',
         'ignore' => '如果您未提出此请求，请忽略此邮件。',
@@ -20,15 +20,15 @@ return [
 
     'donation_thanks' => [
         'benefit_more' => '将来还会有更多的支持者独有功能！',
-        'feedback' => "如有任何疑问或反馈，欢迎直接回复此邮件，我将尽快为您解答！",
-        'keep_free' => '正是有您这样的玩家支持，osu! 才能在无广告干扰、无强制消费的情况下维持游戏与社区的良性运作！',
+        'feedback' => "如果你有任何问题或反馈，请回复此邮件，我会尽快与你取得联系！",
+        'keep_free' => '正是因为您这样的人，osu! 和 osu! 社区才能够在没有讨厌的广告和强制消费的环境中稳定运行。感谢您的支持！',
         'keep_running' => '您的捐赠能够维持 osu! 服务器继续运行 :minutes！虽然看起来不多，但是江海来源于小流，不是么。:)',
         'subject' => '非常感谢， osu! 爱你哦~',
         'translation' => '以下是社区提供的翻译，仅供参考：',
 
         'benefit' => [
-            'gift' => '您的好友赠礼对象将会享受到 osu!direct 及更多 osu! 支持者专属福利。',
-            'self' => '您将会享受到 :duration 的 osu!direct 及更多 osu! 支持者专属福利。',
+            'gift' => '礼物接受者现可享用 osu!direct，外加更多支持者专享特权。',
+            'self' => '您现在可以享受 :duration 的 osu!direct 和其他支持者特权。',
         ],
 
         'support' => [
@@ -62,7 +62,7 @@ return [
     ],
 
     'supporter_gift' => [
-        'anonymous_gift' => '赠予您支持者标签的人想要保持匿名，在这封邮件中将不会显示其信息。',
+        'anonymous_gift' => '赠予您支持者标签的人想要保持匿名，所以在这封邮件中并没有提到他（们）。',
         'anonymous_gift_maybe_not' => '话虽如此，不过您可能已经猜到是谁啦嘿嘿嘿~',
         'duration' => '因此，您可以在接下来的 :duration 内享受到 osu!direct 及更多 osu! 支持者专属福利。',
         'features' => '您可以在此处找到更多关于专属福利的信息：',

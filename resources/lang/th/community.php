@@ -89,9 +89,9 @@ return [
                 'description' => 'กรองบีทแมพที่เล่นแล้ว/ยังไม่เล่น และแรงค์ที่เคยได้',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'สีเหลืองสดใส',
-                'description' => 'ใคร ๆ ก็รู้ว่าเราเป็นผู้สนับสนุนด้วยชื่อสีเหลืองสดใส',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

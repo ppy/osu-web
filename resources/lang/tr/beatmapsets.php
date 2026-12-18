@@ -30,8 +30,8 @@ return [
     ],
 
     'ogp' => [
-        'favourites' => '',
-        'playcount' => '',
+        'favourites' => ':count_delimited favori|:count_delimited favoriler',
+        'playcount' => ':count_delimited oyun|:count_delimited oyunlar',
     ],
 
     'panel' => [
@@ -42,7 +42,7 @@ return [
             'video' => 'video ile indir',
             'no_video' => 'videosuz indir',
             'direct' => 'osu!direct\'de aç',
-            'lazer' => '',
+            'lazer' => 'osu!\'da aç!',
         ],
     ],
 
@@ -89,18 +89,18 @@ return [
 
         'details' => [
             'by_artist' => ':artist tarafından',
-            'favourite' => 'Beatmap setini favorilere ekle',
+            'favourite' => 'beatmapi favorilere ekle',
             'favourite_login' => 'Beatmapi favorilere eklemek için giriş yap',
             'logged-out' => 'Herhangi bir beatmapi indirmeden önce giriş yapmalısınız!',
             'mapped_by' => ':mapper tarafından yapıldı',
             'mapped_by_guest' => ':mapper tarafından konuk zorluk',
-            'unfavourite' => 'Beatmap setini favorilerden çıkar',
+            'unfavourite' => 'beatmapi favorilerden çıkar',
             'updated_timeago' => 'son güncelleme: :timeago',
 
             'download' => [
                 '_' => 'İndir',
                 'direct' => '',
-                'lazer' => '',
+                'lazer' => 'Osu!\'da aç!',
                 'no-video' => 'Video olmadan',
                 'video' => 'Video ile',
             ],

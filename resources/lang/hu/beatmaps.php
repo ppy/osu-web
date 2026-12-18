@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'kudosu engedélyezése',
-        'beatmap_information' => 'Beatmap Oldal',
         'delete' => 'törlés',
         'deleted' => 'Eltávolítva :editor által, :delete_time-kor.',
         'deny_kudosu' => 'kudosu megtagadása',
@@ -132,7 +131,7 @@ return [
                 ],
             ],
             'insert-block' => [
-                'mapper_note' => '',
+                'mapper_note' => 'ütem beillesztése',
                 'paragraph' => 'bekezdés beszúrása',
                 'praise' => 'dicséret beszúrása',
                 'problem' => 'probléma beszúrása',

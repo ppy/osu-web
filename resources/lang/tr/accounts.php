@@ -11,8 +11,8 @@ return [
         'avatar' => [
             'title' => 'Avatar',
             'reset' => 'sıfırla',
-            'rules' => 'Lütfen avatarınızın :link uyduğundan emin olun.<br/>Bu, avatarın <strong>her yaş grubuna uygun olması</strong> gerektiği anlamına gelir. Yani çıplaklık, küfür veya müstehcen içerik bulunmamalıdır.',
-            'rules_link' => 'topluluk kurallarına',
+            'rules' => 'Lütfen profil resminizin :link uyduğundan emin olun.<br/>Bu, profil resminizin <strong>her yaş grubuna uygun olması</strong> gerektiği anlamına gelir. Yani çıplaklık, küfür veya müstehcen içerik bulundurmamalıdır.',
+            'rules_link' => 'Görsel içerik kurallarına',
         ],
 
         'email' => [
@@ -64,21 +64,21 @@ return [
     ],
 
     'github_user' => [
-        'info' => "Eğer osu!'nun açık kaynaklı repository'lerinde katkılıysanız, GitHub hesabınızı bağlamanız sizin değişim günlüğü girişleriniz, osu! profilinizle ilişkilendirilecektir. osu! repository'lerinde katkı geçmişi olmayan GitHub hesapları bağlanamaz.",
+        'info' => "Eğer osu!'nun açık kaynaklı repositorylerine katkıda bulunuyorsanız, GitHub hesabınızı bağlamak changelog girişlerinizi osu! profilinizle ilişkilendirecektir. osu!'ya hiç katkıda bulunmamış GitHub hesapları bağlanamaz.",
         'link' => 'GitHub Hesabını Bağla',
         'title' => 'GitHub',
-        'unlink' => 'GitHub Hesabının bağlantısını Kaldır',
+        'unlink' => 'GitHub Hesabının Bağlantısını Kaldır',
 
         'error' => [
             'already_linked' => 'Bu GitHub hesabı zaten başka bir kullanıcıya bağlı.',
-            'no_contribution' => 'osu! repository\'lerinde katkı geçmişi olmayan GitHub hesabı bağlanamaz.',
+            'no_contribution' => 'osu! repositorylerine hiç katkıda bulunmamış GitHub hesabı bağlanamaz.',
             'unverified_email' => 'Lütfen GitHub\'daki ana e-postanızı doğrulayın, sonra hesabınızı tekrar bağlamayı deneyin.',
         ],
     ],
 
     'notifications' => [
         'beatmapset_discussion_reply' => 'katılımcısı olduğun beatmap tartışmasında yeni bir yanıt olduğunda bildirimler al',
-        'beatmapset_discussion_qualified_problem' => 'Doğrulanmış beatmapler\'in belirtilen modlardaki yeni sorunlarının bildirimlerini al',
+        'beatmapset_discussion_qualified_problem' => 'belirtilen modlardaki nitelikli maplerin yeni sorunlarında bildirim al ',
         'beatmapset_disqualify' => 'belirtilen modların beatmapleri diskalifiye edildiğinde bildirim al',
         'comment_reply' => 'yorumlarına yapılan yanıtlar için bildirim al',
         'news_post' => 'Yeni haber gönderileri için bildirim al',
@@ -129,7 +129,7 @@ return [
             '_' => 'varsayılan beatmap indirme tipi',
             'all' => 'eğer varsa video ile beraber',
             'direct' => 'osu!direct\'de aç',
-            'lazer' => '',
+            'lazer' => 'osu!\'da aç!',
             'no_video' => 'video olmadan',
         ],
     ],
@@ -145,7 +145,7 @@ return [
 
     'privacy' => [
         'friends_only' => 'arkadaş listende olmayan kişilerden gelen mesajları engelle',
-        'friends_only_info' => '',
+        'friends_only_info' => 'bu blok, osu!lazer çok oyunculu davetleri ve dereceli karşılaşma istekleri için de geçerlidir',
         'hide_online' => 'çevrimiçi durumunu gizle',
         'hide_online_info' => 'bu osu!lazer\'de "çevrimdışı olarak görün" modunu atayacak',
         'title' => 'Gizlilik',

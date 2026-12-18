@@ -204,12 +204,18 @@ return [
         'origin_country' => '来自 :country',
         'previous_usernames' => '曾用名',
         'plays_with' => '用 :devices 游玩',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => '取消置顶徽章',
+                'to_1' => '置顶徽章',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => '排名',
             'rating' => '等级分',
             'recent_history' => '最新比赛历史',
+            'recent_history_empty' => '',
             'recent_history_provisional' => '没有足够的数据来计算并展示准确的信息。参加更多对局吧！',
             'tier' => '段位',
             'title' => '排位模式',
             'wins' => '获胜次数',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => '得分等级',
             'total_hits' => '总命中次数',
             'total_score' => '总分',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => '坟场里的谱面',
             'guest_beatmapset_count' => '客串制作的谱面',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => '社区喜爱 (Loved) 谱面',
             'nominated_beatmapset_count' => '提名并上架 (Ranked) 的谱面',
             'pending_beatmapset_count' => '待定 (Pending) 谱面',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => '上架 (Ranked) 谱面',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 
@@ -576,10 +601,10 @@ return [
         'offline' => '离线',
     ],
     'relationship' => [
-        'title' => '',
-        'all' => '',
-        'mutual' => '',
-        'non_mutual' => '',
+        'title' => '关系',
+        'all' => '全部',
+        'mutual' => '互相关注',
+        'non_mutual' => '单向关注',
     ],
     'store' => [
         'from_client' => '请使用游戏客户端注册！',

@@ -129,7 +129,7 @@ return [
             '_' => 'rytmikarttojen oletuslataustyyppi',
             'all' => 'videon kanssa jos saatavilla',
             'direct' => 'avaa osu!directissä',
-            'lazer' => '',
+            'lazer' => 'avaa osu!:ssa',
             'no_video' => 'ilman videota',
         ],
     ],

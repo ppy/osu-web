@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Проживает в :country',
         'previous_usernames' => 'ранее известный как',
         'plays_with' => 'Играет с :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => 'Открепить значок',
+                'to_1' => 'Закрепить значок',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => 'Место',
             'rating' => 'Рейтинг',
             'recent_history' => 'История последних матчей',
+            'recent_history_empty' => '',
             'recent_history_provisional' => 'Недостаточно данных для отображения точной статистики. Сыграйте больше матчей!',
             'tier' => 'Ранг',
             'title' => 'Рейтинговая игра',
             'wins' => 'Победы',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Рейтинг по очкам',
             'total_hits' => 'Всего попаданий',
             'total_score' => 'Всего очков',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Заброшенные карты',
             'guest_beatmapset_count' => 'Карты с гостевым участием',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Любимые карты',
             'nominated_beatmapset_count' => 'Номинированные рейтинговые карты',
             'pending_beatmapset_count' => 'Карты на рассмотрении',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Рейтинговые карты',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 
@@ -576,10 +601,10 @@ return [
         'offline' => 'Не в сети',
     ],
     'relationship' => [
-        'title' => '',
-        'all' => '',
-        'mutual' => '',
-        'non_mutual' => '',
+        'title' => 'Статус дружбы',
+        'all' => 'Любой',
+        'mutual' => 'Взаимная',
+        'non_mutual' => 'Невзаимная',
     ],
     'store' => [
         'from_client' => 'Пожалуйста, зарегистрируйтесь через игровой клиент!',

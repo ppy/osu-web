@@ -14,34 +14,34 @@ return [
     ],
 
     'judge' => [
-        'comments' => '',
-        'hide_judged' => '',
-        'nav_title' => '',
-        'no_current_vote' => '',
-        'update' => '',
-        'unsaved_changes' => '',
+        'comments' => 'komentarji',
+        'hide_judged' => 'skrij obravnavane vnose',
+        'nav_title' => 'obravnavaj',
+        'no_current_vote' => 'nisi še podal glasov.',
+        'update' => 'posodobi',
+        'unsaved_changes' => 'neshranjene spremembe',
         'validation' => [
-            'missing_score' => '',
-            'contest_vote_judged' => '',
+            'missing_score' => 'manjkajoč rezultat',
+            'contest_vote_judged' => 'glasovanje ni mogoče v tekmovanjih s sojenjem',
         ],
-        'voted' => '',
+        'voted' => 'Si že dal glas na ta vnos.',
     ],
 
     'judge_results' => [
-        '_' => '',
-        'creator' => '',
-        'hosts_only' => '',
-        'provisional' => '',
-        'score' => '',
-        'score_std' => '',
-        'total_score' => '',
-        'total_score_std' => '',
+        '_' => 'Rezultati sojenja',
+        'creator' => 'ustvarjalec',
+        'hosts_only' => 'Samo gostitelj in skrbniki tekmovanja lahko trenutno vidijo rezultate.',
+        'provisional' => 'Sojenje še ni bilo dokončano, rezultati morda niso natančni!',
+        'score' => 'Rezultati',
+        'score_std' => 'Standarden rezultat',
+        'total_score' => 'skupen rezultat',
+        'total_score_std' => 'skupen standarden rezultat',
     ],
 
     'voting' => [
-        'host_link' => '',
-        'judge_link' => '',
-        'judged_notice' => '',
+        'host_link' => 'Ti si gostitelj tega tekmovanja. Poglej predhodne rezultate tukaj!',
+        'judge_link' => 'Ti si sodnik v tem tekmovanju. Sodi vnose tukaj!',
+        'judged_notice' => 'Tekmovanje uporablja sistem sojenja. Sodniki trenutno pregledujejo vnose.',
         'login_required' => 'Prosimo vpiši se za glasovanje.',
         'over' => 'Glasovanje za to tekmovanje se je zaključilo',
         'show_voted_only' => 'Prikaži glasovane',
@@ -73,11 +73,11 @@ return [
         'silenced_or_restricted' => 'Ne moreš se udeležiti tekmovanj, ko si utišan ali imaš omejitev na računu.',
         'preparation' => 'Trenutno pripravljamo to tekmovanje. Prosimo počakaj strpno!',
         'drop_here' => 'Svojo prijavo oddaj tukaj',
-        'allowed_extensions' => '',
-        'max_size' => '',
-        'required_dimensions' => '',
+        'allowed_extensions' => 'dovoljene so samo datoteke :types',
+        'max_size' => 'Največja dovoljena velikost: :limit',
+        'required_dimensions' => 'Dimenzije morajo biti :widthx:height',
         'download' => 'Prenesi .osz',
-        'wrong_file_type' => '',
+        'wrong_file_type' => 'Samo datoteke tipa :types so dovoljene v tem tekmovanju.',
         'wrong_dimensions' => 'Prijave za to tekmovanje morajo biti :widthx:height',
         'too_big' => 'Dostopov v to tekmovanje je samo do :limit.',
     ],
@@ -90,7 +90,7 @@ return [
         'list' => 'glasovi',
         'count' => ':count_delimited glas|:count_delimited glasov',
         'points' => ':count_delimited točka|:count_delimited točk',
-        'points_float' => '',
+        'points_float' => ':points točk',
     ],
 
     'dates' => [
@@ -111,7 +111,7 @@ return [
 
     'show' => [
         'admin' => [
-            'page' => '',
+            'page' => 'Preglej informacije in vnose',
         ],
     ],
 ];

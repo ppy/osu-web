@@ -30,8 +30,8 @@ return [
     'judge_results' => [
         '_' => 'Jury-Ergebnisse',
         'creator' => 'Ersteller',
-        'hosts_only' => '',
-        'provisional' => '',
+        'hosts_only' => 'Derzeit kann nur der Wettbewersveranstalter und die Administratoren die Ergebnisse sehen.',
+        'provisional' => 'Die Bewertung wurde noch nicht abgeschlossen und die Ergebnisse sind möglicherweise nicht genau!',
         'score' => 'Ergebnis',
         'score_std' => 'Standardisierte Punktzahl',
         'total_score' => 'Gesamtergebnis',
@@ -39,7 +39,7 @@ return [
     ],
 
     'voting' => [
-        'host_link' => '',
+        'host_link' => 'Du bist der Veranstalter dieses Wettbewerbs. Siehe dir hier die vorläufigen Ergebnisse an!',
         'judge_link' => 'Du bist ein Juror bei diesem Wettbewerb. Bewerte die Beiträge hier!',
         'judged_notice' => 'Dieser Wettbewerb läuft über das Bewertungssystem, die Jury bearbeitet derzeit die Beiträge.',
         'login_required' => 'Bitte einloggen, um abzustimmen',

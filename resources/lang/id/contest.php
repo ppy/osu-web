@@ -30,8 +30,8 @@ return [
     'judge_results' => [
         '_' => 'Hasil penjurian',
         'creator' => 'pembuat',
-        'hosts_only' => '',
-        'provisional' => '',
+        'hosts_only' => 'Hasil kontes saat ini hanya bisa dilihat oleh penyelenggara dan admin kontes.',
+        'provisional' => 'Penilaian saat ini belum dirampungkan, dan skor yang ada bisa jadi tidak akurat!',
         'score' => 'Skor',
         'score_std' => 'Skor Terstandardisasi',
         'total_score' => 'jumlah skor',
@@ -39,7 +39,7 @@ return [
     ],
 
     'voting' => [
-        'host_link' => '',
+        'host_link' => 'Kamu adalah penyelenggara kontes ini. Lihat hasil sementara kontes ini di sini!',
         'judge_link' => 'Kamu adalah juri pada kontes ini. Nilai entri yang masuk di sini!',
         'judged_notice' => 'Kontes ini menggunakan sistem penjurian, dan para juri saat ini sedang menilai entri yang masuk.',
         'login_required' => 'Silakan masuk untuk memberikan suara.',

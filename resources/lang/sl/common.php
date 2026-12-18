@@ -21,7 +21,7 @@ return [
     'buttons' => [
         'authorise' => 'Avtorizacija',
         'authorising' => 'Avtoriziranje...',
-        'back' => '',
+        'back' => 'Nazaj',
         'back_to_previous' => 'Vrni se na prejšnjo pozicijo',
         'back_to_top' => 'Nazaj na vrh',
         'cancel' => 'Prekliči',
@@ -39,7 +39,7 @@ return [
         'pin' => 'pripni',
         'post' => 'Objavi',
         'read_more' => 'preberi več',
-        'refresh' => '',
+        'refresh' => 'Osveži',
         'reply' => 'Odgovori',
         'reply_reopen' => 'Odgovori in ponovno odpri',
         'reply_resolve' => 'Odgovori in reši',
@@ -76,7 +76,7 @@ return [
         'minutes' => ':count_delimited minuta|:count_delimited minut',
         'months' => ':count_delimited mesec|:count_delimited mesecev',
         'notifications' => ':count_delimited obvestilo|:count_delimited obvestil',
-        'player' => '',
+        'player' => ':count_delimited| igralec|:count_delimited igralcev',
         'plus_others' => '+ :count_delimited drugo!|+ :count_delimited drugih!',
         'post' => ':count_delimited objava|:count_delimited objav',
         'second_short_unit' => 'sek|sek',
@@ -95,10 +95,10 @@ return [
 
     'datetime' => [
         'month' => [
-            'php' => '',
+            'php' => 'm',
         ],
         'year' => [
-            'php' => '',
+            'php' => 'l',
         ],
         'year_month' => [
             'moment' => 'MMMM YYYY',

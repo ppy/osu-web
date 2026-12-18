@@ -30,7 +30,7 @@ return [
     'judge_results' => [
         '_' => 'Wyniki oceny prac',
         'creator' => 'twórca',
-        'hosts_only' => '',
+        'hosts_only' => 'Tylko administratorzy i hości konkursu mogą obecnie zobaczyć wyniki.',
         'provisional' => '',
         'score' => 'Wynik',
         'score_std' => 'Wynik standaryzowany',
@@ -39,7 +39,7 @@ return [
     ],
 
     'voting' => [
-        'host_link' => '',
+        'host_link' => 'Jesteś gospodarzem tego konkursu. Zobacz wstępne wyniki tutaj!',
         'judge_link' => 'Jesteś członkiem jury tego konkursu. Oceń zgłoszone prace tutaj!',
         'judged_notice' => 'Ten konkurs jest oceniany przez jury - członkowie zespołu są w trakcie przetwarzania zgłoszonych prac.',
         'login_required' => 'Zaloguj się, aby zagłosować.',

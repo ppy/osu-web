@@ -7,7 +7,7 @@ return [
     'landing' => [
         'download' => 'Prenesi zdaj',
         'online' => '<strong>:players</strong> trenutno aktivnih v <strong>:games</strong> igrah',
-        'peak' => 'Vrhunec, :count aktivnih igralcev',
+        'peak' => 'Vrhunec, :count dosegljivih igralcev',
         'players' => '<strong>:count</strong> registriranih igralcev',
         'title' => 'dobrodošli',
         'see_more_news' => 'prikaži več novic',
@@ -27,7 +27,7 @@ return [
         'title' => 'išči',
 
         'artist_track' => [
-            'more_simple' => '',
+            'more_simple' => 'Poglej več glasb izpostavljenih izvajalcev v rezultatih iskanja',
         ],
         'beatmapset' => [
             'login_required' => 'Za brskanje beatmap se vpiši',
@@ -54,17 +54,17 @@ return [
 
         'mode' => [
             'all' => 'vse',
-            'artist_track' => '',
+            'artist_track' => 'glasba izpostavljenega izvajalca',
             'beatmapset' => 'beatmap',
             'forum_post' => 'forum',
-            'team' => '',
+            'team' => 'ekipe',
             'user' => 'igralec',
             'wiki_page' => 'wiki',
         ],
 
         'team' => [
-            'login_required' => '',
-            'more_simple' => '',
+            'login_required' => 'Za iskanje ekip se prijavite',
+            'more_simple' => 'Poglejte več rezultatov iskanja',
         ],
 
         'user' => [
@@ -84,7 +84,7 @@ return [
 
     'download' => [
         'action_lazer_info' => 'preveri to stran za več informacij',
-        'download' => '',
+        'download' => 'Prenesi',
         'for_os' => 'za :os',
         'macos-fallback' => 'macOS uporabniki',
         'mirror' => 'mirror',
@@ -92,9 +92,9 @@ return [
         'os_version_or_later' => ':os_version ali novejši',
         'other_os' => 'ostale platforme',
         'quick_start_guide' => 'navodila za hiter začetek',
-        'stable_text' => '',
-        'tagline_1' => '',
-        'tagline_2' => '',
+        'stable_text' => 'Če iščeš ta starga',
+        'tagline_1' => 'no pa',
+        'tagline_2' => 'začnimo',
         'video-guide' => 'video vodič',
 
         'help' => [
@@ -135,17 +135,17 @@ return [
         ],
         'header' => [
             'stats' => [
-                'friends' => 'Online Prijatelji',
+                'friends' => 'Dosegljivi Prijatelji',
                 'games' => 'Igre',
-                'online' => 'Online Igralci',
+                'online' => 'Dosegljivi Igralci',
             ],
         ],
         'beatmaps' => [
-            'daily_challenge' => '',
-            'new' => 'Nove Rankirane Beatmape',
+            'daily_challenge' => 'Izziv dneva',
+            'new' => 'Nove Uvrščene Mape',
             'popular' => 'Popularne Beatmape',
             'by_user' => 'od :user',
-            'resets' => '',
+            'resets' => 'ponastavi se ob :ends',
         ],
         'buttons' => [
             'download' => 'Prenesi osu!',
@@ -153,11 +153,11 @@ return [
             'store' => 'osu!store',
         ],
         'livestream' => [
-            'title' => '',
+            'title' => 'Izpostavljeno predvajanje v živo',
         ],
         'show' => [
             'admin' => [
-                'page' => '',
+                'page' => 'Odpri skrbniško konzolo',
             ],
         ],
     ],

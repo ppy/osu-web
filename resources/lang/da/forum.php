@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Nuværende Prioritet: +:count',
-                'do' => 'Promovér denne anmodning',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Dette er en :feature_request. Foreslag om ny funktionalitet kan kun upvotes af :supporters.',
-                    'feature_request' => 'foreslag om ny funktionalitet',
-                    'supporters' => 'supportere',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} ingen stemmer|{1} :count stemme|[2,*] :count stemmer',
                     'current' => 'Du har :votes stemmer tilbage.',
                     'not_enough' => "Du har ikke flere stemmer tilbage",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

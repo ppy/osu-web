@@ -16,22 +16,22 @@ return [
     'judge' => [
         'comments' => 'komentáře',
         'hide_judged' => 'skrýt posuzované položky',
-        'nav_title' => 'soudce',
+        'nav_title' => 'porotce',
         'no_current_vote' => 'ještě jsi nehlasoval.',
         'update' => 'aktualizovat',
         'unsaved_changes' => 'neuložené změny',
         'validation' => [
             'missing_score' => 'chybějící skóre',
-            'contest_vote_judged' => 'nelze volit v souzených soutěžích',
+            'contest_vote_judged' => 'nelze hlasovat v posuzovaných soutěžích',
         ],
         'voted' => 'Již jsi pro tuto položku hlasoval.',
     ],
 
     'judge_results' => [
-        '_' => 'Výsledky souzení',
+        '_' => 'Výsledky posuzování',
         'creator' => 'autor',
-        'hosts_only' => '',
-        'provisional' => '',
+        'hosts_only' => 'Pouze pořadatelé soutěže a administrátoři můžou teď vidět výsledky.',
+        'provisional' => 'Posuzování ještě nebylo dokončeno a skóre nemusí být přesná!',
         'score' => 'Skóre',
         'score_std' => 'Standardizované skóre',
         'total_score' => 'celkové skóre',
@@ -39,9 +39,9 @@ return [
     ],
 
     'voting' => [
-        'host_link' => '',
-        'judge_link' => 'Jsi soudcem této soutěže. Podívej se zde na příspěvky!',
-        'judged_notice' => 'Tato soutěž využívá systém souzení, soudci v současné době zpracovávají příspěvky.',
+        'host_link' => 'Jsi pořadatelem této soutěže. Podívej se zde na průběžné výsledky!',
+        'judge_link' => 'Jsi porotcem této soutěže. Posuď příspěvky zde!',
+        'judged_notice' => 'Tato soutěž využívá systém posuzování, porota v současné době zpracovávají příspěvky.',
         'login_required' => 'Pro hlasování se prosím přihlas.',
         'over' => 'Hlasování pro tuto soutěž bylo ukončeno',
         'show_voted_only' => 'Zobrazit odhlasované',

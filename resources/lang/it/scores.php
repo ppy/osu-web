@@ -13,9 +13,9 @@ return [
         ],
 
         'player' => [
-            'by' => 'Giocata da',
-            'played_on' => 'Giocato su',
-            'submitted_on' => 'Inviato il',
+            'by' => 'Giocato da',
+            'played_on' => 'Eseguito su',
+            'submitted_on' => 'Caricato',
             'watched' => 'Guardato',
             'watched_count' => ':count_delimited volta|:count_delimited volte',
 

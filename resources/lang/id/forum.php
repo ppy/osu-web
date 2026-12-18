@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Prioritas Saat Ini: +:count',
-                'do' => 'Promosikan permintaan ini',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Ini adalah sebuah :feature_request. Fitur yang diajukan bisa di-vote lebih lanjut oleh :supporters.',
-                    'feature_request' => 'permintaan fitur',
-                    'supporters' => 'para supporter',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} tidak ada suara|{1} :count_delimited suara|[2,*] :count_delimited suara',
                     'current' => 'Kamu memiliki :votes tersisa.',
                     'not_enough' => "Kamu tidak memiliki hak suara yang tersisa",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

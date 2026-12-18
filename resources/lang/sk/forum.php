@@ -291,11 +291,10 @@ return [
 
             'feature_vote' => [
                 'current' => 'Aktuálna priorita: +:count',
-                'do' => 'Podporiť túto žiadosť',
+                'do_generic' => '',
 
-                'info' => [
+                'info_generic' => [
                     '_' => '',
-                    'feature_request' => '',
                     'supporters' => '',
                 ],
 
@@ -303,6 +302,20 @@ return [
                     'count' => '{0} žiadne hlasy |{1} :count hlas |[2,*] :count hlasov',
                     'current' => 'Zostávajúce hlasy: :votes.',
                     'not_enough' => "Nemáte už žiadne ďalšie hlasy",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

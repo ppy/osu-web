@@ -20,11 +20,11 @@ return [
             ],
             'infra' => [
                 'title' => 'Infrastruktura Strežnika',
-                'description' => 'Prispevki so namenjeni strežnikom za poganjanje spletne strani, večigralskih sistemov, online lestvic najboljših itd.',
+                'description' => 'Prispevki so namenjeni strežnikom, za poganjanje spletne strani, večigralskih sistemov, spletnih lestvic najboljših itd.',
             ],
             'featured-artists' => [
-                'title' => 'Predstavljeni Ustvarjalci',
-                'description' => 'S tvojo podporo se lahko približamo še bolj super ustvarjalcem in licensiramo več super glasbe za uporabo v osu!',
+                'title' => 'Izpostavljeni izvajalci',
+                'description' => 'S tvojo podporo se lahko približamo še bolj super izvajalcem in licenciramo več super glasbe za uporabo v osu!',
                 'link_text' => 'Poglej trenutni seznam &raquo;',
             ],
             'ads' => [
@@ -71,7 +71,7 @@ return [
 
             'upload_more' => [
                 'title' => 'Naloži več',
-                'description' => 'Dodatna mesta za beatmape, ki so v čakanju (na posamezno rangirano beatmapo) na največ 10.',
+                'description' => 'Dodatna mesta za mape, ki so v čakanju (na posamezno uvrščeno mapo) na največ 10.',
             ],
 
             'early_access' => [
@@ -89,9 +89,9 @@ return [
                 'description' => 'Filtriraj iskanje beatmap po igranih in neigranih beatmapah ali po doseženi uvrstitvi.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Rumeni Kolega',
-                'description' => 'Bodi prepoznan v igri z novim svetlečim rumenim imenom v klepetu.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [
@@ -129,7 +129,7 @@ return [
             ],
             'more_beatmaps' => [
                 'title' => 'Naloži Več Beatmap',
-                'description' => 'Koliko čakajočih beatmap imaš lahko naenkrat se izračuna iz osnovne vrednosti in dodatnega bonusa za vsako rangirano beatmapo ki jo trenutno imaš (vse do omejitve).<br/><br/>Ponavadi je to :base plus :bonus na rangirano beatmapo (vse do :bonus_max). S supporter-jem se ta poveča na :supporter_base plus :supporter_bonus na rangirano beatmapo (vse do :supporter_bonus_max).',
+                'description' => 'Koliko čakajočih map imaš lahko naenkrat, se izračuna iz osnovne vrednosti in dodatnega bonusa za vsako uvrščeno beatmapo, ki jo trenutno imaš (vse do omejitve).<br/><br/>Ponavadi je to :base plus :bonus na uvrščeno mapo (vse do :bonus_max). Če si kolega, se ta poveča na :supporter_base plus :supporter_bonus na uvrščeno mapo (vse do :supporter_bonus_max).',
             ],
             'friend_filtering' => [
                 'title' => 'Prijateljska lestvica',
@@ -138,14 +138,14 @@ return [
 
         ],
         'supporter_status' => [
-            'contribution_with_duration' => '',
+            'contribution_with_duration' => 'Hvala za tvojo podporo! Res si kolega! Do zdaj si prispeval :dollars, s čimer dobiš "Kolega" oznako za :duration.',
             'not_yet' => "Nikoli še nisi imel osu!supporter značke :(",
             'valid_until' => 'Tvoja trenutna osu!supporter značka je veljavna do :date!',
             'was_valid_until' => 'Tvoja osu!supporter značka je bila veljavna do :date.',
 
             'gifted' => [
-                '_' => '',
-                'users' => '',
+                '_' => 'Od vseh prispevkov si :dollars doniral :users za skupno :duration. Ti si prou gospod kolega sef!',
+                'users' => ':count_delimited ostali uporabik|:count_delimited ostalih uporabnikov',
             ],
         ],
     ],

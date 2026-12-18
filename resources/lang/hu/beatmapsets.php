@@ -42,7 +42,7 @@ return [
             'video' => 'letöltés videóval',
             'no_video' => 'letöltés videó nélkül',
             'direct' => 'megnyitás osu!direct-ben',
-            'lazer' => '',
+            'lazer' => 'megnyitás osu!-ban',
         ],
     ],
 
@@ -71,7 +71,7 @@ return [
     ],
 
     'rate' => [
-        'invalid' => '',
+        'invalid' => 'Érvénytelen értékelés.',
     ],
 
     'show' => [
@@ -100,7 +100,7 @@ return [
             'download' => [
                 '_' => 'Letöltés',
                 'direct' => '',
-                'lazer' => '',
+                'lazer' => 'Megnyitás osu!-ban',
                 'no-video' => 'Videó nélkül',
                 'video' => 'Videóval',
             ],

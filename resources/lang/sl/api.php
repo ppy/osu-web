@@ -17,14 +17,14 @@ return [
         'identify' => 'Identifikacija in branje tvojega javnega profila.',
 
         'chat' => [
-            'read' => '',
+            'read' => 'Bere sporočila v vašem imenu.',
             'write' => 'Pošlji sporočila v tvojem imenu.',
-            'write_manage' => '',
+            'write_manage' => 'Se pridruži in odide iz kanalov v vašem imenu.',
         ],
 
         'forum' => [
             'write' => 'Ustvari in uredi teme in objave na forumu v tvojem imenu.',
-            'write_manage' => '',
+            'write_manage' => 'Upravlja teme na forumu in objave v vašem imenu.',
         ],
 
         'friends' => [
@@ -32,7 +32,7 @@ return [
         ],
 
         'multiplayer' => [
-            'write_manage' => '',
+            'write_manage' => 'Ustvari in upravljaj z večigralskimi sobami v vašem imenu.',
         ],
 
         'public' => 'Branje javnih podatkov v tvojem imenu.',

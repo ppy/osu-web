@@ -103,7 +103,7 @@ return [
         'tooltips' => [
             'beatmap_owner_change' => 'pada saat kamu ditambahkan sebagai mapper tamu pada tingkat kesulitan beatmap',
             'beatmapset:modding' => 'pada saat halaman diskusi beatmap yang kamu amati menerima pembaruan, atau apabila terdapat masalah atau saran pada beatmap milikmu',
-            'channel_mention' => 'pada saat namamu dipanggil di kanal publik',
+            'channel_mention' => 'pada saat namamu disebutkan di kanal publik',
             'channel_message' => 'pada saat kamu menerima pesan pribadi baru',
             'channel_team' => 'pada saat kanal obrolan timmu memiliki pesan baru',
             'comment_new' => 'pada saat terdapat komentar baru pada item yang kamu ikuti',
@@ -129,7 +129,7 @@ return [
             '_' => 'jenis unduhan beatmap bawaan',
             'all' => 'dengan video (apabila tersedia)',
             'direct' => 'buka di osu!direct',
-            'lazer' => '',
+            'lazer' => 'buka di osu!',
             'no_video' => 'tanpa video',
         ],
     ],

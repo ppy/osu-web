@@ -5,9 +5,9 @@
 
 return [
     'empty' => [
-        'active' => 'No hi és en cap partida en curs del tipus osu!(lazer) :type_group!',
-        'ended' => 'Encara no hi és en cap partida completada del tipus osu!(lazer) :type_group!',
-        'playlists' => 'llista d\'àudio',
+        'active' => 'Actualment no participa en cap :type_group d\'osu!(lazer) en curs!',
+        'ended' => 'Actualment no ha completat cap :type_group d\'osu!(lazer)!',
+        'playlists' => 'llista de joc',
         'ranked-play' => 'partida classificatòria',
         'realtime' => 'multijugador',
     ],

@@ -19,13 +19,13 @@ return [
     ],
 
     'formatting' => [
-        'blockquote' => '',
-        'bold' => '',
-        'code_block' => '',
-        'code_inline' => '',
-        'image' => '',
-        'italic' => '',
-        'link' => '',
+        'blockquote' => 'Kutipan',
+        'bold' => 'Cetak tebal',
+        'code_block' => 'Blok kode',
+        'code_inline' => 'Kode sebaris',
+        'image' => 'Gambar',
+        'italic' => 'Cetak miring',
+        'link' => 'Tautan',
     ],
 
     'index' => [

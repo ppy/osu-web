@@ -30,8 +30,8 @@ return [
     ],
 
     'ogp' => [
-        'favourites' => '',
-        'playcount' => '',
+        'favourites' => ':count_delimited รายการโปรด|:count_delimited รายการโปรด',
+        'playcount' => ':count_delimited เล่นแล้ว|:count_delimited เล่นแล้ว',
     ],
 
     'panel' => [
@@ -42,7 +42,7 @@ return [
             'video' => 'ดาวน์โหลดพร้อมวิดีโอ',
             'no_video' => 'ดาวน์โหลดโดยไม่มีวิดีโอ',
             'direct' => 'เปิดใน osu!direct',
-            'lazer' => '',
+            'lazer' => 'เปิดใน osu!',
         ],
     ],
 
@@ -100,7 +100,7 @@ return [
             'download' => [
                 '_' => 'ดาวน์โหลด',
                 'direct' => '',
-                'lazer' => '',
+                'lazer' => 'เปิดใน osu!',
                 'no-video' => 'ไม่มีวิดิโอ',
                 'video' => 'พร้อมวิดิโอ',
             ],
@@ -168,12 +168,12 @@ return [
         ],
 
         'lazer_only' => [
-            'title' => '',
-            'description' => '',
+            'title' => 'Lazer เท่านั้น',
+            'description' => 'เนื่่องจากมีกลไกบางอย่างทำให้บีทแมพนี้สามารถเล่นได้บน osu!lazer เท่านั้น',
 
             'scoreboard_switch_mode' => [
                 '_' => '',
-                'enable_link' => '',
+                'enable_link' => 'เปิดใช้งานโหมด lazer',
             ],
         ],
 

@@ -30,8 +30,8 @@ return [
     'judge_results' => [
         '_' => 'Tuomaroinnin tulokset',
         'creator' => 'tekijä',
-        'hosts_only' => '',
-        'provisional' => '',
+        'hosts_only' => 'Vain kilpailun järjestäjät ja ylläpitäjät voivat tällä hetkellä nähdä tulokset.',
+        'provisional' => 'Tuomarointi ei ole vielä valmis, ja tulokset eivät välttämättä ole tarkkoja!',
         'score' => 'Pisteet',
         'score_std' => 'Standardoitu Pistemäärä',
         'total_score' => 'yhteispisteet',
@@ -39,7 +39,7 @@ return [
     ],
 
     'voting' => [
-        'host_link' => '',
+        'host_link' => 'Olet kilpailun järjestäjä. Katso alustavat tulokset täältä!',
         'judge_link' => 'Olet tämän kilpailun tuomari. Arvostele tuotoksia täällä!',
         'judged_notice' => 'Tämä kilpailu käyttää tuomarointijärjestelmää, tuomarit käsittelevät tuotoksia parhaillaan.',
         'login_required' => 'Kirjaudu sisään äänestääksesi.',

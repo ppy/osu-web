@@ -30,8 +30,8 @@ return [
     'judge_results' => [
         '_' => 'Resultado do julgamento',
         'creator' => 'criador',
-        'hosts_only' => '',
-        'provisional' => '',
+        'hosts_only' => 'Apenas organizadores e administradores podem ver os resultados no momento.',
+        'provisional' => 'A avaliação ainda não foi finalizada e as pontuações podem não estar precisas!',
         'score' => 'Pontuação',
         'score_std' => 'Pontuação padronizada',
         'total_score' => 'pontuação total',
@@ -39,7 +39,7 @@ return [
     ],
 
     'voting' => [
-        'host_link' => '',
+        'host_link' => 'Você é um(a) organizador(a) deste concurso. Veja os resultados preliminares aqui!',
         'judge_link' => 'Você é um juiz deste concurso. Avalie as entradas aqui!',
         'judged_notice' => 'Este concurso está utilizando o sistema de julgamento, os juízes estão atualmente avaliando as entradas.',
         'login_required' => 'Por favor, conecte-se para votar.',

@@ -19,13 +19,13 @@ return [
     ],
 
     'formatting' => [
-        'blockquote' => '',
-        'bold' => '',
-        'code_block' => '',
-        'code_inline' => '',
-        'image' => '',
-        'italic' => '',
-        'link' => '',
+        'blockquote' => 'Alıntı',
+        'bold' => 'Kalın',
+        'code_block' => 'Kod bloğu',
+        'code_inline' => 'Satır içi kod',
+        'image' => 'Görsel',
+        'italic' => 'İtalik',
+        'link' => 'Bağlantı',
     ],
 
     'index' => [

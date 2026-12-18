@@ -42,7 +42,7 @@ return [
             'video' => 'pobierz z wideo',
             'no_video' => 'pobierz bez wideo',
             'direct' => 'otwórz w osu!direct',
-            'lazer' => '',
+            'lazer' => 'otwórz w osu!',
         ],
     ],
 
@@ -100,7 +100,7 @@ return [
             'download' => [
                 '_' => 'Pobierz',
                 'direct' => '',
-                'lazer' => '',
+                'lazer' => 'Otwórz w osu!',
                 'no-video' => 'bez wideo',
                 'video' => 'z wideo',
             ],

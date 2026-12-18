@@ -30,8 +30,8 @@ return [
     'judge_results' => [
         '_' => 'Résultats du jugement',
         'creator' => 'créateur',
-        'hosts_only' => '',
-        'provisional' => '',
+        'hosts_only' => 'Seuls les hôtes du concours et les administrateurs peuvent actuellement voir les résultats.',
+        'provisional' => 'Le jugement n\'a pas encore été finalisé et les scores peuvent ne pas être précis !',
         'score' => 'Score',
         'score_std' => 'Score normalisé',
         'total_score' => 'score total',
@@ -39,7 +39,7 @@ return [
     ],
 
     'voting' => [
-        'host_link' => '',
+        'host_link' => 'Vous êtes un hôte de ce concours. Consultez les résultats prémilinaires ici !',
         'judge_link' => 'Vous êtes juge de ce concours. Jugez les entrées ici !',
         'judged_notice' => 'Ce concours utilise le système de jugement, les juges s\'occupent actuellement des entrées.',
         'login_required' => 'Veuillez vous connecter pour voter.',

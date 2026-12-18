@@ -19,13 +19,13 @@ return [
     ],
 
     'formatting' => [
-        'blockquote' => '',
-        'bold' => '',
-        'code_block' => '',
-        'code_inline' => '',
-        'image' => '',
-        'italic' => '',
-        'link' => '',
+        'blockquote' => 'Цитата',
+        'bold' => 'Грубий',
+        'code_block' => 'Блок коду',
+        'code_inline' => 'Вбудований код',
+        'image' => 'Зображення',
+        'italic' => 'Курсив',
+        'link' => 'Посилання',
     ],
 
     'index' => [

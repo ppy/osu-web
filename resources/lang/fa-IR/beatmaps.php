@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'مجاز کردن kudosu',
-        'beatmap_information' => 'صفحه بیت مپ',
         'delete' => 'حذف',
         'deleted' => 'حذف شده توسط :editor در :delete_time.',
         'deny_kudosu' => 'غیرمجاز کردن kudosu',

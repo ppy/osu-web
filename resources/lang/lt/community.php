@@ -89,9 +89,9 @@ return [
                 'description' => 'Beatmap\'ų paieškų filtravimas pagal žaistus ir nežaistus, arba pagal pasiektą rezultatą.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Gelsvasis Draugužis',
-                'description' => 'Buk atpažįstamas žaidime su savo naujuoju geltonų vartotojo vardu.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

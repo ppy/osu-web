@@ -42,7 +42,7 @@ return [
             'video' => '下載並包含影片',
             'no_video' => '下載並不包含影片',
             'direct' => '在 osu!direct 中查看',
-            'lazer' => '',
+            'lazer' => '在 osu! 中開啟',
         ],
     ],
 
@@ -100,7 +100,7 @@ return [
             'download' => [
                 '_' => '下載',
                 'direct' => '',
-                'lazer' => '',
+                'lazer' => '在 osu! 中開啟',
                 'no-video' => '不含影片',
                 'video' => '含影片',
             ],

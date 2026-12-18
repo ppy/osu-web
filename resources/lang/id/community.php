@@ -89,9 +89,9 @@ return [
                 'description' => 'Dengan supporter tag, kamu bisa mencari beatmap mana saja yang pernah kamu mainkan beserta peringkat yang telah kamu torehkan.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Pesona Kuning Cemerlang',
-                'description' => 'Buat dirimu dikenali di dalam permainan dengan nama obrolan yang berwarna kuning merona.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

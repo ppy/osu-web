@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'kudosuを許可',
-        'beatmap_information' => 'ビートマップページ',
         'delete' => '削除',
         'deleted' => ':editorが:delete_timeに削除',
         'deny_kudosu' => 'kudosuを拒否',
@@ -89,7 +88,7 @@ return [
         ],
 
         'message_type_title' => [
-            'disqualify' => '失格を投稿',
+            'disqualify' => 'Disqualificationを投稿',
             'hype' => 'Hypeを投稿',
             'mapper_note' => 'メモを投稿',
             'nomination_reset' => 'すべてのノミネートを削除する',

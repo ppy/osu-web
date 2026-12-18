@@ -11,7 +11,7 @@ return [
 
     'daily_challenge' => [
         'beatmap' => 'Dificultat',
-        'theme' => '',
+        'theme' => 'Tema',
         'top_10p' => 'Puntuació top 10%',
         'top_50p' => 'Puntuació top 50%',
         'unavailable' => [
@@ -68,7 +68,7 @@ return [
         'global' => 'global',
         'kudosu' => 'kudosu',
         'matchmaking' => 'partides ràpides',
-        'playlists' => 'llistes d\'àudio',
+        'playlists' => 'llistes de joc',
         'team' => 'equip',
         'top_plays' => 'més jugades',
     ],

@@ -39,7 +39,7 @@ return [
     ],
 
     'voting' => [
-        'host_link' => '',
+        'host_link' => 'Te vagy a gazdája ennek a versenynek. Előzetes erdemények megnézése itt!',
         'judge_link' => 'Ennek a versenynek a zsűrije vagy. Itt bírálhatod el a bejegyzéseket!',
         'judged_notice' => 'Ez a verseny a bírálati rendszerrel zajlik, a zsűrik jelenleg dolgoznak a bejegyzéseken.',
         'login_required' => 'Kérlek jelentkezz be a szavazáshoz.',

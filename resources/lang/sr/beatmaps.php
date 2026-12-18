@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'дозволи kudosu',
-        'beatmap_information' => 'Страница Мапе',
         'delete' => 'обришите',
         'deleted' => 'Обрисано од стране :editor у :delete_time.',
         'deny_kudosu' => 'одбиј kudosu',

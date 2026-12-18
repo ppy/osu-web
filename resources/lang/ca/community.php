@@ -89,9 +89,9 @@ return [
                 'description' => 'Filtra les cerques de mapes per jugats i no jugats, o per rang obtingut.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Camarada groc',
-                'description' => 'Sigues reconegut dins del joc pel teu nou nom d\'usuari groc brillant. ',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

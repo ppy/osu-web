@@ -12,11 +12,11 @@ return [
             'instructions' => '点击爱心按钮前往 osu! 商店',
         ],
         'why-support' => [
-            'title' => '为什么支持 osu!？钱将用往何处？',
+            'title' => '为什么我应该支持 osu!？钱将用往何处？',
 
             'team' => [
                 'title' => '支持开发团队',
-                'description' => '一个小团队开发、运行并维护着 osu!，您的支持可以帮助他们……继续下去。',
+                'description' => '一个小团队开发并运营着 osu!。你的支持可以帮他们...生活下去。',
             ],
             'infra' => [
                 'title' => '维护服务器',
@@ -89,9 +89,9 @@ return [
                 'description' => '可按更多条件（例如：是否游玩、评级）搜索谱面。',
             ],
 
-            'yellow_fellow' => [
-                'title' => '用户名高亮',
-                'description' => '聊天时，用户名会变成亮黄色。',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

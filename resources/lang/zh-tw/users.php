@@ -204,12 +204,18 @@ return [
         'origin_country' => '來自 :country',
         'previous_usernames' => '曾用名為',
         'plays_with' => '慣用 :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => '取消釘選徽章',
+                'to_1' => '釘選徽章',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => '排名',
             'rating' => '等級分',
             'recent_history' => '最新對戰紀錄',
+            'recent_history_empty' => '',
             'recent_history_provisional' => '目前的資料不足以顯示準確的數據。多玩幾局！',
             'tier' => '階級',
             'title' => '排位模式',
             'wins' => '獲勝次數',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => '得分等級',
             'total_hits' => '總命中次數',
             'total_score' => '總分',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => '已閒置的圖譜',
             'guest_beatmapset_count' => '客串的圖譜',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => '社群喜愛的圖譜',
             'nominated_beatmapset_count' => '提名過的已進榜圖譜',
             'pending_beatmapset_count' => '待處理的圖譜',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => '已進榜 & 批准的圖譜',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 
@@ -576,10 +601,10 @@ return [
         'offline' => '離線',
     ],
     'relationship' => [
-        'title' => '',
-        'all' => '',
-        'mutual' => '',
-        'non_mutual' => '',
+        'title' => '關係',
+        'all' => '全部',
+        'mutual' => '互相關注',
+        'non_mutual' => '單向關注',
     ],
     'store' => [
         'from_client' => '請透過遊戲客戶端註冊!',

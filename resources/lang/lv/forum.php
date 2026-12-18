@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Pašreizējā Prioritāte: +:count',
-                'do' => 'Paaugstināt šo pieprasījumu',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Šī ir :feature_request. Iezīmētie pieprasījumi var tikt nobalsoti ar :supporters.',
-                    'feature_request' => 'iezīmēt pieprasījumu',
-                    'supporters' => 'atbalstītāji',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} nav balsu|{1} :count_delimited balss|[2,*] :count_delimited balsis',
                     'current' => 'Jums palikušas :votes balsis.',
                     'not_enough' => "Tev vairs nav atlikušu balsu",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

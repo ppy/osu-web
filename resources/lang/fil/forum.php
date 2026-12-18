@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Kasalukuyang Prayoridad: +:count',
-                'do' => 'Itaguyod ang kahilingang ito',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Isa itong :feature_request. Ang mga Hinihiling na feature ay maaaring pagbotohan ng mga :supporters.',
-                    'feature_request' => 'hinihiling na feature',
-                    'supporters' => 'mga supporter',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} walang boto|{1} :count_delimited na boto|[2,*] :count_delimited na mga boto',
                     'current' => ':votes na mga boto na lang ang natitira sa\'yo.',
                     'not_enough' => "Wala ka nang natitirang boto",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

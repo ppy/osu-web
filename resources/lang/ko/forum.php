@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => '현재 우선도: +:count',
-                'do' => '이 요청 옹호',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => '이곳은 :feature_request입니다. 기능 요청들의 투표는 :supporters가 할 수 있습니다.',
-                    'feature_request' => '기능 요청',
-                    'supporters' => '서포터',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} 표 없음|{1,*} :count 표',
                     'current' => '투표 횟수가 :votes회 남았습니다.',
                     'not_enough' => "투표 횟수를 모두 사용하여 더이상 투표할 수 없습니다.",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

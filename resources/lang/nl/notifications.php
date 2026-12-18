@@ -31,7 +31,7 @@ return [
         'channel' => 'chat',
         'forum_topic' => 'forum',
         'news_post' => 'nieuws',
-        'team' => '',
+        'team' => 'team',
         'user' => 'profiel',
     ],
 
@@ -135,7 +135,7 @@ return [
             ],
 
             'channel_team' => [
-                '_' => '',
+                '_' => 'Nieuw teambericht',
 
                 'team' => [
                     'channel_team' => '',

@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'dopusti kudosu',
-        'beatmap_information' => 'Stranica beatmape',
         'delete' => 'izbriši',
         'deleted' => 'Izbrisano od :editor :delete_time.',
         'deny_kudosu' => 'zabrani kudosu',

@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => '',
-        'beatmap_information' => '',
         'delete' => '',
         'deleted' => '',
         'deny_kudosu' => '',

@@ -11,7 +11,7 @@ return [
     ],
 
     'builds' => [
-        'users_online' => ':count_delimited aktiven igralec|:count_delimited aktivnih igralcev',
+        'users_online' => ':count_delimited dosegljiv igralec|:count_delimited dosegljiva igralca|:count_delimited dosegljivi igralci|:count_delimited dosegljivih igralcev',
     ],
 
     'entry' => [

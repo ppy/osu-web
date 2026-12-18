@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Innen: :country',
         'previous_usernames' => 'korábbi nevén',
         'plays_with' => 'Ezekkel játszik: :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => 'Jelvény feloldása',
+                'to_1' => 'Jelvény kitűzése',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => 'Rang',
             'rating' => 'Értékelés',
             'recent_history' => 'Legutóbbi meccsek',
+            'recent_history_empty' => '',
             'recent_history_provisional' => '',
             'tier' => 'Besorolás',
             'title' => 'Ranked',
             'wins' => 'Nyerések',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -526,7 +537,7 @@ return [
             'global_simple' => 'Globális Rangsor',
             'highest' => 'Legnagyobb rank: :rank elérve :date dátumkor',
             'kudosu_outside_top_1000' => '',
-            'kudosu_simple' => '',
+            'kudosu_simple' => 'Kudosu Rang',
         ],
         'score_processing' => [
             'title' => 'Az új csillagbesorolási / PP-algoritmus a következő: :link .',
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Eredmény Rangok',
             'total_hits' => 'Találatok Száma',
             'total_score' => 'Összpontszám',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Eltemetett beatmapek',
             'guest_beatmapset_count' => '',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Szeretett beatmapek',
             'nominated_beatmapset_count' => '',
             'pending_beatmapset_count' => 'Függő beatmapek',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Rangsorolt beatmapek',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 
@@ -576,10 +601,10 @@ return [
         'offline' => 'Nem elérhető',
     ],
     'relationship' => [
-        'title' => '',
-        'all' => '',
-        'mutual' => '',
-        'non_mutual' => '',
+        'title' => 'Kapcsolat',
+        'all' => 'Mind',
+        'mutual' => 'Közös',
+        'non_mutual' => 'Nem közös',
     ],
     'store' => [
         'from_client' => 'kérlek regisztrálj inkább a játék klienssel!',

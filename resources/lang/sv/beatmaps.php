@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'tillåt kudosu',
-        'beatmap_information' => 'Beatmap-sida',
         'delete' => 'radera',
         'deleted' => 'Raderad av :editor :delete_time.',
         'deny_kudosu' => 'neka kudosu',

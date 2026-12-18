@@ -22,7 +22,7 @@ return [
             '_' => ':mode için sonuç bulunamadı',
 
             'artist_track' => 'Öne Çıkan Sanatçı Şarkıları',
-            'beatmapset' => 'Haritalar',
+            'beatmapset' => 'Beatmapler',
             'forum_post' => 'Forumlar',
             'other' => 'Diğer',
             'team' => 'Takımlar',

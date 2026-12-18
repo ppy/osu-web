@@ -4,11 +4,11 @@
 // See the LICENCE file in the repository root for full licence text.
 
 return [
-    'not_found' => "",
+    'not_found' => "Dotičnega :model ni bilo mogoče najti.",
 
     'name' => [
-        'App\Models\Beatmap' => '',
-        'App\Models\Beatmapset' => '',
-        'App\Models\Solo\Score' => '',
+        'App\Models\Beatmap' => 'težavnost mape',
+        'App\Models\Beatmapset' => 'mapa',
+        'App\Models\Solo\Score' => 'rezultat',
     ],
 ];

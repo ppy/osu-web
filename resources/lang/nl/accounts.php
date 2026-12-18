@@ -77,7 +77,7 @@ return [
     ],
 
     'notifications' => [
-        'beatmapset_discussion_reply' => '',
+        'beatmapset_discussion_reply' => 'ontvang notificaties voor antwoorden op beatmap discussies waaraan je deelneemt',
         'beatmapset_discussion_qualified_problem' => 'ontvang meldingen voor nieuw probleem op gekwalificeerde beatmaps van de volgende modes',
         'beatmapset_disqualify' => 'ontvang meldingen voor wanneer beatmaps van de volgende modes zijn gediskwalificeerd',
         'comment_reply' => 'ontvang meldingen voor reacties op uw reacties',
@@ -129,13 +129,13 @@ return [
             '_' => 'standaard beatmap download type',
             'all' => 'met video als beschikbaar',
             'direct' => 'open in osu!direct',
-            'lazer' => '',
+            'lazer' => 'open in osu!',
             'no_video' => 'zonder video',
         ],
     ],
 
     'playstyles' => [
-        'default_ruleset' => '',
+        'default_ruleset' => 'standaard spelmodus',
         'keyboard' => 'toetsenbord',
         'mouse' => 'muis',
         'tablet' => 'tablet',
@@ -145,7 +145,7 @@ return [
 
     'privacy' => [
         'friends_only' => 'blokkeer privéberichten van mensen niet in jouw vriendenlijst',
-        'friends_only_info' => '',
+        'friends_only_info' => 'dit blok is ook van toepassing op osu!lazer multiplayeruitnodigingen en competitieve spelmodus dueluitnodigingen',
         'hide_online' => 'verberg je online aanwezigheid',
         'hide_online_info' => 'Deze maps naar de "verschijnen offline" in osu!lazer',
         'title' => 'Privacy',

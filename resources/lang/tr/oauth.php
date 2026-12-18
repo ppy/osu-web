@@ -60,9 +60,9 @@ return [
         ],
 
         'secret' => [
-            'copy' => '',
-            'generate_new' => '',
-            'visible_once' => '',
+            'copy' => 'Sayfadan ayrılmadan önce değeri kopyaladığından emin ol.',
+            'generate_new' => 'Yenisini bir tane oluşturmak için istemci gizli anahtarını sıfırla.',
+            'visible_once' => 'İstemci gizli anahtarı yalnızca ilk oluşturulduğunda görünür.',
         ],
     ],
 ];

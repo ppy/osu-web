@@ -38,10 +38,10 @@ return [
     ],
 
     'teams' => [
-        'created' => '',
-        'relevance' => '',
-        'name' => '',
-        'short-name' => '',
+        'created' => 'Ustvarjeno',
+        'relevance' => 'Ustreznost',
+        'name' => 'Ime',
+        'short-name' => 'Kratko ime',
     ],
 
     'users' => [

@@ -65,11 +65,11 @@ return [
             '_' => 'komentáře',
         ],
         'contest_entries_controller' => [
-            'judge_results' => 'výsledky hodnocení soutěže',
+            'judge_results' => 'výsledky posuzování soutěže',
         ],
         'contests_controller' => [
             '_' => 'soutěže',
-            'judge' => 'hodnocení soutěže',
+            'judge' => 'posuzování soutěže',
         ],
         'group_history_controller' => [
             '_' => 'historie skupin',

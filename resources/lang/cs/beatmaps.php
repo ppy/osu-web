@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'povolit kudosu',
-        'beatmap_information' => 'Stránka Beatmapy',
         'delete' => 'odstranit',
         'deleted' => 'Smazal uživatel :editor v :delete_time.',
         'deny_kudosu' => 'odepřít kudosu',

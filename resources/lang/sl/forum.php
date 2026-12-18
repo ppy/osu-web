@@ -80,7 +80,7 @@ return [
         'confirm_restore' => 'Res želiš povrniti temo?',
         'deleted' => 'odstranjena tema',
         'go_to_latest' => 'ogled zadnje objave',
-        'go_to_unread' => '',
+        'go_to_unread' => 'poglej prvo neprebrano objavo',
         'has_replied' => 'Odgovoril si na to temo',
         'in_forum' => 'v :forum',
         'latest_post' => ':when od :user',
@@ -287,22 +287,35 @@ return [
         'show' => [
             'deleted-posts' => 'Odstranjene objave',
             'total_posts' => 'Skupaj objav',
-            'total_watches' => '',
+            'total_watches' => 'Skupni naročniki',
 
             'feature_vote' => [
                 'current' => 'Trenutna prioriteta: +:count',
-                'do' => 'Promoviraj to željo',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'To je :feature_request. :supporters lahko glasujejo za funkcijske želje.',
-                    'feature_request' => 'zahteva za funkcijo',
-                    'supporters' => 'Podporniki',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} ni glasov|{1} :count_delimited glas|[2,*] :count_delimited glasov',
                     'current' => 'Imaš še :votes preostalih glasov.',
                     'not_enough' => "Nimaš več nobenih preostalih glasov",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

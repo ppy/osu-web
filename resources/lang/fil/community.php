@@ -89,9 +89,9 @@ return [
                 'description' => 'Salain ang mga beatmap ayon sa kung nalaro mo na o hindi pa, o ayon sa ranggo na iyong narating.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Tingkad Sagad',
-                'description' => 'Makilala bilang supporter sa loob ng laro sa pamamagitan ng mas matingkad na dilaw na kulay ng pangalan sa chat.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

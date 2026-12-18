@@ -21,12 +21,12 @@ return [
 
     'beatmapset_status' => [
         'approved' => 'sprejet',
-        'loved' => 'loved',
+        'loved' => 'ljubljeno',
         'qualified' => 'kvalificiran',
-        'ranked' => 'rankiran',
+        'ranked' => 'uvrščena',
     ],
 
     'value' => [
-        'rank' => '',
+        'rank' => 'položaj #:rank',
     ],
 ];

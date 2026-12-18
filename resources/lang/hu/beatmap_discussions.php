@@ -19,13 +19,13 @@ return [
     ],
 
     'formatting' => [
-        'blockquote' => '',
-        'bold' => '',
-        'code_block' => '',
-        'code_inline' => '',
-        'image' => '',
-        'italic' => '',
-        'link' => '',
+        'blockquote' => 'Idézet',
+        'bold' => 'Félkövér',
+        'code_block' => 'Kódblokk',
+        'code_inline' => 'Beágyazott kód',
+        'image' => 'Kép',
+        'italic' => 'Dőlt',
+        'link' => 'Link',
     ],
 
     'index' => [

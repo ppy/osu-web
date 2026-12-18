@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Mevcut Öncelik: +:count',
-                'do' => 'Bu talebi destekle',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Bu bir :feature_request. Özellik talepleri :supporters tarafından oylanabilir.',
-                    'feature_request' => 'özellik talebidir',
-                    'supporters' => 'supporter\'lar',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} oy yok|{1} :count_delimited oy|[2,*] :count_delimited oy',
                     'current' => ':votes oyunuz var.',
                     'not_enough' => "Başka oyunuz kalmadı",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

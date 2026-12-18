@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Iš :country',
         'previous_usernames' => 'buvo žinomas kaip',
         'plays_with' => 'Žaidžia su :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
                 'to_0' => '',
                 'to_1' => '',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => '',
             'rating' => '',
             'recent_history' => '',
+            'recent_history_empty' => '',
             'recent_history_provisional' => '',
             'tier' => '',
             'title' => '',
             'wins' => 'Laimėjimai',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -556,13 +567,27 @@ return [
             'score_ranks' => 'Taškų Įvertinimai',
             'total_hits' => 'Visi Pataikymai',
             'total_score' => 'Visi taškai',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Apleisti Beatmap\'ai',
             'guest_beatmapset_count' => '',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Mylimi Beatmap\'ai',
             'nominated_beatmapset_count' => '',
             'pending_beatmapset_count' => 'Laukiantis Beatmap\'ai',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Reitinguoti Beatmap\'ai',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 

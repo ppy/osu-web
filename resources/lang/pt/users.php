@@ -204,12 +204,18 @@ return [
         'origin_country' => 'De :country',
         'previous_usernames' => 'antigamente conhecido como',
         'plays_with' => 'Joga com :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => 'Desafixar medalha',
+                'to_1' => 'Afixar medalha',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => 'Classificação',
             'rating' => 'Pontuação',
             'recent_history' => 'Histórico da Última Partida',
+            'recent_history_empty' => '',
             'recent_history_provisional' => 'Não há dados suficientes para mostrar estatísticas precisas. Jogue mais jogos!',
             'tier' => 'Patamar',
             'title' => 'Partida Classificada',
             'wins' => 'Vitórias',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Classificações das pontuações',
             'total_hits' => 'Acertos totais',
             'total_score' => 'Pontuação total',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Mapas no cemitério',
             'guest_beatmapset_count' => 'Mapas Onde Participaram Convidados',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Mapas adorados',
             'nominated_beatmapset_count' => 'Mapas Classificados Nomeados',
             'pending_beatmapset_count' => 'Mapas pendentes',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Mapas classificados e aprovados',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 
@@ -576,10 +601,10 @@ return [
         'offline' => 'Offline',
     ],
     'relationship' => [
-        'title' => '',
-        'all' => '',
-        'mutual' => '',
-        'non_mutual' => '',
+        'title' => 'Relacionamento',
+        'all' => 'Todos',
+        'mutual' => 'Mútuo',
+        'non_mutual' => 'Não mútuo',
     ],
     'store' => [
         'from_client' => 'Registe-se através do cliente do jogo!',

@@ -89,9 +89,9 @@ return [
                 'description' => 'ビートマップがプレイ・未プレイや取得したランクで検索できるようになります。',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'イエローフェロー',
-                'description' => 'ゲーム内チャットで名前の色が明るい黄色で表示されるようになります。',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

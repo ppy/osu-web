@@ -89,7 +89,7 @@ return [
                 'description' => '',
             ],
 
-            'yellow_fellow' => [
+            'colour_galore' => [
                 'title' => '',
                 'description' => '',
             ],

@@ -89,9 +89,9 @@ return [
                 'description' => 'Filtra las búsquedas de mapas por mapas jugados y no jugados, o por rango obtenido.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Amigo amarillo',
-                'description' => 'Resalta dentro del juego con tu nuevo color de usuario amarillo brillante en el chat.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

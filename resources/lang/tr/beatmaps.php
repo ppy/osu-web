@@ -4,7 +4,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 return [
-    'invalid_ruleset' => 'Geçersiz kural seti belirtildi.',
+    'invalid_ruleset' => 'Geçersiz oyun modu belirtildi.',
 
     'change_owner' => [
         'too_many' => 'Çok fazla misafir mapper var.',
@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'kudosuya izin ver',
-        'beatmap_information' => 'Beatmap sayfası',
         'delete' => 'sil',
         'deleted' => ':editor tarafından :delete_time tarihinde silindi.',
         'deny_kudosu' => 'kudosuyu reddet',

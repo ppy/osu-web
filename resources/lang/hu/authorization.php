@@ -64,7 +64,7 @@ return [
 
         'rate' => [
             'owner' => '',
-            'status' => '',
+            'status' => 'Nem tudsz értékelni egy beatmap-et ezzel a státusszal.',
         ],
     ],
 

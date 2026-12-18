@@ -89,9 +89,9 @@ return [
                 'description' => 'Tapis carian peta rentak menurut peta rentak telah atau belum main, atau menurut gred tercapai.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Asfarul Karib',
-                'description' => 'Jadilah terkenal dalam mainan dengan warna nama pengguna bualan kuning muda anda.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

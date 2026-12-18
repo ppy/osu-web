@@ -293,18 +293,31 @@ return [
 
             'feature_vote' => [
                 'current' => '目前優先順序：+:count',
-                'do' => '提升這個請求',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => '這是一個:feature_request。:supporters 可為新功能建議投票。',
-                    'feature_request' => '新功能建議',
-                    'supporters' => '贊助者',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} 沒有票|[1,*] :count 票',
                     'current' => '你還有 :votes 票.',
                     'not_enough' => "沒有票了",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

@@ -5,7 +5,7 @@
 
 return [
     'show' => [
-        'non_preserved' => '该成绩已被标记为删除，不久后它将消失。',
+        'non_preserved' => '此成绩已被标记，不久后会被删除。',
         'title' => ':username 在 :title [:version] 上的成绩',
 
         'beatmap' => [
@@ -30,6 +30,6 @@ return [
         'non_best' => '只有个人最好成绩才能获取到表现分（PP）',
         'no_pp' => '该分数没有表现分 (PP)',
         'processing' => '该成绩仍在计算中，即将显示',
-        'no_rank' => '该成绩未获得排名（谱面未上架或成绩已标记为删除）',
+        'no_rank' => '此成绩没有排名，因为其不计表现分或被标记为删除',
     ],
 ];

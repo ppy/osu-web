@@ -89,9 +89,9 @@ return [
                 'description' => 'Filtrez les recherches de beatmaps par beatmaps jouées et non jouées, ou par rang obtenu.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Pseudo jaune',
-                'description' => 'Soyez reconnu dans le jeu grâce à la nouvelle couleur jaune vif de votre nom d\'utilisateur dans le tchat.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

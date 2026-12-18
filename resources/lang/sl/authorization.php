@@ -15,7 +15,7 @@ return [
         'destroy' => [
             'is_hype' => 'Ni možno razveljaviti hypanja.',
             'has_reply' => 'Ni možno izbrisati razprave z odgovori',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => 'Razprave, ki je povzročila diskvalifikacijo ali izključitev nominacije ni mogoče izbrisati.',
         ],
         'nominate' => [
             'exhausted' => 'Dosegli ste svojo dnevno omejitev nominacij. Prosimo, poskusite zopet jutri.',
@@ -44,14 +44,14 @@ return [
             'not_owner' => 'Odstraniš lahko le svoje objave.',
             'resolved' => 'Objavo, ki je bila rešena, ni možno odstraniti.',
             'system_generated' => 'Avtomatsko generirane objave ni možno odstraniti.',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => 'Objave, ki je povzročila diskvalifikacijo ali izključitev nominacije ni mogoče izbrisati.',
         ],
 
         'edit' => [
             'not_owner' => 'Samo avtor lahko ureja objavo.',
             'resolved' => 'Objavo, ki je bila rešena, ni možno urejati.',
             'system_generated' => 'Samodejno generirane objave ni mogoče urejati.',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => 'Objave, ki je povzročila diskvalifikacijo ali izključitev ni mogoče urejati.',
         ],
     ],
 
@@ -63,14 +63,14 @@ return [
         ],
 
         'rate' => [
-            'owner' => '',
-            'status' => '',
+            'owner' => 'Ne moreš oceniti seta map, pri katerem sodeluješ.',
+            'status' => 'Ne moreš oceniti seta map s tem statusom.',
         ],
     ],
 
     'beatmap_tag' => [
         'store' => [
-            'no_score' => '',
+            'no_score' => 'Pred dodajanjem ozanke morate na mapi postaviti rezultat.',
         ],
     ],
 
@@ -79,7 +79,7 @@ return [
         'friends_only' => 'Igralec ima blokirana sporočila od drugih, ki niso na njegovem seznamu prijateljev.',
         'moderated' => 'Ta kanal je trenutno moderiran.',
         'no_access' => 'Nimaš dostopa do tega kanala.',
-        'no_announce' => '',
+        'no_announce' => 'Nimate dovoljena za objavo obvestilo.',
         'receive_friends_only' => 'Igralec morda ne bo mogel odgovoriti, ker lahko sprejemaš le sporočila od igralcev s seznama prijateljev.',
         'restricted' => 'Ne moreš pošiljati sporočila medtem, ko si utišan, omejen ali suspendiran.',
         'silenced' => 'Ne moreš pošiljati sporočila medtem, ko si utišan, omejen ali suspendiran.',
@@ -95,7 +95,7 @@ return [
     ],
 
     'contest' => [
-        'judging_not_active' => '',
+        'judging_not_active' => 'Sodenje tega tekmovanja ni aktivno.',
         'voting_over' => 'Ne morete spremeniti glasu, potem ko se je glasovanje za to tekmovanje končalo.',
 
         'entry' => [
@@ -121,7 +121,7 @@ return [
                 'deleted' => 'Izbrisane objave ni možno urejati.',
                 'locked' => 'Objava je zaščitena proti urejanju.',
                 'no_forum_access' => 'Zahtevan je dostop do željenega foruma.',
-                'no_permission' => '',
+                'no_permission' => 'Nimate dovoljenj za urejanje.',
                 'not_owner' => 'Samo avtor lahko ureja objavo.',
                 'topic_locked' => 'Ni mogoče urejati objave v zaklenjeni temi.',
             ],
@@ -187,14 +187,14 @@ return [
 
     'room' => [
         'destroy' => [
-            'not_owner' => '',
+            'not_owner' => 'Sobo lahko zapre le njen lastnik.',
         ],
     ],
 
     'score' => [
         'pin' => [
-            'disabled_type' => "",
-            'failed' => "",
+            'disabled_type' => "Takšnega tipa rezultata ni mogoče pripeti.",
+            'failed' => "Neuspešnega rezultata ni mogoče pripeti.",
             'not_owner' => 'Samo lastnik rezultata lahko pripne rezultat.',
             'too_many' => 'Pripeto je preveč rezultatov.',
         ],
@@ -203,19 +203,19 @@ return [
     'team' => [
         'application' => [
             'store' => [
-                'already_member' => "",
-                'already_other_member' => "",
-                'currently_applying' => '',
-                'team_closed' => '',
-                'team_full' => "",
+                'already_member' => "Ste že del te ekipe.",
+                'already_other_member' => "Ste že del druge ekipe.",
+                'currently_applying' => 'Imate prošnjo za pridružitev ekipi na čakanju.',
+                'team_closed' => 'Ekipa trenutno ne dovoli prošenj za pridružitev.',
+                'team_full' => "Ekipa je polna in ne mora prejeti novih članov.",
             ],
         ],
         'part' => [
-            'is_leader' => "",
-            'not_member' => '',
+            'is_leader' => "Vodja ekipe je ne mora zapustiti.",
+            'not_member' => 'Ni član ekipe.',
         ],
         'store' => [
-            'require_supporter_tag' => '',
+            'require_supporter_tag' => 'Za ustvarjanje ekipe rabite osu!supporter oznako.',
         ],
     ],
 
@@ -228,7 +228,7 @@ return [
             ],
         ],
         'update_email' => [
-            'locked' => '',
+            'locked' => 'e-pošta je zakljenjena',
         ],
     ],
 ];

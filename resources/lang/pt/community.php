@@ -89,9 +89,9 @@ return [
                 'description' => 'Filtre as pesquisas de mapas por mapas jogados e não jogados, ou pela classificação alcançada.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Companheiro amarelo',
-                'description' => 'Seja reconhecido no jogo com a sua nova cor amarela brilhante no nome de utilizador na conversa.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

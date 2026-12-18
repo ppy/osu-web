@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Prioriteit: +:count',
-                'do' => 'Promoot dit verzoek',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Dit is een :feature_request. Feature requests kunnen omhoog worden gestemd door :supporters.',
-                    'feature_request' => 'feature request',
-                    'supporters' => 'supporters',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} geen stemmen|{1} :count stem|[2,*] :count stemmen',
                     'current' => 'Je hebt :votes stemmen over.',
                     'not_enough' => "Je hebt geen stemmen meer over",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

@@ -30,7 +30,7 @@ return [
         'nomination_reset' => 'Из-за новой проблемы в :discussion (:text) статус номинации был сброшен.',
         'nomination_reset_received' => 'Номинация пользователя :user была сброшена :source_user (:text)',
         'nomination_reset_received_profile' => 'Номинация была сброшена :user (:text)',
-        'offset_edit' => 'Значение оффсета изменено с :old на :new.',
+        'offset_edit' => 'Значение сдвига звука изменено с :old на :new.',
         'qualify' => 'Карта получила достаточное количество номинаций и стала квалифицированной.',
         'rank' => 'Карта получила категорию Рейтинговая.',
         'remove_from_loved' => 'Исключена из категории Любимая от :user. (:text)',

@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Aktuální priorita: +:count',
-                'do' => 'Promovat tento požadavek',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Tohle je :feature_request. Žádosti o nové funkce mohou dostávat hlasy od :supporters.',
-                    'feature_request' => 'žádost o novou funkci',
-                    'supporters' => 'podporovatelů',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} nula hlasů|{1} :count_delimited hlas|[2,4] :count_delimited hlasy|[5,*] :count_delimited hlasů',
                     'current' => 'Zbývá vám :votes.',
                     'not_enough' => "Nemáte žádné další hlasy",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

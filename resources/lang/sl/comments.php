@@ -44,7 +44,7 @@ return [
     ],
 
     'ogp' => [
-        'title' => '',
+        'title' => 'komentar uporabnika :user',
     ],
 
     'placeholder' => [

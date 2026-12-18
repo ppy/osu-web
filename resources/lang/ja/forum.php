@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => '現在の優先度： +:count',
-                'do' => 'このリクエストを推進する',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'これは:feature_requestです。機能の提案は:supportersが投票することができます。',
-                    'feature_request' => '機能の提案',
-                    'supporters' => 'サポーター',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} 投票なし|{1,*} :count_delimited 票',
                     'current' => ':votes回可能です。',
                     'not_enough' => "票が足りません。",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

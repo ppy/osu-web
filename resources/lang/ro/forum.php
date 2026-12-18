@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Prioritate actuală: +:count',
-                'do' => 'Promovează această cerere',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Aceasta este o :feature_request. Cererile pot fi votate de către :supporters.',
-                    'feature_request' => 'solicitare funcție',
-                    'supporters' => 'suporteri',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} niciun vot|{1} un vot|[2,19] :count_delimited voturi|[20,*] :count_delimited de voturi',
                     'current' => 'Tu ai :votes rămase.',
                     'not_enough' => "Tu nu mai ai niciun vot rămas",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

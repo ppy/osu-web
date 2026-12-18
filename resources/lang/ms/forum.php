@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Keutamaan Semasa: +:count',
-                'do' => 'Galakkan permintaan ini',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Ini ialah :feature_request. Permintaan ciri boleh diundi oleh :supporters.',
-                    'feature_request' => 'permintaan ciri',
-                    'supporters' => 'penyokong',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} tiada undian|{1} :count_delimited undian|[2,*] :count_delimited undian',
                     'current' => 'Anda mempunyai :votes lagi.',
                     'not_enough' => "Anda tidak mempunyai undian lagi",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

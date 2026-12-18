@@ -19,13 +19,13 @@ return [
     ],
 
     'formatting' => [
-        'blockquote' => '',
-        'bold' => '',
-        'code_block' => '',
-        'code_inline' => '',
-        'image' => '',
-        'italic' => '',
-        'link' => '',
+        'blockquote' => '引文',
+        'bold' => '粗體',
+        'code_block' => '程式碼區塊',
+        'code_inline' => '程式碼',
+        'image' => '圖片',
+        'italic' => '斜體',
+        'link' => '連結',
     ],
 
     'index' => [

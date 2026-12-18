@@ -42,7 +42,7 @@ return [
             'video' => 'lataa videon kanssa',
             'no_video' => 'lataa ilman videota',
             'direct' => 'avaa osu!directissä',
-            'lazer' => '',
+            'lazer' => 'avaa osu!:ssa',
         ],
     ],
 
@@ -100,7 +100,7 @@ return [
             'download' => [
                 '_' => 'Lataa',
                 'direct' => '',
-                'lazer' => '',
+                'lazer' => 'Avaa osu!:ssa',
                 'no-video' => 'ilman videota',
                 'video' => 'videon kanssa',
             ],
@@ -201,7 +201,7 @@ return [
 
             'headers' => [
                 'accuracy' => 'Tarkkuus',
-                'combo' => 'Suurin iskuputki',
+                'combo' => 'Suurin Kombo',
                 'miss' => 'Huti',
                 'mods' => 'Muunnelmat',
                 'pin' => 'Kiinnitä',
