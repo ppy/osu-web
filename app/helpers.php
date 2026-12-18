@@ -1224,36 +1224,53 @@ function concat_path($paths)
     return implode('/', array_filter($paths, 'present'));
 }
 
-function proxy_media($url)
+function proxy_media(?string $rawUrl): string
 {
-    if (!present($url)) {
+    if (!present($rawUrl)) {
         return '';
     }
 
+    static $baseUrls = [];
+    $baseUrl = $baseUrls[$GLOBALS['cfg']['app']['url']]
+        ??= new Uri\WhatWg\Url($GLOBALS['cfg']['app']['url']);
+
+    try {
+        $url = new Uri\WhatWg\Url($rawUrl, $baseUrl);
+    } catch (Uri\WhatWg\InvalidUrlException) {
+        return '';
+    }
+
+    if (!in_array($url->getScheme(), ['http', 'https'], true)) {
+        return '';
+    }
+
+    $urlString = $url->toAsciiString();
+
     if ($GLOBALS['cfg']['osu']['camo']['key'] === null) {
-        return $url;
+        return $urlString;
     }
 
-    $isProxied = str_starts_with($url, $GLOBALS['cfg']['osu']['camo']['prefix']);
+    $host = $url->getAsciiHost();
 
-    if ($isProxied) {
-        return $url;
-    }
+    static $camoUrls = [];
+    $camoUrl = $camoUrls[$GLOBALS['cfg']['osu']['camo']['prefix']]
+        ??= new Uri\WhatWg\Url($GLOBALS['cfg']['osu']['camo']['prefix']);
 
-    // turn relative urls into absolute urls
-    if (!is_http($url)) {
-        // ensure url is relative to the site root
-        if ($url[0] !== '/') {
-            $url = "/{$url}";
+    $ignoredHosts = [
+        ...$GLOBALS['cfg']['osu']['camo']['ignore_hosts'],
+        $baseUrl->getAsciiHost(),
+        $camoUrl->getAsciiHost(),
+    ];
+    foreach ($ignoredHosts as $ignore) {
+        if (fnmatch($ignore, $host)) {
+            return $urlString;
         }
-        $url = $GLOBALS['cfg']['app']['url'].$url;
     }
 
+    $hexUrl = bin2hex($urlString);
+    $secret = hash_hmac('sha1', $urlString, $GLOBALS['cfg']['osu']['camo']['key']);
 
-    $hexUrl = bin2hex($url);
-    $secret = hash_hmac('sha1', $url, $GLOBALS['cfg']['osu']['camo']['key']);
-
-    return $GLOBALS['cfg']['osu']['camo']['prefix']."{$secret}/{$hexUrl}";
+    return "{$GLOBALS['cfg']['osu']['camo']['prefix']}{$secret}/{$hexUrl}";
 }
 
 function proxy_media_original_url(?string $url): ?string

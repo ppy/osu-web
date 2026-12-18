@@ -100,6 +100,7 @@ return [
         'purge_authorization_key' => env('CACHE_PROXY_PURGE_AUTHORIZATION_KEY'),
     ],
     'camo' => [
+        'ignore_hosts' => explode(' ', env('CAMO_IGNORE_HOSTS') ?? 'ppy.sh *.ppy.sh'),
         'key' => presence(env('CAMO_KEY')),
         'prefix' => env('CAMO_PREFIX', 'https://i.ppy.sh/'),
     ],
