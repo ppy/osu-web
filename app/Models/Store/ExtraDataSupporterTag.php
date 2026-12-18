@@ -22,6 +22,15 @@ class ExtraDataSupporterTag extends ExtraDataBase implements JsonSerializable
     public int $targetId;
     public string $username;
 
+    public function __construct(array $data)
+    {
+        $this->duration = get_int($data['duration']);
+        $this->hidden = $data['hidden'] ?? false;
+        $this->message = $data['message'] ?? null;
+        $this->targetId = get_int($data['target_id']);
+        $this->username = $data['username'];
+    }
+
     public static function fromOrderItemParams(array $orderItemParams, User $user)
     {
         $params = get_params($orderItemParams, 'extra_data', [
@@ -45,15 +54,6 @@ class ExtraDataSupporterTag extends ExtraDataBase implements JsonSerializable
         $params['duration'] = SupporterTag::getDuration($orderItemParams['cost']);
 
         return new static($params);
-    }
-
-    public function __construct(array $data)
-    {
-        $this->duration = get_int($data['duration']);
-        $this->hidden = $data['hidden'] ?? false;
-        $this->message = $data['message'] ?? null;
-        $this->targetId = get_int($data['target_id']);
-        $this->username = $data['username'];
     }
 
     public function jsonSerialize(): array

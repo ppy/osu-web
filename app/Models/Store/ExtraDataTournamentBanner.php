@@ -17,6 +17,12 @@ class ExtraDataTournamentBanner extends ExtraDataBase implements JsonSerializabl
     public string $countryAcronym;
     public int $tournamentId;
 
+    public function __construct(array $data)
+    {
+        $this->tournamentId = get_int($data['tournament_id']);
+        $this->countryAcronym = $data['cc'];
+    }
+
     public static function fromOrderItemParams(array $orderItemParams, Product $product)
     {
         $params = get_params($orderItemParams, 'extra_data', [
@@ -29,12 +35,6 @@ class ExtraDataTournamentBanner extends ExtraDataBase implements JsonSerializabl
         $params['cc'] = Country::where('name', $matches['country'])->first()->acronym;
 
         return new static($params);
-    }
-
-    public function __construct(array $data)
-    {
-        $this->tournamentId = get_int($data['tournament_id']);
-        $this->countryAcronym = $data['cc'];
     }
 
     public function jsonSerialize(): array

@@ -47,7 +47,7 @@ class OrderItem extends Model
         });
     }
 
-    public function isValid(array $options = [])
+    public function isValid(bool $forceAll = false)
     {
         $this->validationErrors()->reset();
 
@@ -59,7 +59,7 @@ class OrderItem extends Model
             $this->validationErrors()->add('cost', 'not_negative');
         }
 
-        if (!($options['sanityOnly'] ?? false)) {
+        if ($forceAll || $this->isDirty('extra_data')) {
             // Validate extra data if it exists
             if ($this->extra_data instanceof ExtraDataSupporterTag) {
                 $targetId = $this->extra_data->targetId;
@@ -88,7 +88,7 @@ class OrderItem extends Model
     public function save(array $options = [])
     {
         $skipValidations = $options['skipValidations'] ?? false;
-        if (!$skipValidations && !$this->isValid($options)) {
+        if (!$skipValidations && !$this->isValid()) {
             return false;
         }
 
@@ -158,7 +158,7 @@ class OrderItem extends Model
         if ($this->reserved) {
             $this->product->release($this->quantity);
             $this->reserved = false;
-            $this->saveOrExplode(['sanityOnly' => true]);
+            $this->saveOrExplode();
         }
     }
 
@@ -167,7 +167,7 @@ class OrderItem extends Model
         if (!$this->reserved) {
             $this->product->reserve($this->quantity);
             $this->reserved = true;
-            $this->saveOrExplode(['sanityOnly' => true]);
+            $this->saveOrExplode();
         }
     }
 

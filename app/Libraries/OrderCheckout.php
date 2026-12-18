@@ -128,7 +128,7 @@ class OrderCheckout
         $items = $this->order->items()->with('product')->get();
         foreach ($items as $item) {
             $messages = [];
-            if (!$item->isValid()) {
+            if (!$item->isValid(true)) {
                 $messages[] = $item->validationErrors()->allMessages();
             }
 
