@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace App\Console\Commands;
 
 use App\Models\MatchmakingPool;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -39,11 +40,10 @@ class RankedPlayDecayRatings extends Command
             ->get();
 
         foreach ($pools as $pool) {
-            DB::statement('UPDATE matchmaking_user_stats SET placement_matches_remaining = :match_count WHERE pool_id = :pool_id AND updated_at < DATE_SUB(CURRENT_DATE(), INTERVAL :days DAY)', [
-                'pool_id' => $pool->id,
-                'match_count' => $pool->placement_matches,
-                'days' => $pool->inactivity_days,
-            ]);
+            DB::table('matchmaking_user_stats')
+                ->where('pool_id', $pool->id)
+                ->where('updated_at', '<', Carbon::now()->startOfDay()->subDays($pool->inactivity_days))
+                ->update(['placement_matches_remaining' => $pool->placement_matches]);
         }
     }
 }
