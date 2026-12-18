@@ -8,6 +8,7 @@ namespace Tests\Controllers;
 use App\Models\User;
 use Database\Factories\UserFactory;
 use OTPHP\Factory;
+use OTPHP\InternalClock;
 use Tests\TestCase;
 
 class UserTotpControllerTest extends TestCase
@@ -27,7 +28,7 @@ class UserTotpControllerTest extends TestCase
 
         $this->assertNotNull($totpUri);
 
-        $key = Factory::loadFromProvisioningUri($totpUri)->now();
+        $key = Factory::loadFromProvisioningUri($totpUri, new InternalClock())->now();
 
         $this
             ->withPersistentSession($session)
