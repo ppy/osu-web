@@ -28,9 +28,9 @@ class CartController extends Controller
 
     public function empty()
     {
-            $this->userCart()?->items->each->delete();
+        $this->userCart()?->items->each->delete();
 
-            return ext_view('layout.ujs-reload', [], 'js');
+        return ext_view('layout.ujs-reload', [], 'js');
     }
 
     public function show()
