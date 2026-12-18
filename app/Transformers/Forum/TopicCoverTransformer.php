@@ -12,7 +12,7 @@ class TopicCoverTransformer extends TransformerAbstract
 {
     public function transform(TopicCover $cover)
     {
-        if ($cover->filename === null) {
+        if ($cover->hash === null) {
             $data = [
                 'method' => 'post',
                 'url' => route('forum.topic-covers.store', [
