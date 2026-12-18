@@ -28,6 +28,16 @@ class UserRelation extends Model
     protected $primaryKeys = ['user_id', 'zebra_id'];
     protected $table = 'phpbb_zebra';
 
+    public static function anyDirectionBlocked(int $userId1, int $userId2): bool
+    {
+        return $userId1 !== $userId2
+            ? static::where('foe', true)
+                ->where(fn ($q) => $q
+                    ->where(['user_id' => $userId1, 'zebra_id' => $userId2])
+                    ->orWhere(fn ($qq) => $qq->where(['user_id' => $userId2, 'zebra_id' => $userId1])))->exists()
+            : false;
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id', 'user_id');

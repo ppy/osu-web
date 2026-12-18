@@ -197,6 +197,9 @@ return [
 
     'store' => [
         'order_item' => [
+            'message_too_long' => 'The message is too long.',
+            'user_blocked' => 'The user is blocked.',
+
             'attributes' => [
                 'quantity' => 'Quantity',
                 'cost' => 'Cost',

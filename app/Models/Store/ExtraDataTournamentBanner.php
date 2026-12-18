@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace App\Models\Store;
 
+use App\Models\Country;
 use JsonSerializable;
 
 class ExtraDataTournamentBanner extends ExtraDataBase implements JsonSerializable
@@ -20,6 +21,20 @@ class ExtraDataTournamentBanner extends ExtraDataBase implements JsonSerializabl
     {
         $this->tournamentId = get_int($data['tournament_id']);
         $this->countryAcronym = $data['cc'];
+    }
+
+    public static function fromOrderItemParams(array $orderItemParams, Product $product)
+    {
+        $params = get_params($orderItemParams, 'extra_data', [
+            'tournament_id:int',
+        ]);
+
+        // much dodgy. wow.
+        $matches = [];
+        preg_match('/.+\((?<country>.+)\)$/', $product->name, $matches);
+        $params['cc'] = Country::where('name', $matches['country'])->first()->acronym;
+
+        return new static($params);
     }
 
     public function jsonSerialize(): array

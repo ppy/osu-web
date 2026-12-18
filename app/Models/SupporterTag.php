@@ -3,9 +3,12 @@
 // Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the GNU Affero General Public License v3.0.
 // See the LICENCE file in the repository root for full licence text.
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use App\Exceptions\InvariantException;
+use App\Models\Store\OrderItem;
 
 class SupporterTag
 {
@@ -19,7 +22,7 @@ class SupporterTag
      *
      * @param int $amount Amount to get the duration for.
      * @return int duration in months.
-     * @throws App\Exceptions\InvariantException
+     * @throws InvariantException
      **/
     public static function getDuration(int $amount): int
     {
@@ -33,7 +36,7 @@ class SupporterTag
 
         switch (true) {
             case $amount >= 26:
-                return floor($amount / 26.0 * 12);
+                return (int) floor($amount / 26.0 * 12);
             case $amount >= 24:
                 return 10;
             case $amount >= 22:
@@ -60,13 +63,13 @@ class SupporterTag
      *
      * @param int $duration Duration to get the minimum amount for.
      * @return int Minimum donation required.
-     * @throws Exception
+     * @throws \App\Exceptions\InvariantException
      **/
-    public static function getMinimumDonation(int $duration)
+    public static function getMinimumDonation(int $duration): int
     {
         switch (true) {
             case $duration >= 12:
-                return ceil($duration / 12.0 * 26);
+                return (int) ceil($duration / 12.0 * 26);
             case $duration === 10:
                 return 24;
             case $duration === 9:
@@ -83,13 +86,13 @@ class SupporterTag
                 return 4;
         }
 
-        throw new \Exception('not a valid duration.');
+        throw new InvariantException('not a valid duration.');
     }
 
-    public static function getDisplayName(Store\OrderItem $item, bool $html = false)
+    public static function getDisplayName(OrderItem $item, bool $html = false)
     {
         static $transKey = 'store.order.item.display_name.supporter_tag';
-
+        // TODO: check existing ones all have the correct type.
         $extraData = $item->extra_data;
         $durationText = static::getDurationText($extraData->duration);
         $username = $extraData->username;

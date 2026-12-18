@@ -6,9 +6,9 @@
 namespace App\Models\Store;
 
 use App\Exceptions\InvariantException;
-use App\Exceptions\ValidationException;
 use App\Libraries\ChangeUsername;
 use App\Models\SupporterTag;
+use App\Models\UserRelation;
 use App\Traits\Validatable;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -47,7 +47,7 @@ class OrderItem extends Model
         });
     }
 
-    public function isValid()
+    public function isValid(bool $forceAll = false)
     {
         $this->validationErrors()->reset();
 
@@ -59,6 +59,20 @@ class OrderItem extends Model
             $this->validationErrors()->add('cost', 'not_negative');
         }
 
+        if ($forceAll || $this->isDirty('extra_data')) {
+            // Validate extra data if it exists
+            if ($this->extra_data instanceof ExtraDataSupporterTag) {
+                $targetId = $this->extra_data->targetId;
+                if (UserRelation::anyDirectionBlocked($this->order->user->getKey(), $targetId)) {
+                    $this->validationErrors()->add('target_id', '.user_blocked');
+                }
+
+                if ($this->extra_data->message !== null && mb_strlen($this->extra_data->message) > ExtraDataSupporterTag::MAX_MESSAGE_LENGTH) {
+                    $this->validationErrors()->add('message', '.message_too_long');
+                }
+            }
+        }
+
         return $this->validationErrors()->isEmpty();
     }
 
@@ -68,15 +82,14 @@ class OrderItem extends Model
             throw new InvariantException("Delete not allowed on Order ({$this->order->getKey()}).");
         }
 
-        parent::delete();
+        return parent::delete();
     }
 
     public function save(array $options = [])
     {
         $skipValidations = $options['skipValidations'] ?? false;
         if (!$skipValidations && !$this->isValid()) {
-            // FIXME: Simpler to just throw instead of fixing all the save() calls right now.
-            throw new ValidationException($this->validationErrors());
+            return false;
         }
 
         return parent::save($options);
