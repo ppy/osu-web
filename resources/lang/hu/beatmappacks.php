@@ -19,7 +19,7 @@ return [
     'show' => [
         'created_by' => ':author által',
         'download' => 'Letöltés',
-        'no_diff_reduction_badge' => '',
+        'no_diff_reduction_badge' => 'Kihívás',
         'item' => [
             'cleared' => 'lejátszott',
             'not_cleared' => 'nem játszott',

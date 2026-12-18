@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => '给予 kudosu',
-        'beatmap_information' => '谱面信息页',
         'delete' => '删除',
         'deleted' => ':editor 在 :delete_time 删除。',
         'deny_kudosu' => '收回 kudosu',

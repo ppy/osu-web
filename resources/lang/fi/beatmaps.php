@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'salli kudosu',
-        'beatmap_information' => 'Beatmap-sivu',
         'delete' => 'poista',
         'deleted' => 'Poistanut :editor :delete_time.',
         'deny_kudosu' => 'hylkää kudosu',

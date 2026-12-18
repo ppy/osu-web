@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Nuvarande Prioritet: +:count',
-                'do' => 'Uppmuntra denna begäran',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Detta är en :feature_request. Funktionsförfrågningar kan röstas upp av :supporters.',
-                    'feature_request' => 'funktionsönskemål',
-                    'supporters' => 'supportrar',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} inga röster|{1} :count_delimited röst|[2,*] :count_delimited röster',
                     'current' => 'Du har :votes kvar.',
                     'not_enough' => "Du har inga röster kvar",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

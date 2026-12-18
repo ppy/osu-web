@@ -8,7 +8,7 @@ return [
 
     'name' => [
         'App\Models\Beatmap' => 'beatmap zorluğu',
-        'App\Models\Beatmapset' => 'Beatmap (Harita)',
+        'App\Models\Beatmapset' => 'beatmap',
         'App\Models\Solo\Score' => 'skor',
     ],
 ];

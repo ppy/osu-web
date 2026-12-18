@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'разрешить кудосу',
-        'beatmap_information' => 'Страница карты',
         'delete' => 'удалить',
         'deleted' => 'Удалено :editor в :delete_time.',
         'deny_kudosu' => 'отозвать кудосу',
@@ -171,7 +170,7 @@ return [
         'votes' => [
             'none' => [
                 'down' => 'Пока никто не согласился',
-                'up' => 'Пока одобрений нет',
+                'up' => 'Пока никто не поддержал',
             ],
             'latest' => [
                 'down' => 'Не согласились',

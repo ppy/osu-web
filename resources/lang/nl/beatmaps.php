@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'kudosu toestaan',
-        'beatmap_information' => 'Beatmap Pagina',
         'delete' => 'verwijder',
         'deleted' => 'Verwijderd door :editor :delete_time.',
         'deny_kudosu' => 'kudosu ontzeggen',
@@ -26,7 +25,7 @@ return [
         'edited' => 'Laatst bewerkt door :editor :update_time.',
         'guest' => 'Gast moeilijkheidsgraad door :user',
         'kudosu_denied' => 'Verkrijgen van kudosu ontzegd.',
-        'include_replies' => '',
+        'include_replies' => 'Zet antwoorden erbij',
         'message_placeholder_deleted_beatmap' => 'Deze moeilijkheidsgraad is verwijderd en mag niet meer besproken worden.',
         'message_placeholder_locked' => 'Discussie voor deze beatmap is uitgeschakeld.',
         'message_placeholder_silenced' => "Kan discussie niet plaatsen als je account niet in goede staat is.",
@@ -38,7 +37,7 @@ return [
         'resolved' => 'Opgelost',
         'restore' => 'herstel',
         'show_deleted' => 'Toon verwijderde',
-        'show_other_replies' => '',
+        'show_other_replies' => 'Laat andere antwoorden zien',
         'title' => 'Discussies',
         'unresolved_count' => ':count_delimited ongelezen opmerking|:count_delimited opmerkingen',
 
@@ -128,11 +127,11 @@ return [
                 'unsaved' => 'Niet-opgeslagen',
                 'timestamp' => [
                     'all-diff' => 'Posts op "All difficulties" kunnen niet worden getimestamped.',
-                    'diff' => 'Als :type begint met een tijdstempel, dan wordt deze getoond onder de tijdlijn.',
+                    'diff' => 'Als deze post begint met een tijdstempel, dan wordt deze getoond onder de tijdlijn.',
                 ],
             ],
             'insert-block' => [
-                'mapper_note' => '',
+                'mapper_note' => 'voeg notitie toe',
                 'paragraph' => 'paragraaf invoegen',
                 'praise' => 'praise toevoegen',
                 'problem' => 'probleem toevoegen',
@@ -141,7 +140,7 @@ return [
         ],
 
         'show' => [
-            'title' => 'Beatmapdiscussie',
+            'title' => ':title gemapt door :mapper',
         ],
 
         'sort' => [
@@ -161,7 +160,7 @@ return [
         ],
 
         'status-messages' => [
-            'approved' => 'Deze beatmap werd goedgekeurd op :datum!',
+            'approved' => 'Deze beatmap werd goedgekeurd op :date!',
             'graveyard' => "Deze beatmap is niet meer bijgewerkt sinds :date en is waarschijnlijk opgegeven door de maker...",
             'loved' => 'Deze map was bij de geliefde categorie toegevoegd op: datum!',
             'ranked' => 'Deze beatmap werd ranked op :date!',
@@ -217,7 +216,7 @@ return [
         'not_enough_hype' => "Er is niet genoeg hype.",
         'remove_from_loved' => 'Verwijderen uit Loved',
         'remove_from_loved_prompt' => 'Reden voor het verwijderen uit Loved:',
-        'required_text' => 'Nimonaties: :current/:required',
+        'required_text' => 'Nominaties: :current/:required',
         'reset_message_deleted' => 'verwijderd',
         'title' => 'Nominatiestatus',
         'unresolved_issues' => 'Er zijn nog steeds onopgeloste problemen die eerst moeten worden aangepakt.',
@@ -309,7 +308,7 @@ return [
         'leaderboard' => 'Heeft Ranglijst',
         'loved' => 'Loved',
         'mine' => 'Mijn Mappen',
-        'pending' => 'Pending & WIP',
+        'pending' => 'Pending',
         'wip' => 'WIP',
         'qualified' => 'Gekwalificeerd',
         'ranked' => 'Ranked',

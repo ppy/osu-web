@@ -86,7 +86,7 @@ return [
 
     'spotlight' => [
         'end_date' => 'Data de Término',
-        'map_count' => 'Contagem de Mapas',
+        'map_count' => 'Contagem de mapas',
         'participants' => 'Participantes',
         'start_date' => 'Data de Início',
     ],

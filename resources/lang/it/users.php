@@ -204,12 +204,18 @@ return [
         'origin_country' => 'da :country',
         'previous_usernames' => 'conosciuto in precedenza come',
         'plays_with' => 'Gioca con :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => 'Rimuovi emblema',
+                'to_1' => 'Fissa emblema',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => 'Posizione',
             'rating' => 'Punteggio',
             'recent_history' => 'Cronologia ultimi scontri',
-            'recent_history_provisional' => 'Dati non sufficienti per visualizzare statistiche accurate. Gioca più partite!',
+            'recent_history_empty' => '',
+            'recent_history_provisional' => 'Dati insufficienti per visualizzare statistiche accurate. Gioca più partite!',
             'tier' => 'Grado',
             'title' => 'Ranked Play',
             'wins' => 'Vittorie',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Rank dei Punteggi',
             'total_hits' => 'Colpi Totali',
             'total_score' => 'Punteggio Totale',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Beatmap Abbandonate',
             'guest_beatmapset_count' => 'Beatmap Ospitate',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Beatmap Amate',
             'nominated_beatmapset_count' => 'Beatmap Classificate Nominate',
             'pending_beatmapset_count' => 'Beatmap In Attesa',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Beatmap Classificate',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 
@@ -576,10 +601,10 @@ return [
         'offline' => 'Offline',
     ],
     'relationship' => [
-        'title' => '',
-        'all' => '',
-        'mutual' => '',
-        'non_mutual' => '',
+        'title' => 'Rapporto',
+        'all' => 'Qualsiasi',
+        'mutual' => 'Reciproco',
+        'non_mutual' => 'Non reciproco',
     ],
     'store' => [
         'from_client' => 'registrati attraverso il gioco!',

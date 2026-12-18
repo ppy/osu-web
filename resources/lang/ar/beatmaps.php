@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'السماح بـ كودوسو',
-        'beatmap_information' => 'صفحة الخريطة',
         'delete' => 'حذف',
         'deleted' => 'تم الحذف بواسطة :editor:delete_time.',
         'deny_kudosu' => 'رفض كودوسو',

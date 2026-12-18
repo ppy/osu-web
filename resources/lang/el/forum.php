@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Τρέχουσα Προτεραιότητα +:count',
-                'do' => 'Προαγωγή αυτού του αιτήματος',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Αυτό είναι ένα :feature_request. Τα αιτήματα για λειτουργίες μπορούν να ψηφισθούν από τους :supporters.',
-                    'feature_request' => 'αίτημα για λειτουργία',
-                    'supporters' => 'supporters',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} καμία ψήφος|{1} :count ψήφος|[2,*] :count ψήφοι',
                     'current' => 'Σας απομένουν :votes.',
                     'not_enough' => "Δε σας απομένουν ψήφοι",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

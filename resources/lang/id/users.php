@@ -23,7 +23,7 @@ return [
         ],
 
         'votes_received' => [
-            'title_most' => 'Paling banyak mendapatkan suara dari (3 bulan terakhir)',
+            'title_most' => 'Paling banyak diberikan suara oleh (3 bulan terakhir)',
         ],
 
         'votes_made' => [
@@ -44,7 +44,7 @@ return [
         'too_many' => 'Batas pemblokiran tercapai.',
         'button' => [
             'block' => 'Blokir',
-            'unblock' => 'Buka Blokir',
+            'unblock' => 'Buka blokir',
         ],
     ],
 
@@ -72,15 +72,15 @@ return [
 
     'disabled' => [
         'title' => 'Uh-oh! Sepertinya akunmu sudah dinonaktifkan.',
-        'warning' => "Apabila kamu melanggar peraturan, akunmu akan ditempatkan pada masa tenggang selama satu bulan, di mana dalam rentang waktu ini kami tidak akan menanggapi permintaan banding apa pun. Setelah masa tenggang ini berakhir, kamu dipersilakan untuk menghubungi kami demi mengembalikan akunmu apabila dirasa perlu. Mohon diperhatikan bahwa membuat akun baru setelah akun utamamu dinonaktifkan <strong>hanya akan memperpanjang masa hukumanmu selama satu bulan</strong>, dan <strong>pelanggaranmu akan semakin berat untuk setiap akun baru yang kamu buat</strong>. Kami sangat menyarankanmu untuk tidak terus-menerus melanggar seperti ini!",
+        'warning' => "Apabila kamu melanggar peraturan, pada umumnya akan terdapat masa tenggang selama satu bulan di mana kami tidak akan menanggapi permintaan banding apa pun. Setelah masa tenggang ini berakhir, kamu dipersilakan untuk menghubungi kami demi mengembalikan akunmu apabila dirasa perlu. Mohon diperhatikan bahwa membuat akun baru setelah akun milikmu dinonaktifkan <strong>akan memperpanjang masa tenggang ini selama satu bulan</strong>, dan <strong>semakin kamu membuat banyak akun, semakin pula kamu melanggar</strong>. Kami sangat menyarankanmu untuk tidak terus-menerus berulah seperti ini!",
 
         'if_mistake' => [
-            '_' => 'Apabila kamu merasa bahwa hal ini adalah sebuah kesalahan, kamu dipersilakan untuk menghubungi kami (baik melalui :email atau tombol "?" yang ada di pojok kanan bawah halaman ini) secara langsung. Mohon diperhatikan bahwa kami selalu sepenuhnya yakin dengan tindakan kami, karena tindakan ini selalu didasarkan pada data yang konkrit. Kami berhak untuk tidak menindaklanjuti aduanmu apabila kami merasa kamu telah dengan sengaja berbohong kepada kami.',
+            '_' => 'Apabila kamu merasa bahwa hal ini adalah sebuah kesalahan, kamu dipersilakan untuk menghubungi kami (melalui :email atau tombol "?" yang ada di pojok kanan bawah halaman ini). Mohon diperhatikan bahwa kami selalu sepenuhnya yakin dengan semua tindakan kami, karena tindakan-tindakan ini selalu didasarkan pada data yang konkret. Kami berhak untuk tidak menindaklanjuti aduanmu apabila kami merasa kamu sudah dengan sengaja berbohong kepada kami.',
             'email' => 'email',
         ],
 
         'reasons' => [
-            'compromised' => 'Akunmu terindikasi sudah disusupi. Akun ini akan dinonaktifkan untuk sementara waktu hingga identitas pengguna akun ini terkonfirmasi.',
+            'compromised' => 'Akunmu terindikasi sudah disusupi. Akun ini dapat dinonaktifkan untuk sementara waktu hingga identitas pengguna akun ini terkonfirmasi.',
             'opening' => 'Terdapat beberapa alasan yang bisa menyebabkan akunmu dinonaktifkan:',
 
             'tos' => [
@@ -106,11 +106,11 @@ return [
         '_' => 'Masuk',
         'button' => 'Masuk',
         'button_posting' => 'Mencoba masuk...',
-        'email_login_disabled' => 'Entri masuk dengan email saat ini sedang dinonaktifkan. Silakan masuk dengan menggunakan nama pengguna.',
+        'email_login_disabled' => 'Entri masuk dengan email saat ini sedang dinonaktifkan. Silakan masuk dengan nama pengguna.',
         'failed' => 'Rincian masuk salah',
         'forgot' => 'Lupa kata sandi?',
         'info' => 'Silakan masuk untuk melanjutkan',
-        'invalid_captcha' => 'Upaya masuk yang gagal terlalu banyak. Silakan selesaikan captcha dan coba lagi. (Muat ulang halaman ini apabila captcha tidak terlihat)',
+        'invalid_captcha' => 'Upaya masuk yang gagal terlalu banyak. Silakan selesaikan captcha dan coba lagi. (Muat ulang halaman apabila captcha tidak terlihat)',
         'locked_ip' => 'Alamat IP kamu dikunci. Silakan tunggu beberapa menit.',
         'password' => 'Kata Sandi',
         'register' => "Belum memiliki akun osu!? Buat sekarang",
@@ -188,7 +188,7 @@ return [
     ],
     'restricted_banner' => [
         'title' => 'Akunmu sudah dibatasi!',
-        'message' => 'Selama dibatasi, kamu tidak akan bisa berinteraksi dengan pengguna lainnya, dan skor kamu hanya akan bisa dilihat oleh dirimu sendiri. Hal ini biasanya adalah hasil dari proses yang berlangsung secara otomatis dan akan diangkat dalam 24 jam. :link',
+        'message' => 'Selama dibatasi, kamu tidak akan bisa berinteraksi dengan pengguna lainnya, dan skor kamu hanya akan bisa dilihat oleh dirimu sendiri. Hal ini pada umumnya adalah dampak dari proses yang berlangsung secara otomatis dan akan diangkat dalam 24 jam. :link',
         'message_link' => 'Kunjungi halaman ini untuk informasi lebih lanjut.',
     ],
     'show' => [
@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Dari :country',
         'previous_usernames' => 'sebelumnya dikenal sebagai',
         'plays_with' => 'Bermain menggunakan :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => 'Lepas sematan lencana',
+                'to_1' => 'Sematkan lencana',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => 'Peringkat',
             'rating' => 'Rating',
             'recent_history' => 'Riwayat Pertandingan Terkini',
-            'recent_history_provisional' => 'Data tidak memadai untuk menampilkan statistik yang akurat. Cobalah untuk bermain lebih banyak!',
+            'recent_history_empty' => '',
+            'recent_history_provisional' => 'Data tidak memadai untuk statistik yang akurat. Bermainlah lebih banyak!',
             'tier' => 'Tingkatan',
             'title' => 'Permainan Kilat',
             'wins' => 'Menang',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -506,7 +517,7 @@ return [
         ],
         'page' => [
             'button' => 'sunting halaman profil',
-            'description' => '<strong>saya!</strong> adalah area pribadi pada halaman profilmu yang bisa kamu isi sesuka hati.',
+            'description' => '<strong>saya!</strong> adalah area pribadi pada halaman profilmu yang bisa kamu sesuaikan sesuka hati.',
             'edit_big' => 'Sunting saya!',
             'placeholder' => 'Ketik konten halaman di sini',
 
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Peringkat Skor',
             'total_hits' => 'Jumlah Hit',
             'total_score' => 'Jumlah Skor',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Beatmap Graveyard',
             'guest_beatmapset_count' => 'Beatmap dengan Kontribusi Tingkat Kesulitan',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Beatmap Loved',
             'nominated_beatmapset_count' => 'Beatmap Ranked yang Dinominasikan',
             'pending_beatmapset_count' => 'Beatmap Pending',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Beatmap Ranked',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 
@@ -576,10 +601,10 @@ return [
         'offline' => 'Offline',
     ],
     'relationship' => [
-        'title' => '',
-        'all' => '',
-        'mutual' => '',
-        'non_mutual' => '',
+        'title' => 'Hubungan',
+        'all' => 'Semua',
+        'mutual' => 'Mutual',
+        'non_mutual' => 'Non-mutual',
     ],
     'store' => [
         'from_client' => 'silakan mendaftarkan diri melalui klien permainan!',

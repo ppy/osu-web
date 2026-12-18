@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Ülke: :country',
         'previous_usernames' => 'nâm-ı diğer',
         'plays_with' => ':devices ile oynuyor',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => 'Rozeti kaldır',
+                'to_1' => 'Rozeti sabitle',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => 'Rütbe',
             'rating' => 'Derecelendirme',
             'recent_history' => 'Son Maç Geçmişi',
-            'recent_history_provisional' => '',
+            'recent_history_empty' => '',
+            'recent_history_provisional' => 'Tutarlı istatistikler göstermek için yeterince veri yok. Daha çok oyna!',
             'tier' => 'Seviye',
             'title' => 'Quick Play',
             'wins' => 'Galibiyetler',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -525,8 +536,8 @@ return [
             'global' => ':mode için Dünya sıralaması',
             'global_simple' => 'Küresel Sıralama',
             'highest' => ':date tarihinde en yüksek rank: :rank',
-            'kudosu_outside_top_1000' => '',
-            'kudosu_simple' => '',
+            'kudosu_outside_top_1000' => 'Sıralama yalnızca ilk 1.000\'e girdikten sonra gösterilir',
+            'kudosu_simple' => 'Kudosu Sıralaması',
         ],
         'score_processing' => [
             'title' => 'Yeni Yıldız Sıralaması / PP algoritması :link.',
@@ -543,7 +554,7 @@ return [
         ],
         'stats' => [
             'hit_accuracy' => 'Vuruş İsabeti',
-            'hits_per_play' => 'Oyun Başı Vuruşlar',
+            'hits_per_play' => 'Oyun Başı Vuruş',
             'level' => ':level Seviye',
             'level_progress' => 'Sonraki seviyeye ilerle',
             'maximum_combo' => 'Maksimum Kombo',
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Skor Dereceleri',
             'total_hits' => 'Toplam Vuruş',
             'total_score' => 'Toplam Skor',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Mezarlıktaki Beatmapler',
-            'guest_beatmapset_count' => '',
+            'guest_beatmapset_count' => 'Konuk Katılımcılı Beatmapler',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Sevilen Beatmapler',
-            'nominated_beatmapset_count' => '',
+            'nominated_beatmapset_count' => 'Aday Gösterilen Dereceli Beatmapler',
             'pending_beatmapset_count' => 'Onay Bekleyen Beatmapler',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Dereceli ve Onaylanmış Beatmapler',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 
@@ -576,10 +601,10 @@ return [
         'offline' => 'Çevrimdışı',
     ],
     'relationship' => [
-        'title' => '',
-        'all' => '',
-        'mutual' => '',
-        'non_mutual' => '',
+        'title' => 'İlişki',
+        'all' => 'Tümü',
+        'mutual' => 'Ortak',
+        'non_mutual' => 'Ortak olmayan',
     ],
     'store' => [
         'from_client' => 'lütfen bunun yerine oyun istemcisi ile kaydolun!',

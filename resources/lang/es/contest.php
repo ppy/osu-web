@@ -31,7 +31,7 @@ return [
         '_' => 'Resultados de la evaluación',
         'creator' => 'creador',
         'hosts_only' => '',
-        'provisional' => '',
+        'provisional' => 'La evaluación no se ha finalizado todavía, ¡y los puntajes pueden no ser exactos!',
         'score' => 'Puntuación',
         'score_std' => 'Puntuación estandarizada',
         'total_score' => 'puntuación total',

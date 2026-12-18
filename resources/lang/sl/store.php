@@ -6,7 +6,7 @@
 return [
     'cart' => [
         'checkout' => 'Plačilo',
-        'empty_cart' => '',
+        'empty_cart' => 'Odstrani vse predmete iz vozička',
         'info' => ':count_delimited izdelek v košarici ($:subtotal)|:count_delimited izdelkov v košarici ($:subtotal)',
         'more_goodies' => 'Želim si preveriti več dobrot, preden dokončam svoje naročilo',
         'shipping_fees' => 'stroški pošiljanja',
@@ -49,38 +49,38 @@ return [
     ],
 
     'discount' => ':percent% popust',
-    'free' => '',
+    'free' => 'zastonj!',
 
     'invoice' => [
-        'contact' => '',
-        'date' => '',
+        'contact' => 'Kontakt:',
+        'date' => 'Datum:',
         'echeck_delay' => 'Ker je bilo tvoje plačilo narejeno z eCheck-om, prosimo počakaj vsaj do 10 dodatnih dni, da se plačilo poravna preko PayPal-a!',
-        'echeck_denied' => '',
+        'echeck_denied' => 'PayPal je zavrnil eCheck plačilo',
         'hide_from_activity' => 'osu!supporter oznake v tem naročilu ne bodo prikazane v tvojih nedavnih dejavnostih.',
-        'sent_via' => '',
-        'shipping_to' => '',
-        'title' => '',
+        'sent_via' => 'Poslano prek:',
+        'shipping_to' => 'Pošiljamo v:',
+        'title' => 'Račun',
         'title_compact' => 'račun',
 
         'status' => [
             'cancelled' => [
-                'title' => '',
+                'title' => 'Vaše plačilo je bilo prekinjeno',
                 'line_1' => [
-                    '_' => "",
-                    'link_text' => '',
+                    '_' => "Če niste zaprosili za prekinitev kontaktirajte :link in navedite vašo številko naročila (#:order_number).",
+                    'link_text' => 'osu!store podpora',
                 ],
             ],
             'delivered' => [
-                'title' => '',
+                'title' => 'Vaše naročilo je dostavljeno! Upamo da ste z njim zadovoljni!',
                 'line_1' => [
-                    '_' => '',
-                    'link_text' => '',
+                    '_' => 'Za probleme z nakupom prosimo kontaktirajte :link.',
+                    'link_text' => 'osu!store podpora',
                 ],
             ],
             'prepared' => [
-                'title' => '',
-                'line_1' => '',
-                'line_2' => '',
+                'title' => 'Pripravljamo vaše naročilo!',
+                'line_1' => 'Naročilo bo odposlano v kratkem. Informacije za sledenje pošiljki se bodo pojavile tukaj ko je bo naročilo pripravljeno. To traja do 5 dni (ponavadi manj!) odvisno od števila drugih naročil.',
+                'line_2' => 'Vsa naročila so poslana iz japonske prek različnih kurirjev glede na težo in vrednost. Ta stran se bo posodobila z podrobnostmi ko bo naročilo odposlano. ',
             ],
             'processing' => [
                 'title' => 'Tvoje plačilo še ni bilo potrjeno!',
@@ -91,11 +91,11 @@ return [
                 ],
             ],
             'shipped' => [
-                'title' => '',
-                'tracking_details' => '',
+                'title' => 'Vaše naročilo je odposlano!',
+                'tracking_details' => 'Podatki za sledenje sledijo:',
                 'no_tracking_details' => [
-                    '_' => "",
-                    'link_text' => '',
+                    '_' => "Nimamo informacij za sledenje pošiljki ker je bila odposlana prek Air Mail. Pričakujete jo lahko v 1-3 tednih. Pošiljke namenjene v Evropo včasih zaustavi carina, kar ni v naši kontroli. Za dodatne informacije odgovorite na potrdilno e-pošto (ali na :link).",
+                    'link_text' => 'pošljite nam e-pošto',
                 ],
             ],
         ],
@@ -109,19 +109,19 @@ return [
         'no_orders' => 'Ni nobenih naročil.',
         'paid_on' => 'Naročeno :date',
         'resume' => 'Nadaljuj s plačilom',
-        'shipping_and_handling' => '',
+        'shipping_and_handling' => 'Odprema in dostava',
         'shopify_expired' => 'Povezava za plačilo tega naročila je potekla.',
-        'subtotal' => '',
-        'total' => '',
-        'unavailable' => '',
+        'subtotal' => 'Delna vsota',
+        'total' => 'Vsota',
+        'unavailable' => 'Za to naročilo ni dodatnih informacij.',
 
         'details' => [
-            'order_number' => '',
-            'payment_terms' => '',
-            'salesperson' => '',
-            'shipping_method' => '',
-            'shipping_terms' => '',
-            'title' => '',
+            'order_number' => 'Naročilo #',
+            'payment_terms' => 'Pogoji plačila',
+            'salesperson' => 'Prodajalec',
+            'shipping_method' => 'Način odpreme',
+            'shipping_terms' => 'Pogoji odpreme',
+            'title' => 'Podatki o naročilu',
         ],
 
         'item' => [
@@ -153,14 +153,14 @@ return [
             'paid' => 'Plačano',
             'processing' => 'Čakanje na potrditev',
             'shipped' => 'Poslano',
-            'title' => '',
+            'title' => 'Status naročila',
         ],
 
         'thanks' => [
-            'title' => '',
+            'title' => 'Hvala za naročilo!',
             'line_1' => [
-                '_' => '',
-                'link_text' => '',
+                '_' => 'Kmalu boste prejeli potrditveno e-pošto. Če imate kakšno vprašanje prosim :link!',
+                'link_text' => 'kontaktirajte nas',
             ],
         ],
     ],
@@ -175,7 +175,7 @@ return [
 
         'add_to_cart' => 'Dodaj v košarico',
         'notify' => 'Obvesti me, ko bo na voljo!',
-        'out_of_stock' => '',
+        'out_of_stock' => 'Ni na zalogi',
 
         'notification_success' => 'obveščen boš, ko bo nova zaloga. za preklic klikni :link',
         'notification_remove_text' => 'tukaj',
@@ -196,9 +196,9 @@ return [
     'username_change' => [
         'check' => 'Vnesi uporabniško ime za preverjanje razpoložljivosti! ',
         'checking' => 'Preverjanje razpoložljivosti uporabniškega imena :username...',
-        'placeholder' => '',
-        'label' => '',
-        'current' => '',
+        'placeholder' => 'Željeno uporabniško ime',
+        'label' => 'Novo uporabniško ime',
+        'current' => 'Vaše trenutno uporabniško ime je ":username".',
 
         'require_login' => [
             '_' => 'Za spreminjanje uporabniškega imena moraš biti :link!',

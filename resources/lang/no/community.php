@@ -89,9 +89,9 @@ return [
                 'description' => 'Filtrer beatmapsøk basert på spilt og uspilt, samt hvilken rangering du har oppnåd (om du har noen).',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Gul kar',
-                'description' => 'Bli anerkjent i spillet med din nye chat farge, som vises i lyse gult på brukernavnet ditt.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

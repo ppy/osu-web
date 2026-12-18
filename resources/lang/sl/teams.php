@@ -6,167 +6,167 @@
 return [
     'applications' => [
         'accept' => [
-            'ok' => '',
+            'ok' => 'Uporabnik dodan v ekipo.',
         ],
         'destroy' => [
-            'ok' => '',
+            'ok' => 'Preklicana prošnja za pridružitev.',
         ],
         'reject' => [
-            'ok' => '',
+            'ok' => 'Zavrnjena prošnja za pridružitev.',
         ],
         'store' => [
-            'ok' => '',
+            'ok' => 'Prošnja za pridružitev ekipi poslana.',
         ],
     ],
 
     'card' => [
-        'members' => '',
+        'members' => ':count_delimited član|:count_delimited člana|:count_delimited člani|:count_delimited članov',
     ],
 
     'create' => [
-        'submit' => '',
+        'submit' => 'Ustvari Ekipo',
 
         'form' => [
-            'name_help' => '',
-            'short_name_help' => '',
-            'title' => "",
+            'name_help' => 'Ime tvoje ekipe. Ime je trenutno trajno.',
+            'short_name_help' => 'Največ 4 znaki.',
+            'title' => "No, pa ustvarimo novo ekipo",
         ],
 
         'intro' => [
-            'description' => "",
-            'search_link' => '',
-            'title' => '',
+            'description' => "Igraj skupaj s prijatelji; obstoječimi ali novimi. Trenutno nisi v ekipi. Pridruži se :search_link z obiskom njihove strani ali pa ustvari sam svojo ekipo na tej strani.",
+            'search_link' => 'obstoječa ekipa',
+            'title' => 'Ekipa!',
         ],
     ],
 
     'destroy' => [
-        'ok' => '',
+        'ok' => 'Ekipa odstranjena.',
     ],
 
     'edit' => [
-        'ok' => '',
-        'title' => '',
+        'ok' => 'Nastavite so bile uspešno shranjene.',
+        'title' => 'Nastavitve Ekipe',
 
         'description' => [
-            'label' => '',
-            'title' => '',
+            'label' => 'Opis',
+            'title' => 'Opis Ekipe',
         ],
 
         'flag' => [
-            'label' => '',
-            'title' => '',
+            'label' => 'Zastava Ekipe',
+            'title' => 'Nastavi Zastavo Ekipe',
         ],
 
         'header' => [
-            'label' => '',
-            'title' => '',
+            'label' => 'Naslovna Slika',
+            'title' => 'Nastavi Naslovno Sliko',
         ],
 
         'settings' => [
-            'application_help' => '',
-            'default_ruleset_help' => '',
-            'flag_help' => '',
-            'header_help' => '',
-            'title' => '',
+            'application_help' => 'Ali dovoliš, da se ljudje prijavijo na ekipo',
+            'default_ruleset_help' => 'Igralni način, ki je privzeto izbran ob obisku strani ekipe',
+            'flag_help' => 'Največja velikost :width×:height',
+            'header_help' => 'Največja velikost :width×:height',
+            'title' => 'Nastavitve Ekipe',
 
             'application_state' => [
-                'state_0' => '',
-                'state_1' => '',
+                'state_0' => 'Zaprto',
+                'state_1' => 'Odprto',
             ],
         ],
     ],
 
     'header_links' => [
-        'edit' => '',
-        'leaderboard' => '',
-        'show' => '',
+        'edit' => 'nastavitve',
+        'leaderboard' => 'lestvica',
+        'show' => 'informacije',
 
         'members' => [
-            'index' => '',
+            'index' => 'upravljaj s člani',
         ],
     ],
 
     'leaderboard' => [
-        'global_rank' => '',
+        'global_rank' => 'Svetovni Položaj',
     ],
 
     'members' => [
         'destroy' => [
-            'success' => '',
+            'success' => 'Član ekipe odstranjen',
         ],
 
         'index' => [
-            'title' => '',
+            'title' => 'Upravljaj s Člani',
 
             'applications' => [
-                'accept_confirm' => '',
-                'created_at' => '',
-                'empty' => '',
-                'empty_slots' => '',
-                'empty_slots_overflow' => '',
-                'reject_confirm' => '',
-                'title' => '',
+                'accept_confirm' => 'Ali želiš dodati uporabnika :user na ekipo?',
+                'created_at' => 'Zahtevano Na',
+                'empty' => 'Trenutno ni prošenj.',
+                'empty_slots' => 'Prosta mesta',
+                'empty_slots_overflow' => 'še :count_delimited uporabnik|še :count_delimited uporabnika|še :count_delimited uporabniki|še :count_delimited uporabnikov',
+                'reject_confirm' => 'Ali želiš zavrniti prošnjo za pridružitev uporabnika :user?',
+                'title' => 'Prošnje za pridružitev',
             ],
 
             'table' => [
-                'joined_at' => '',
-                'remove' => '',
-                'remove_confirm' => '',
-                'set_leader' => '',
-                'set_leader_confirm' => '',
-                'status' => '',
-                'title' => '',
+                'joined_at' => 'Datum pridružitve',
+                'remove' => 'Odstrani',
+                'remove_confirm' => 'Odstrani uporabnika :user iz ekipe?',
+                'set_leader' => 'Prenesi vodstvo ekipe',
+                'set_leader_confirm' => 'Ali želiš prenesti vodstvo ekipe uporabniku :user?',
+                'status' => 'Status',
+                'title' => 'Trenutni Člani',
             ],
 
             'status' => [
-                'status_0' => '',
-                'status_1' => '',
+                'status_0' => 'Neaktiven',
+                'status_1' => 'Aktiven',
             ],
         ],
 
         'set_leader' => [
-            'success' => '',
+            'success' => 'Uporabnik :user je sedaj vodja ekipe.',
         ],
     ],
 
     'part' => [
-        'ok' => '',
+        'ok' => 'Zapustil si ekipo ;_;',
     ],
 
     'show' => [
         'bar' => [
-            'chat' => '',
-            'destroy' => '',
-            'join' => '',
-            'join_cancel' => '',
-            'part' => '',
+            'chat' => 'Klepet Ekipe',
+            'destroy' => 'Razpusti Ekipo',
+            'join' => 'Prosi za Pridružitev',
+            'join_cancel' => 'Prekliči Pridružitev',
+            'part' => 'Zapusti ekipo',
         ],
 
         'info' => [
-            'created' => '',
+            'created' => 'Ustvarjena',
         ],
 
         'members' => [
-            'members' => '',
-            'owner' => '',
+            'members' => 'Člani Ekipe',
+            'owner' => 'Vodja Ekipe',
         ],
 
         'sections' => [
-            'about' => '',
-            'info' => '',
-            'members' => '',
+            'about' => 'O nas!',
+            'info' => 'Informacije',
+            'members' => 'Člani',
         ],
 
         'statistics' => [
-            'empty_slots' => '',
-            'first_places' => '',
-            'leader' => '',
-            'rank' => '',
-            'ranked_beatmapsets' => '',
+            'empty_slots' => ':count_delimited mesto na voljo|:count_delimited mesti na voljo|:count_delimited mesta na voljo|:count_delimited mest na voljo',
+            'first_places' => 'Prva mesta',
+            'leader' => 'Vodja Ekipe',
+            'rank' => 'Položaj',
+            'ranked_beatmapsets' => 'Uvrščene mape',
         ],
     ],
 
     'store' => [
-        'ok' => '',
+        'ok' => 'Ekipa je bila ustvarjena.',
     ],
 ];

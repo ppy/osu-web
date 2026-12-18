@@ -36,7 +36,7 @@ return [
         'score' => [
             'stats' => [
                 'accuracy' => 'Tarkkuus',
-                'combo' => 'Iskuputki',
+                'combo' => 'Kombo',
                 'score' => 'Pisteet',
             ],
         ],
@@ -59,7 +59,7 @@ return [
         'scoring-type' => [
             'score' => 'Korkeimmat Pisteet',
             'accuracy' => 'Korkein tarkkuus',
-            'combo' => 'Korkein iskuputki',
+            'combo' => 'Korkein Kombo',
             'scorev2' => 'Pisteytys V2',
         ],
     ],

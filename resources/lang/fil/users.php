@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Nanggaling sa :country',
         'previous_usernames' => 'dating kilala bilang',
         'plays_with' => 'Naglalaro gamit ang :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
                 'to_0' => '',
                 'to_1' => '',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => '',
             'rating' => '',
             'recent_history' => '',
+            'recent_history_empty' => '',
             'recent_history_provisional' => '',
             'tier' => '',
             'title' => '',
             'wins' => '',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Uri ng Iskor',
             'total_hits' => 'Kabuuang Tama',
             'total_score' => 'Kabuuang Puntos',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Mga Abandunadong Beatmap',
             'guest_beatmapset_count' => '',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Mga Loved na Beatmap',
             'nominated_beatmapset_count' => '',
             'pending_beatmapset_count' => 'Mga Nakabinbing mga Beatmap',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Mga Na-rank na Beatmap',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 

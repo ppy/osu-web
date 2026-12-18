@@ -6,7 +6,7 @@
 return [
     'beatmapsets' => [
         'covers' => [
-            'regenerate' => '',
+            'regenerate' => 'Hasilkan ulang',
             'regenerating' => '',
             'remove' => '',
             'removing' => '',

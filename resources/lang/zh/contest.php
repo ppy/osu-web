@@ -30,8 +30,8 @@ return [
     'judge_results' => [
         '_' => '打分结果',
         'creator' => '谱师',
-        'hosts_only' => '',
-        'provisional' => '',
+        'hosts_only' => '目前只有竞赛的主办者和管理员可以查看结果。',
+        'provisional' => '评分尚未完成，分数可能并不准确！',
         'score' => '分数',
         'score_std' => '标准分数',
         'total_score' => '总分',
@@ -39,7 +39,7 @@ return [
     ],
 
     'voting' => [
-        'host_link' => '',
+        'host_link' => '你是此竞赛的主办者。请在这里查看现阶段结果！',
         'judge_link' => '你是此竞赛的评委。请在这里打分！',
         'judged_notice' => '此竞赛使用了打分系统。评委正在打分。',
         'login_required' => '请登录后再投票.',

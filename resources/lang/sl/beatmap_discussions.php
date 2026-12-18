@@ -4,7 +4,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 return [
-    'hidden_replies' => '',
+    'hidden_replies' => ':count_delimited odgovor je skrit.|:count_delimited odgovora sta skrita.|:count_delimited odgovorov je skritih.',
 
     'authorizations' => [
         'update' => [
@@ -19,13 +19,13 @@ return [
     ],
 
     'formatting' => [
-        'blockquote' => '',
-        'bold' => '',
-        'code_block' => '',
-        'code_inline' => '',
-        'image' => '',
-        'italic' => '',
-        'link' => '',
+        'blockquote' => 'Citat',
+        'bold' => 'Krepko',
+        'code_block' => 'Odlomek kode',
+        'code_inline' => 'Znotrajvrstična koda',
+        'image' => 'Slika',
+        'italic' => 'Ležeče',
+        'link' => 'Povezava',
     ],
 
     'index' => [
@@ -38,7 +38,7 @@ return [
             'deleted' => 'Vključi izbrisane razprave',
             'mode' => 'Igralni način beatmape',
             'only_unresolved' => 'Prikaži le nerešene razprave',
-            'show_review_embeds' => '',
+            'show_review_embeds' => 'Pokaži objave ocen',
             'types' => 'Vrste sporočil',
             'username' => 'Uporabniško ime',
 
@@ -48,7 +48,7 @@ return [
                 'disqualified' => 'Diskvalificirano',
                 'never_qualified' => 'Nikoli kvalificirano',
                 'qualified' => 'Kvalificirano',
-                'ranked' => 'Ranked',
+                'ranked' => 'Uvrščeno',
             ],
 
             'user' => [
@@ -79,10 +79,10 @@ return [
     ],
 
     'refresh' => [
-        'checking' => '',
-        'has_updates' => '',
-        'no_updates' => '',
-        'updating' => '',
+        'checking' => 'Preverjanje za posodobitve ...',
+        'has_updates' => 'Razprava ima novosti, kliknite za osvežitev.',
+        'no_updates' => 'Ni posodobitev.',
+        'updating' => 'Posodabljanje ...',
     ],
 
     'reply' => [
@@ -123,6 +123,6 @@ return [
     'user_filter' => [
         'everyone' => 'Vsi',
         'label' => 'Filtriraj po uporabnikih',
-        'multiple' => '',
+        'multiple' => ':count_delimited izbran uporabnik|:count_delimited izbrana uporabnika|:count_delimited izbranih uporabnikov',
     ],
 ];

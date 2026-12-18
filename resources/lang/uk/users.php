@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Проживає в :country',
         'previous_usernames' => 'раніше був відомий як',
         'plays_with' => 'Грає з :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
                 'to_0' => '',
                 'to_1' => '',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => 'Ранг',
             'rating' => 'Рейтинг',
             'recent_history' => 'Остання історія матчів',
+            'recent_history_empty' => '',
             'recent_history_provisional' => 'Недостатньо даних для відображення точної статистики. Грайте більше ігор!',
             'tier' => 'Рівень',
             'title' => 'Швидка гра',
             'wins' => 'Перемоги',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Рейтинг по очках',
             'total_hits' => 'Всього попадань',
             'total_score' => 'Всього очок',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Покинуті мапи',
             'guest_beatmapset_count' => 'Мапи з гостьовими складностями',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Улюблені мапи',
             'nominated_beatmapset_count' => '',
             'pending_beatmapset_count' => 'Мапи на розгляді',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Рейтингові й схвалені мапи',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 

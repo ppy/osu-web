@@ -89,9 +89,9 @@ return [
                 'description' => 'Beatmap aramalarınızı oynanmış, oynanmamış ya da (eğer varsa) elde edilmiş dereceye göre filtreleme.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Sarı Dost',
-                'description' => 'Oyun içinde yeni parlak sarı kullanıcı adı renginizle farkınız gözüksün.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

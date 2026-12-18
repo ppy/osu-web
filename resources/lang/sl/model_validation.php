@@ -132,16 +132,16 @@ return [
     ],
 
     'team' => [
-        'invalid_characters' => '',
-        'used' => '',
-        'word_not_allowed' => '',
+        'invalid_characters' => 'Ta :attribute vsebuje neveljavne znake.',
+        'used' => 'Ta izbira :attribute je že uporabljana.',
+        'word_not_allowed' => 'Ta izbira :attribute ni dovoljena.',
 
         'attributes' => [
-            'default_ruleset_id' => '',
-            'is_open' => '',
-            'name' => '',
-            'short_name' => '',
-            'url' => '',
+            'default_ruleset_id' => 'Privzet pravilnik',
+            'is_open' => 'Prijava na ekipo',
+            'name' => 'Ime',
+            'short_name' => 'Kratko ime',
+            'url' => 'URL',
         ],
     ],
 
@@ -188,9 +188,9 @@ return [
     ],
 
     'user_report' => [
-        'no_ranked_beatmapset' => 'Rankiranih beatmap ni možno prijaviti ',
+        'no_ranked_beatmapset' => 'Uvrščenih map ni možno prijaviti ',
         'not_in_channel' => 'Nisi v tem kanalu.',
-        'in_team' => '',
+        'in_team' => 'Si del ekipe',
         'reason_not_valid' => ':reason ni veljaven tip prijave.',
         'self' => "Ne moreš prijaviti samega sebe!",
     ],

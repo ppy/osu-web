@@ -5,7 +5,7 @@
 
 return [
     'show' => [
-        'non_preserved' => '',
+        'non_preserved' => 'Deze score is gemarkeerd voor verwijdering en zal binnenkort verdwijnen.',
         'title' => ':username op :title [:version]',
 
         'beatmap' => [
@@ -14,7 +14,7 @@ return [
 
         'player' => [
             'by' => 'Gespeeld door',
-            'played_on' => '',
+            'played_on' => 'Gespeeld op',
             'submitted_on' => 'Ingediend op',
             'watched' => '',
             'watched_count' => '',

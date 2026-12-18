@@ -204,12 +204,18 @@ return [
         'origin_country' => ':country에 거주',
         'previous_usernames' => '이전 아이디',
         'plays_with' => '플레이 장비: :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
                 'to_0' => '',
                 'to_1' => '',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -492,10 +498,15 @@ return [
             'rank' => '랭크',
             'rating' => '평점',
             'recent_history' => '최근 대전 기록',
+            'recent_history_empty' => '',
             'recent_history_provisional' => '',
             'tier' => '티어',
             'title' => '빠른 대전',
             'wins' => '승',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -556,13 +567,27 @@ return [
             'score_ranks' => '점수 순위',
             'total_hits' => '총 히트 횟수',
             'total_score' => '총 점수',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => '묻힌 비트맵',
             'guest_beatmapset_count' => '',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Loved 비트맵',
             'nominated_beatmapset_count' => '',
             'pending_beatmapset_count' => '대기 중인 비트맵',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => '랭크된 비트맵',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 

@@ -205,12 +205,18 @@ return [
         'origin_country' => 'Từ :country',
         'previous_usernames' => 'từng được biết đến là',
         'plays_with' => 'Chơi bằng :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
                 'to_0' => '',
                 'to_1' => '',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -492,10 +498,15 @@ return [
             'rank' => 'Hạng',
             'rating' => 'Đánh giá',
             'recent_history' => 'Lịch sử đấu mới nhất',
+            'recent_history_empty' => '',
             'recent_history_provisional' => '',
             'tier' => 'Cấp',
             'title' => 'Chơi nhanh',
             'wins' => 'Thắng',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -556,13 +567,27 @@ return [
             'score_ranks' => 'Thứ hạng điểm',
             'total_hits' => 'Tổng Lần Bấm',
             'total_score' => 'Tổng Điểm',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Các beatmap bị đắp mộ',
             'guest_beatmapset_count' => '',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Số beatmap Yêu thích',
             'nominated_beatmapset_count' => '',
             'pending_beatmapset_count' => 'Beatmap Đang Chờ',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Số beatmap được xếp hạng',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 

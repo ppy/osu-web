@@ -14,10 +14,10 @@ return [
 
         'player' => [
             'by' => 'เล่นโดย',
-            'played_on' => '',
+            'played_on' => 'เล่นบน',
             'submitted_on' => 'เล่นเมื่อ',
-            'watched' => '',
-            'watched_count' => '',
+            'watched' => 'ดูไป',
+            'watched_count' => ':count_delimited ครั้ง|:count_delimited ครั้ง',
 
             'rank' => [
                 'country' => 'อันดับประเทศ',

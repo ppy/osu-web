@@ -196,7 +196,7 @@ return [
     'popup_user' => [
         'links' => [
             'account-edit' => 'Instellingen',
-            'create_team' => '',
+            'create_team' => 'Creëer Team',
             'follows' => 'Volglijsten',
             'friends' => 'Vrienden',
             'legacy_score_only_toggle' => 'Lazermodus',

@@ -19,13 +19,13 @@ return [
     ],
 
     'formatting' => [
-        'blockquote' => '',
-        'bold' => '',
-        'code_block' => '',
-        'code_inline' => '',
-        'image' => '',
-        'italic' => '',
-        'link' => '',
+        'blockquote' => '引用',
+        'bold' => '太字',
+        'code_block' => 'コードブロック',
+        'code_inline' => 'インラインコード',
+        'image' => '画像',
+        'italic' => '斜体',
+        'link' => 'リンク',
     ],
 
     'index' => [

@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Jelenlegi prioritás: +:count',
-                'do' => 'Kérés promotálása',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Ez egy :feature_request. A funkciókérések felszavazhatóak :supporters által.',
-                    'feature_request' => 'funkciókérés',
-                    'supporters' => 'támogatók',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} nincs szavazat|{1} :count szavazat|[2,*] :count szavazat',
                     'current' => 'Neked :votes darab szavazatod maradt.',
                     'not_enough' => "Nincs több szavazatod",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

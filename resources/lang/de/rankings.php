@@ -67,7 +67,7 @@ return [
         'daily_challenge' => 'Tägliche Herausforderung',
         'global' => 'Global',
         'kudosu' => 'Kudosu',
-        'matchmaking' => 'Ranked Play',
+        'matchmaking' => 'Ranglistenspiel',
         'playlists' => 'Playlists',
         'team' => 'Teams',
         'top_plays' => 'Top-Spiele',

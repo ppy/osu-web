@@ -205,12 +205,18 @@ return [
         'origin_country' => 'มาจาก :country',
         'previous_usernames' => 'เคยมีชื่อว่า',
         'plays_with' => 'เล่นด้วย :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
                 'to_0' => '',
                 'to_1' => '',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -492,10 +498,15 @@ return [
             'rank' => '',
             'rating' => '',
             'recent_history' => '',
+            'recent_history_empty' => '',
             'recent_history_provisional' => '',
             'tier' => '',
             'title' => 'ควิกเพลย์',
             'wins' => '',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -556,13 +567,27 @@ return [
             'score_ranks' => 'อันดับคะแนน',
             'total_hits' => 'ฮิตทั้งหมด',
             'total_score' => 'คะแนนรวมทั้งหมด',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'สุสานบีทแมพ',
             'guest_beatmapset_count' => '',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'บีทแมพเลิฟด์',
             'nominated_beatmapset_count' => '',
             'pending_beatmapset_count' => 'บีทเเมพที่กำลังทำ',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'บีทแมพที่จัดอันดับแล้ว',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 

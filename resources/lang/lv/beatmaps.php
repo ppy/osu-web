@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'atļaut kudosu',
-        'beatmap_information' => 'Ritma-mapes Lapa',
         'delete' => 'dzēst',
         'deleted' => 'Izdzēsa: :editor :delete_time.',
         'deny_kudosu' => 'neatļaut kudosu',

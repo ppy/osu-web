@@ -91,9 +91,9 @@ return [
                 'description' => 'قم بتصفية بحث الخرائط كـ ملعوبة و غير ملعوبة وكذلك الترتيب المعطى (اذا وجدت).',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'الصديق الأصفر',
-                'description' => 'كُن معروفاََ باِسمك المشع الاَصفر في دردشة اللعبة.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

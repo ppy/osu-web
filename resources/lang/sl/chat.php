@@ -5,7 +5,7 @@
 
 return [
     'loading_users' => 'nalaganje igralcev...',
-    'searching_users' => '',
+    'searching_users' => 'iskanje uporabnikov ...',
     'talking_in' => 'tipkaš v :channel',
     'talking_with' => 'pogovor z :name',
     'title_compact' => 'klepet',
@@ -19,8 +19,8 @@ return [
     'channels' => [
         'confirm_part' => 'Ali želiš skriti ta kanal? Kljub temu boš še vedno dobil sporočila iz tega kanala.',
         'create' => 'ustvari obvestilo',
-        'join' => '',
-        'none' => '',
+        'join' => 'pridruži se kanalu',
+        'none' => 'ni kanalov',
 
         'list' => [
             'title' => [
@@ -28,7 +28,7 @@ return [
                 'GROUP' => 'Skupine',
                 'PM' => 'Neposredna sporočila',
                 'PUBLIC' => 'Kanali',
-                'TEAM' => '',
+                'TEAM' => 'Ekipa',
             ],
         ],
     ],
@@ -52,8 +52,8 @@ return [
     ],
 
     'not_joined' => [
-        'message' => '',
-        'join' => '',
+        'message' => 'Pridružite se kanalu za ogled sporočil.',
+        'join' => 'Pridružite se kanalu',
     ],
 
     'input' => [
@@ -65,6 +65,6 @@ return [
     ],
 
     'join_channels' => [
-        'loading' => '',
+        'loading' => 'Nalaganje seznama kanalov',
     ],
 ];

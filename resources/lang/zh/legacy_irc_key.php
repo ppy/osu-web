@@ -5,7 +5,7 @@
 
 return [
     'confirm_new' => '创建新的 IRC 密码？',
-    'new' => '新的旧版本 IRC 密码',
+    'new' => '旧版本 IRC 的新密码',
     'none' => 'IRC 密码未设置。',
 
     'form' => [

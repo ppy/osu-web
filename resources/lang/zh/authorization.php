@@ -8,14 +8,14 @@ return [
     'require_login' => '请先登录以继续。',
     'require_verification' => '请验证以继续。',
     'restricted' => "账户受限，无法进行该操作。",
-    'silenced' => "账户被禁言，无法进行该操作。",
+    'silenced' => "账户禁言中，无法进行该操作。",
     'unauthorized' => '拒绝访问。',
 
     'beatmap_discussion' => [
         'destroy' => [
             'is_hype' => '无法撤销推荐。',
             'has_reply' => '无法删除有回复的讨论。',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => '无法删除导致谱面下架或重置提名的讨论。',
         ],
         'nominate' => [
             'exhausted' => '你今天的提名次数已达上限，请明天再试。',
@@ -44,14 +44,14 @@ return [
             'not_owner' => '你只能删除你自己的帖子。',
             'resolved' => '你不能删除已解决的讨论帖。',
             'system_generated' => '无法删除自动生成的帖子。',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => '无法删除导致谱面下架或重置提名的帖子。',
         ],
 
         'edit' => [
             'not_owner' => '只有作者可以编辑。',
             'resolved' => '你不能编辑已解决讨论里的帖子。',
             'system_generated' => '无法编辑自动生成的帖子。',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => '无法编辑导致谱面下架或重置提名的帖子。',
         ],
     ],
 

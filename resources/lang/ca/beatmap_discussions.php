@@ -19,13 +19,13 @@ return [
     ],
 
     'formatting' => [
-        'blockquote' => '',
-        'bold' => '',
-        'code_block' => '',
-        'code_inline' => '',
-        'image' => '',
-        'italic' => '',
-        'link' => '',
+        'blockquote' => 'Cita',
+        'bold' => 'Negreta',
+        'code_block' => 'Bloc de codi',
+        'code_inline' => 'Codi en línia',
+        'image' => 'Imatge',
+        'italic' => 'Cursiva',
+        'link' => 'Enllaç',
     ],
 
     'index' => [

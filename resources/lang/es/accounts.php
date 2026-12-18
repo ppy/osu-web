@@ -129,7 +129,7 @@ return [
             '_' => 'tipo de descarga de mapa predeterminado',
             'all' => 'con vídeo si está disponible',
             'direct' => 'abrir en osu!direct',
-            'lazer' => '',
+            'lazer' => 'abrir en osu!',
             'no_video' => 'sin vídeo',
         ],
     ],

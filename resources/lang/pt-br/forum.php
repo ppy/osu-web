@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Prioridade Atual: +:count',
-                'do' => 'Promover este pedido',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Esse é um :feature_request. Pedidos de recursos podem ser votados por :supporters.',
-                    'feature_request' => 'pedido de recurso',
-                    'supporters' => 'supporters',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} sem votos|{1} :count voto|[2,*] :count votos',
                     'current' => 'Você tem :votes restantes.',
                     'not_enough' => "Você não tem mais votos restantes",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

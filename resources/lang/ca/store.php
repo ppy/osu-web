@@ -113,7 +113,7 @@ return [
         'shopify_expired' => 'L\'enllaç de pagament per aquesta comanda ha expirat.',
         'subtotal' => 'Subtotal',
         'total' => 'Total',
-        'unavailable' => '',
+        'unavailable' => 'No hi ha informació addicional disponible per a aquesta comanda.',
 
         'details' => [
             'order_number' => 'Comanda núm. 4',

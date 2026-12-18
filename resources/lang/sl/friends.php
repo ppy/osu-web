@@ -4,7 +4,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 return [
-    'blocked' => '',
+    'blocked' => 'Ta uporabnik vas je blokiral.',
     'title_compact' => 'prijatelji',
     'too_many' => 'Meja prijateljev je dosežena',
 

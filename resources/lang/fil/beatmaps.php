@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'payagan ang kudosu',
-        'beatmap_information' => 'Pahina ng Beatmap',
         'delete' => 'tanggalin',
         'deleted' => 'Tinanggal ni :editor :delete_time.',
         'deny_kudosu' => 'itanggi ang kudosu',

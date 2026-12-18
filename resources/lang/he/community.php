@@ -89,9 +89,9 @@ return [
                 'description' => 'סנן חיפושי מפות על ידי מפות ששוחקו או לא שוחקו והאם השגת בהן דירוג (אם בכלל).',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'חבר צהוב',
-                'description' => 'תהיה מזוהה בתוך המשחק עם צבע משתמש צהוב נוצץ וחדש.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

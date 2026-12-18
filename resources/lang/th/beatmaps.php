@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'อนุญาตการให้ kudosu',
-        'beatmap_information' => 'หน้าบีทแมพ',
         'delete' => 'ลบ',
         'deleted' => 'ถูกลบโดย :editor เมื่อเวลา :delete_time',
         'deny_kudosu' => 'ปฏิเสธการให้ kudosu',
@@ -224,7 +223,7 @@ return [
 
         'rank_estimate' => [
             '_' => 'แมพนี้จะถูก ranked  ใน :date ถ้าไม่พบเจอปัญหาเพิ่มเติม แมพนี้อยู่ที่ #:position ใน :queue',
-            'unresolved_problems' => 'ขณะนี้แผนที่นี้ถูกบล็อกไม่ให้ออกจากส่วนที่ผ่านการรับรองจนกว่า :problems จะได้รับการแก้ไข',
+            'unresolved_problems' => 'ขณะนี้แมพนี้ถูกบล็อกไม่ให้ออกจากส่วนที่ผ่านการรับรองจนกว่า :problems จะได้รับการแก้ไข',
             'problems' => 'ปัญหาเหล่านี้',
             'on' => 'เมื่อ :date',
             'queue' => 'คิวการจัดอันดับ',

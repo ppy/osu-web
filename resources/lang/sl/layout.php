@@ -28,7 +28,7 @@ return [
         'beatmapsets' => [
             'show' => 'info',
             'discussions' => 'razprava',
-            'versions' => '',
+            'versions' => 'Zgodovina verzij',
         ],
 
         'changelog' => [
@@ -53,7 +53,7 @@ return [
         'users' => [
             'modding' => 'modding',
             'playlists' => 'seznam pesmi',
-            'ranked-play' => '',
+            'ranked-play' => 'tekmovalno igranje',
             'realtime' => 'večigralski način',
             'show' => 'info',
         ],
@@ -115,7 +115,7 @@ return [
             'copyright' => 'Avtorske pravice (DMCA)',
             'jp_sctl' => '',
             'privacy' => 'Zasebnost',
-            'rules' => '',
+            'rules' => 'Pravila',
             'server_status' => 'Stanje Strežnika',
             'source_code' => 'Izvorna Koda',
             'terms' => 'Pogoji',
@@ -196,16 +196,16 @@ return [
     'popup_user' => [
         'links' => [
             'account-edit' => 'Nastavitve',
-            'create_team' => '',
+            'create_team' => 'Ustvari ekipo',
             'follows' => 'Opazovani seznami',
             'friends' => 'Prijatelji',
-            'legacy_score_only_toggle' => '',
-            'legacy_score_only_toggle_tooltip' => '',
+            'legacy_score_only_toggle' => 'Način Lazer',
+            'legacy_score_only_toggle_tooltip' => 'Način Lazer prikaže rezultate dosežene v Lazerju z novim algoritmom ocenjevanja',
             'logout' => 'Odjavi se',
             'profile' => 'Moj profil',
-            'scoring_mode_toggle' => '',
-            'scoring_mode_toggle_tooltip' => '',
-            'team' => '',
+            'scoring_mode_toggle' => 'Klasično ocenjevanje',
+            'scoring_mode_toggle_tooltip' => 'Prilagodi vrednosti rezultatov da so bližje klasičnemu neomejenemu ocenjevanju',
+            'team' => 'Moja ekipa',
         ],
     ],
 

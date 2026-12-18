@@ -89,9 +89,9 @@ return [
                 'description' => 'Filter je zoekopdrachten naar beatmaps op (on)gespeelde beatmaps, of op behaalde ranks.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Gele Gabber',
-                'description' => 'Word herkenbaar in de in-game chat met je nieuwe felgele gebruikersnaam.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Z :country',
         'previous_usernames' => 'dříve znám jako',
         'plays_with' => 'Hraje s :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => 'Odepnout odznak',
+                'to_1' => 'Připnout odznak',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => 'Umístění',
             'rating' => 'Hodnocení',
             'recent_history' => 'Historie posledních zápasů',
+            'recent_history_empty' => '',
             'recent_history_provisional' => 'Nedostatek dat pro zobrazení přesných statistik. Zahraj si více her!',
             'tier' => 'Úroveň',
             'title' => 'Hodnocená hra',
             'wins' => 'Výhry',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Umístění podle skóre',
             'total_hits' => 'Celkově zásahů',
             'total_score' => 'Celkové skóre',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Pohřbené beatmapy',
             'guest_beatmapset_count' => 'Beatmapy s účastí jako host',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Beatmapy oblíbené komunitou',
             'nominated_beatmapset_count' => 'Nominované hodnocené beatmapy',
             'pending_beatmapset_count' => 'Čekající beatmapy',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Hodnocené beatmapy',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 
@@ -576,10 +601,10 @@ return [
         'offline' => 'Offline',
     ],
     'relationship' => [
-        'title' => '',
-        'all' => '',
-        'mutual' => '',
-        'non_mutual' => '',
+        'title' => 'Vztah',
+        'all' => 'Všichni',
+        'mutual' => 'Vzájemní přátelé',
+        'non_mutual' => 'Jednostranní přátelé',
     ],
     'store' => [
         'from_client' => 'prosím, zaregistruj se přes herního klienta!',

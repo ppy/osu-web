@@ -53,7 +53,7 @@ return [
         'users' => [
             'modding' => 'Modding',
             'playlists' => 'Playlists',
-            'ranked-play' => 'Ranked Play',
+            'ranked-play' => 'Ranglistenspiel',
             'realtime' => 'Mehrspieler',
             'show' => 'Info',
         ],

@@ -5,7 +5,7 @@
 
 return [
     'show' => [
-        'non_preserved' => '',
+        'non_preserved' => 'Ta rezultat je označen za izbris in bo kmalu izginil.',
         'title' => ':username na :title [:version]',
 
         'beatmap' => [
@@ -14,10 +14,10 @@ return [
 
         'player' => [
             'by' => 'Igral',
-            'played_on' => '',
+            'played_on' => 'Igrano na',
             'submitted_on' => 'Objavljeno',
-            'watched' => '',
-            'watched_count' => '',
+            'watched' => 'Gledano',
+            'watched_count' => ':count_delimited krat|:count_delimited krat|:count_delimited krat|:count_delimited krat|',
 
             'rank' => [
                 'country' => 'Državna uvrstitev',
@@ -28,8 +28,8 @@ return [
 
     'status' => [
         'non_best' => 'Samo osebni rekordi se nagrajujejo s pp',
-        'no_pp' => '',
+        'no_pp' => 'pp ni podeljen za ta rezultat',
         'processing' => 'Ta rezultat se še preračunava in bo prikazan kmalu ',
-        'no_rank' => '',
+        'no_rank' => 'Ta rezultat nima položaja, saj je neuvrščen ali označen za izbris',
     ],
 ];

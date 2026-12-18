@@ -292,18 +292,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Поточний пріоритет: +:count',
-                'do' => 'Просунути даний запит',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Це :feature_request. За ідею можна проголосувати тільки :supporters.',
-                    'feature_request' => 'запропонована ідея',
-                    'supporters' => 'osu!supporter',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} немає голосів|{1} :count_delimited голос|[2,4] :count_delimited голоси|[5,*] :count_delimited голосів',
                     'current' => 'У вас залишилося :votes голосів.',
                     'not_enough' => "У вас більше немає голосів",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

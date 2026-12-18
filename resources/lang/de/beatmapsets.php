@@ -42,7 +42,7 @@ return [
             'video' => 'mit Video herunterladen',
             'no_video' => 'ohne Video herunterladen',
             'direct' => 'in osu!direct öffnen',
-            'lazer' => '',
+            'lazer' => 'in osu! öffnen',
         ],
     ],
 
@@ -100,7 +100,7 @@ return [
             'download' => [
                 '_' => 'Herunterladen',
                 'direct' => '',
-                'lazer' => '',
+                'lazer' => 'In osu! öffnen',
                 'no-video' => 'ohne Video',
                 'video' => 'mit Video',
             ],

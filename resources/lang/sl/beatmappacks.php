@@ -12,14 +12,14 @@ return [
 
         'blurb' => [
             'important' => 'PREBERITE TO, PREDEN PRENESETE',
-            'install_instruction' => 'Namestitev: Ko je paket prenesen, ekstrahiraj vsebino paketa v osu! Songs mapo in osu! bo storil vse ostalo potrebno.',
+            'install_instruction' => 'Namestitev: Ko je bil paket naložen, odpakiraj vsebino paketa v mapo, izberi osz datoteke in jih povleci in spusti v že odprt osu! primerek.',
         ],
     ],
 
     'show' => [
-        'created_by' => '',
+        'created_by' => 'od :author',
         'download' => 'Prenesite',
-        'no_diff_reduction_badge' => '',
+        'no_diff_reduction_badge' => 'Izziv',
         'item' => [
             'cleared' => 'opravljeno',
             'not_cleared' => 'neopravljeno',
@@ -33,7 +33,7 @@ return [
     'mode' => [
         'artist' => 'Glasbenik/Album',
         'chart' => 'Pod žarometi',
-        'featured' => 'Predstavljeni ustvarjalec',
+        'featured' => 'Izpostavljeni izvajalci',
         'loved' => 'Project Loved',
         'standard' => 'Standardni',
         'theme' => 'Tema',

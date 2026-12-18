@@ -19,13 +19,13 @@ return [
     ],
 
     'formatting' => [
-        'blockquote' => '',
-        'bold' => '',
-        'code_block' => '',
-        'code_inline' => '',
-        'image' => '',
-        'italic' => '',
-        'link' => '',
+        'blockquote' => 'Citace',
+        'bold' => 'Tučně',
+        'code_block' => 'Blok kódu',
+        'code_inline' => 'Kód v textu',
+        'image' => 'Obrázek',
+        'italic' => 'Kurzíva',
+        'link' => 'Odkaz',
     ],
 
     'index' => [

@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Dabartinis prioritetas: +:count',
-                'do' => 'Aukštinti šį prašymą',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Čia yra :feature_request. Už funkcijų prašymus gali balsuoti :supporters.',
-                    'feature_request' => 'funkcijų prašymas',
-                    'supporters' => 'rėmėjai',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} nėra balsų|{1} :count_delimited balsas|[2,*] :count_delimited balsų',
                     'current' => 'Tau liko :votes balsų.',
                     'not_enough' => "Nebeturi balsų",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

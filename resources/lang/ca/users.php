@@ -204,12 +204,18 @@ return [
         'origin_country' => 'De :country',
         'previous_usernames' => 'conegut anteriorment com',
         'plays_with' => 'Juga amb :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => 'Desancorar insígnia',
+                'to_1' => 'Ancorar insígnia',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -488,13 +494,18 @@ return [
         'matchmaking' => [
             'losses' => 'Perdudes',
             'plays' => 'Partides totals',
-            'rank' => '',
-            'rating' => '',
-            'recent_history' => '',
-            'recent_history_provisional' => '',
-            'tier' => '',
+            'rank' => 'Classificació',
+            'rating' => 'Valoració',
+            'recent_history' => 'Historial de l\'última partida',
+            'recent_history_empty' => '',
+            'recent_history_provisional' => 'No hi ha suficient informació per mostrar estadístiques precises. Juga més partides!',
+            'tier' => 'Nivell',
             'title' => 'Partides ràpides',
             'wins' => 'Victòries',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -525,8 +536,8 @@ return [
             'global' => 'Classifació global per :mode',
             'global_simple' => 'Classificació global',
             'highest' => 'Classificació més alta: :rank el :date',
-            'kudosu_outside_top_1000' => '',
-            'kudosu_simple' => '',
+            'kudosu_outside_top_1000' => 'La classificació només es mostra després d\'entrar al top 1000',
+            'kudosu_simple' => 'Classificació de Kudosu',
         ],
         'score_processing' => [
             'title' => 'Una puntuació / algoritme PP que està :link.',
@@ -535,7 +546,7 @@ return [
         ],
         'season_stats' => [
             'division_top_percentage' => ':value millors',
-            'label' => '',
+            'label' => 'Destacats',
             'total_score' => 'Puntuació total',
         ],
         'solo' => [
@@ -553,15 +564,29 @@ return [
             'ranked_score' => 'Puntuació classificada',
             'replays_watched_by_others' => 'Repeticions vistes per altres',
             'score_ranks' => 'Classificació de les puntuacions',
-            'total_hits' => 'Encerts totals',
+            'total_hits' => 'Cops totals',
             'total_score' => 'Puntuació total',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Mapes abandonats',
-            'guest_beatmapset_count' => '',
+            'guest_beatmapset_count' => 'Mapes amb participació de convidats',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Mapes estimats',
-            'nominated_beatmapset_count' => '',
+            'nominated_beatmapset_count' => 'Betmaps classificats nominats',
             'pending_beatmapset_count' => 'Mapes pendents',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Mapes Classificats',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 
@@ -576,10 +601,10 @@ return [
         'offline' => 'Desconnectat',
     ],
     'relationship' => [
-        'title' => '',
-        'all' => '',
-        'mutual' => '',
-        'non_mutual' => '',
+        'title' => 'Relació',
+        'all' => 'Totes',
+        'mutual' => 'Mutu',
+        'non_mutual' => 'No mutu',
     ],
     'store' => [
         'from_client' => 'si us plau, registreu-vos a través del client del joc!',

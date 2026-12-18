@@ -137,7 +137,7 @@ return [
         'word_not_allowed' => ':attribute seçimine izin verilmiyor.',
 
         'attributes' => [
-            'default_ruleset_id' => 'Varsayılan kural seti',
+            'default_ruleset_id' => 'Varsayılan oyun modu',
             'is_open' => 'Takım başvurusu',
             'name' => 'İsim',
             'short_name' => 'Kısa isim',

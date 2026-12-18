@@ -204,12 +204,18 @@ return [
         'origin_country' => 'No :country',
         'previous_usernames' => 'agrāk pazīstams kā',
         'plays_with' => 'Spēlē ar :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
                 'to_0' => '',
                 'to_1' => '',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => 'Rangs',
             'rating' => 'Reitings',
             'recent_history' => 'Pēdējo maču vēsture',
+            'recent_history_empty' => '',
             'recent_history_provisional' => '',
             'tier' => 'Līga',
             'title' => 'Rangota spēle',
             'wins' => 'Uzvaras',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Punktu Reitingi',
             'total_hits' => 'Totālie sitieni',
             'total_score' => 'Totālais Punktu Skaits',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Pamestās Bītkartes',
             'guest_beatmapset_count' => '',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Iemīlētās Bītkartes',
             'nominated_beatmapset_count' => '',
             'pending_beatmapset_count' => 'Gaidošās Bītkartes',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Rangotās Bītkartes',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 

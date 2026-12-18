@@ -20,6 +20,6 @@ return [
         'normal' => 'Нормальный',
         'large' => 'Большой',
     ],
-    'spoilerbox' => 'Спойлер',
+    'spoilerbox' => 'Контейнер',
     'strikethrough' => 'Зачёркнутый',
 ];

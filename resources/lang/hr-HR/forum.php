@@ -291,11 +291,10 @@ return [
 
             'feature_vote' => [
                 'current' => '',
-                'do' => '',
+                'do_generic' => '',
 
-                'info' => [
+                'info_generic' => [
                     '_' => '',
-                    'feature_request' => '',
                     'supporters' => '',
                 ],
 
@@ -303,6 +302,20 @@ return [
                     'count' => '',
                     'current' => '',
                     'not_enough' => "",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

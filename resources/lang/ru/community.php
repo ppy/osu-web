@@ -89,9 +89,9 @@ return [
                 'description' => 'Фильтрация карт в поиске по статусу прохождения или достигнутому рангу.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Золотой ник',
-                'description' => 'Будьте узнаваемым в игре с ярко-жёлтым цветом ника.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

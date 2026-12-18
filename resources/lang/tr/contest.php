@@ -30,8 +30,8 @@ return [
     'judge_results' => [
         '_' => 'Sonuçlar değerlendiriliyor',
         'creator' => 'yapımcı',
-        'hosts_only' => '',
-        'provisional' => '',
+        'hosts_only' => 'Şu anda sonuçları yalnızca müsabaka düzenleyicileri ve yöneticileri görebilir.',
+        'provisional' => 'Değerlendirme henüz tamamlanmadı, ve skorlar doğru olmayabilir!',
         'score' => 'Skor',
         'score_std' => 'Standardize puan',
         'total_score' => 'toplam skor',
@@ -39,7 +39,7 @@ return [
     ],
 
     'voting' => [
-        'host_link' => '',
+        'host_link' => 'Bu müsabakanın düzenleyicilerinden birisin. Ön sonuçları buradan görüntüleyebilirsin!',
         'judge_link' => 'Bu yarışmanın jürisi sensin. Yapımları değerlendir!',
         'judged_notice' => 'Bu yarışma yargı sistemini kullanıyor, yargılar şu anda girişleri işliyor.',
         'login_required' => 'Oylamak için lütfen giriş yapınız.',
@@ -62,7 +62,7 @@ return [
 
         'requirement' => [
             'playlist_beatmapsets' => [
-                'incomplete_play' => 'Oylama yapabilmek için belirli playlistlerdeki bütün haritaları oynamanız gerekmektedir',
+                'incomplete_play' => 'Oylama yapabilmek için belirli playlistlerdeki bütün beatmapleri oynamanız gerekmektedir',
             ],
         ],
     ],

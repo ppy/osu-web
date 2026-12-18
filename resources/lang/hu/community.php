@@ -89,9 +89,9 @@ return [
                 'description' => 'Beatmap-ek szűrése játszott, nem játszott, illetve elért rang alapján.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Sárga Kiemelés',
-                'description' => 'Légy észrevehető játékon belül az új fényes sárga felhasználóneveddel.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

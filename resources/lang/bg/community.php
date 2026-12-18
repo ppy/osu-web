@@ -89,9 +89,9 @@ return [
                 'description' => 'Подреди бийтмап търсенията по изиграни/неизиграни или постигнат ранг.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Златен колега',
-                'description' => 'Отличи се в играта със своето златножълто потребителско име.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

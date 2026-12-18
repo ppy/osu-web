@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Maasta :country',
         'previous_usernames' => 'tunnettiin aiemmin nimellä',
         'plays_with' => 'Pelityyli: :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => 'Irrota merkki',
+                'to_1' => 'Kiinnitä merkki',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => 'Sijoitus',
             'rating' => 'Luokitus',
             'recent_history' => 'Viimeisin Otteluhistoria',
+            'recent_history_empty' => '',
             'recent_history_provisional' => '',
             'tier' => 'Taso',
             'title' => 'Kilpailullinen',
             'wins' => 'Voitot',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -546,7 +557,7 @@ return [
             'hits_per_play' => 'Osumia pelausta kohden',
             'level' => 'Taso :level',
             'level_progress' => 'edistyminen seuraavalle tasolle',
-            'maximum_combo' => 'Suurin iskuputki',
+            'maximum_combo' => 'Suurin Kombo',
             'medals' => 'Mitalit',
             'play_count' => 'Pelikertoja',
             'play_time' => 'Peliaikaa yhteensä',
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Luokitukset',
             'total_hits' => 'Osumia yhteensä',
             'total_score' => 'Pisteitä yhteensä',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Haudatut rytmikartat',
             'guest_beatmapset_count' => 'Vierasyhteisön Rytmikartat',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Rakastetut rytmikartat',
             'nominated_beatmapset_count' => 'Ehdollepannut Rankatut Rytmikartat',
             'pending_beatmapset_count' => 'Vireillä olevat rytmikartat',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Rankatut rytmikartat',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 
@@ -576,10 +601,10 @@ return [
         'offline' => 'Ei paikalla',
     ],
     'relationship' => [
-        'title' => '',
-        'all' => '',
-        'mutual' => '',
-        'non_mutual' => '',
+        'title' => 'Suhde',
+        'all' => 'Kaikki',
+        'mutual' => 'Molemminpuolinen',
+        'non_mutual' => 'Yksipuolinen',
     ],
     'store' => [
         'from_client' => 'rekisteröidy pelin kautta!',

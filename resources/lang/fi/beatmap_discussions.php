@@ -19,13 +19,13 @@ return [
     ],
 
     'formatting' => [
-        'blockquote' => '',
-        'bold' => '',
-        'code_block' => '',
-        'code_inline' => '',
-        'image' => '',
-        'italic' => '',
-        'link' => '',
+        'blockquote' => 'Lainaus',
+        'bold' => 'Lihavointi',
+        'code_block' => 'Koodilohko',
+        'code_inline' => 'Rivinsisäinen koodi',
+        'image' => 'Kuva',
+        'italic' => 'Kursivointi',
+        'link' => 'Linkki',
     ],
 
     'index' => [

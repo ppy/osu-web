@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'accorder le kudosu',
-        'beatmap_information' => 'Page de la beatmap',
         'delete' => 'supprimer',
         'deleted' => 'Supprimé par :editor :delete_time.',
         'deny_kudosu' => 'refuser le kudosu',

@@ -16,10 +16,10 @@ return [
         'invalid' => 'Nepričakovana napaka v verifikacijski kodi.',
         'is_privileged' => 'Prosimo kontaktiraj skrbnika na visoki ravni za povrnitev računa.',
         'missing_key' => 'Obvezno.',
-        'too_many_requests' => '',
+        'too_many_requests' => 'Dosegli ste maksimalno število prošenj za ponastavitev gesla. Kontaktirajte ekipo za podporo da obnovite račun.',
         'too_many_tries' => 'Preveč neuspelih poskusov.',
         'user_not_found' => 'Željeni uporabnik ne obstaja.',
-        'wait_resend' => '',
+        'wait_resend' => 'Počakajte trenutek',
         'wrong_key' => 'Napačna koda.',
     ],
 
@@ -39,7 +39,7 @@ return [
         'username' => 'Vnesi e-poštni naslov ali uporabniško ime',
 
         'reason' => [
-            'inactive_different_country' => "",
+            'inactive_different_country' => "Vaš račun ni bil že dolgo v uporabi. Za varnost računa posodobite vaše geslo. ",
         ],
         'support' => [
             '_' => 'Potrebuješ nadaljno pomoč? Kontaktiraj nas preko našega :button.',

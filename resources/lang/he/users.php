@@ -204,12 +204,18 @@ return [
         'origin_country' => 'מ- :country',
         'previous_usernames' => 'לשעבר ידוע בתור',
         'plays_with' => 'משחק עם :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
                 'to_0' => '',
                 'to_1' => '',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -493,10 +499,15 @@ return [
             'rank' => '',
             'rating' => '',
             'recent_history' => '',
+            'recent_history_empty' => '',
             'recent_history_provisional' => '',
             'tier' => '',
             'title' => '',
             'wins' => '',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -557,13 +568,27 @@ return [
             'score_ranks' => 'דירוגי תוצאות',
             'total_hits' => 'סך כל הפגיעות',
             'total_score' => 'סך כל התוצאות',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'מפות נטושות',
             'guest_beatmapset_count' => '',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'מפות אוהבות',
             'nominated_beatmapset_count' => '',
             'pending_beatmapset_count' => '',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => '',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 

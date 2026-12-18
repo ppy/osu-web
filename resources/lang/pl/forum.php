@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Priorytet: +:count',
-                'do' => 'Nagłośnij tę prośbę',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Ten wątek jest :feature_request - mogą na nie głosować wyłącznie :supporters.',
-                    'feature_request' => 'prośbą o nową funkcjonalność',
-                    'supporters' => 'donatorzy osu!',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} 0 głosów|{1} :count_delimited głos|[2,4] :count_delimited głosy|{5,*} :count_delimited głosów',
                     'current' => 'Pozostało ci :votes.',
                     'not_enough' => "Nie posiadasz żadnych głosów",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

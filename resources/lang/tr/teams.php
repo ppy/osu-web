@@ -66,7 +66,7 @@ return [
             'application_help' => 'İnsanların takıma başvuru yapmasına izin verilsin mi
 
 ',
-            'default_ruleset_help' => 'Takım sayfası ziyaret edildiğinde varsayılan olarak seçilecek kural seti',
+            'default_ruleset_help' => 'Takım sayfası ziyaret edildiğinde varsayılan olarak seçilecek oyun modu',
             'flag_help' => 'Maksimum boyut :width×:height',
             'header_help' => 'Maksimum boyut :width×:height',
             'title' => 'Takım Ayarları',

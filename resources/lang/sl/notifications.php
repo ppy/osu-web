@@ -20,7 +20,7 @@ return [
         'channel' => 'klepet',
         'forum_topic' => 'forum',
         'news_post' => 'novice',
-        'team' => '',
+        'team' => 'ekipa',
         'user' => 'profil',
     ],
 
@@ -31,7 +31,7 @@ return [
         'channel' => 'klepet',
         'forum_topic' => 'forum',
         'news_post' => 'novice',
-        'team' => '',
+        'team' => 'ekipa',
         'user' => 'profil',
     ],
 
@@ -59,9 +59,9 @@ return [
                 'beatmapset_discussion_unlock_compact' => 'Razprava je bila odklenjena',
 
                 'review_count' => [
-                    'praises' => '',
-                    'problems' => '',
-                    'suggestions' => '',
+                    'praises' => ':count_delimited pohvala|:count_delimited pohvali|:count_delimited pohvale|:count_delimited pohval',
+                    'problems' => ':count_delimited problem|:count_delimited problema|:count_delimited problemi|:count_delimited problemov',
+                    'suggestions' => ':count_delimited predlog|:count_delimited predloga|:count_delimited predlogi|:count_delimited predlogov',
                 ],
             ],
 
@@ -77,16 +77,16 @@ return [
                 '_' => 'Spremenjeno stanje beatmape',
                 'beatmapset_disqualify' => '":title" je bil diskvalificiran',
                 'beatmapset_disqualify_compact' => 'Beatmapa je bila diskvalificirana',
-                'beatmapset_love' => '":title" je napredoval v loved',
-                'beatmapset_love_compact' => 'Beatmapa je napredovala v loved',
+                'beatmapset_love' => '":title" je napredoval v ljubljene',
+                'beatmapset_love_compact' => 'Mapa je napredovala v ljubljene',
                 'beatmapset_nominate' => '":title" je bil nominiran',
                 'beatmapset_nominate_compact' => 'Beatmapa je bila nominirana',
                 'beatmapset_qualify' => '":title" je pridobil dovolj nominacij in se je uvrstil na čakajoči seznam za rankiranje',
                 'beatmapset_qualify_compact' => 'Beatmapa se je uvrstila v čakajoči seznam za rankiranje',
-                'beatmapset_rank' => '":title" je bil rankiran',
-                'beatmapset_rank_compact' => 'Beatmapa je bila rankirana',
-                'beatmapset_remove_from_loved' => '":title" je bil odstranjen iz Loved',
-                'beatmapset_remove_from_loved_compact' => 'Beatmapa je bila odstranjena iz Loved',
+                'beatmapset_rank' => '":title" je bil uvrščen',
+                'beatmapset_rank_compact' => 'Mapa je bila uvrščena',
+                'beatmapset_remove_from_loved' => '":title" je bil odstranjen iz Ljubljenih',
+                'beatmapset_remove_from_loved_compact' => 'Mapa je bila odstranjena iz Ljubljenih',
                 'beatmapset_reset_nominations' => 'Nominacija za ":title" se je ponastavila',
                 'beatmapset_reset_nominations_compact' => 'Nominacija se je ponastavila',
             ],
@@ -125,22 +125,22 @@ return [
             ],
 
             'channel_mention' => [
-                '_' => '',
+                '_' => 'Omemba v klepetu',
 
                 'public' => [
-                    'channel_mention' => '',
-                    'channel_mention_compact' => '',
-                    'channel_mention_group' => '',
+                    'channel_mention' => ':username vas je omenil v :name ":title"',
+                    'channel_mention_compact' => ':username ":title"',
+                    'channel_mention_group' => 'omenjen v :name',
                 ],
             ],
 
             'channel_team' => [
-                '_' => '',
+                '_' => 'Novo sporočilo v ekipi',
 
                 'team' => [
-                    'channel_team' => '',
-                    'channel_team_compact' => '',
-                    'channel_team_group' => '',
+                    'channel_team' => ':username pravi ":title"',
+                    'channel_team_compact' => ':username pravi ":title"',
+                    'channel_team_group' => ':username pravi ":title"',
                 ],
             ],
         ],
@@ -171,10 +171,10 @@ return [
             ],
 
             'news_post' => [
-                '_' => '',
+                '_' => 'Novice (:series)',
 
-                'news_post_new' => '',
-                'news_post_new_compact' => '',
+                'news_post_new' => ':title',
+                'news_post_new_compact' => ':title',
             ],
         ],
 
@@ -190,17 +190,17 @@ return [
 
         'team' => [
             'team_application' => [
-                '_' => '',
+                '_' => 'Prošnja za pridružitev ekipi',
 
-                'team_application_accept' => "",
-                'team_application_accept_compact' => "",
+                'team_application_accept' => "Zdaj ste član ekipe :title",
+                'team_application_accept_compact' => "Zdaj ste član ekipe :title",
 
-                'team_application_group' => '',
+                'team_application_group' => 'Obvestila o prošnjah za pridružitev ekipi',
 
-                'team_application_reject' => '',
-                'team_application_reject_compact' => '',
-                'team_application_store' => '',
-                'team_application_store_compact' => '',
+                'team_application_reject' => 'Vaša prošnja za pridružitev ekipi :title je bila zavrnjena',
+                'team_application_reject_compact' => 'Vaša prošnja za pridružitev ekipi :title je bila zavrnjena',
+                'team_application_store' => ':title se želi pridružiti vaši ekipi',
+                'team_application_store_compact' => ':title se želi pridružiti vaši ekipi',
             ],
         ],
 
@@ -230,7 +230,7 @@ return [
     ],
 
     'mail' => [
-        'news' => '',
+        'news' => 'Novice',
 
         'beatmapset' => [
             'beatmap_owner_change' => [
@@ -249,11 +249,11 @@ return [
 
             'beatmapset_state' => [
                 'beatmapset_disqualify' => '":title" je bil diskvalificiran',
-                'beatmapset_love' => '":title" je napredoval v loved',
+                'beatmapset_love' => '":title" je napredoval v ljubljene',
                 'beatmapset_nominate' => '":title" je bil nominiran',
                 'beatmapset_qualify' => '":title" je pridobil dovolj nominacij in se je uvrstil na čakajoči seznam za rankiranje',
-                'beatmapset_rank' => '":title" je bil rankiran',
-                'beatmapset_remove_from_loved' => '":title" je bil odstranjen iz Loved',
+                'beatmapset_rank' => '":title" je bil uvrščen',
+                'beatmapset_remove_from_loved' => '":title" je bil odstranjen iz Ljubljenih',
                 'beatmapset_reset_nominations' => 'Nominacija za ":title" se je ponastavila',
             ],
 
@@ -264,17 +264,17 @@ return [
 
         'channel' => [
             'announcement' => [
-                'channel_announcement' => '',
+                'channel_announcement' => 'Novo obvestilo v ":name"',
             ],
             'channel' => [
-                'channel_message' => '',
+                'channel_message' => 'Prejeli ste novo sporočilo od :username',
             ],
             'channel_mention' => [
-                'channel_mention' => '',
+                'channel_mention' => ':username vas je omenil v :name ":title"',
             ],
 
             'channel_team' => [
-                'channel_team' => '',
+                'channel_team' => 'V ekipi ":name" je novo sporočilo',
             ],
         ],
 
@@ -298,9 +298,9 @@ return [
 
         'team' => [
             'team_application' => [
-                'team_application_accept' => "",
-                'team_application_reject' => '',
-                'team_application_store' => '',
+                'team_application_accept' => "Zdaj ste član ekipe :title",
+                'team_application_reject' => 'Vaša prošnja za pridružitev ekipi :title je bila zavrnjena',
+                'team_application_store' => ':title se želi pridružiti vaši ekipi',
             ],
         ],
 

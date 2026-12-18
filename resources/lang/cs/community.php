@@ -89,9 +89,9 @@ return [
                 'description' => 'Filtruj vyhledávání beatmap podle odehraných a neodehraných map, nebo podle obdržené známky.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Žlutý chlapík',
-                'description' => 'Buďte odlišní ve hrě se světle žlutým jménem v chatu.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

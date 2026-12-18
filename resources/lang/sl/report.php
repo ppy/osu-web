@@ -25,8 +25,8 @@ return [
     ],
 
     'message' => [
-        'button' => '',
-        'title' => '',
+        'button' => 'Prijavi sporočilo',
+        'title' => 'Prijavi sporočilo od :username?',
     ],
 
     'scores' => [
@@ -35,8 +35,8 @@ return [
     ],
 
     'team' => [
-        'button' => '',
-        'title' => '',
+        'button' => 'Prijavi ekipo',
+        'title' => 'Prijavi ekipo od :username?',
     ],
 
     'user' => [

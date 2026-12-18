@@ -10,13 +10,13 @@ return [
     ],
 
     'daily_challenge' => [
-        'beatmap' => '',
-        'theme' => '',
-        'top_10p' => '',
-        'top_50p' => '',
+        'beatmap' => 'Težavnost',
+        'theme' => 'Tema',
+        'top_10p' => 'Rezultat najboljših 10% ',
+        'top_50p' => 'Rezultat najboljših 50%r',
         'unavailable' => [
-            'future' => '',
-            'past' => '',
+            'future' => 'Za izbran datum še ni izziva dneva!',
+            'past' => 'Za izbran datum ni izziva dneva!',
         ],
     ],
 
@@ -29,58 +29,58 @@ return [
     ],
 
     'kudosu' => [
-        'total' => '',
-        'available' => '',
-        'used' => '',
+        'total' => 'Doseženi',
+        'available' => 'Na voljo',
+        'used' => 'Zapravljeni',
     ],
 
     'matchmaking' => [
-        'plays' => '',
-        'points' => '',
-        'provisional' => '',
-        'rating' => '',
-        'wins' => '',
+        'plays' => 'Igranj',
+        'points' => 'Točke',
+        'provisional' => 'Ocena je okvirna zaradi premajhnega števila nedavnih iger',
+        'rating' => 'Ocena',
+        'wins' => 'Zmage',
     ],
 
     'multiplayer' => [
-        'room_name' => '',
+        'room_name' => 'Ime sobe',
     ],
 
     'performance' => [
-        'insufficient_history' => '',
+        'insufficient_history' => 'Uporabnik ima manj kot 30 dni zgodovine tekmovalnega igranja.',
     ],
 
     'top_plays' => [
-        'empty' => '',
-        'last_updated' => '',
+        'empty' => 'Podatki se računajo ...',
+        'last_updated' => 'Nazadnje posodobljeno',
     ],
 
     'playlists' => [
-        'charts' => '',
-        'featured' => '',
-        'season_room' => '',
-        'seasons' => '',
+        'charts' => 'pod žarometi (staro)',
+        'featured' => 'Izpostavljeno',
+        'season_room' => 'sezonska soba',
+        'seasons' => 'sezone',
     ],
 
     'type' => [
         'country' => 'država',
-        'daily_challenge' => '',
-        'global' => '',
-        'kudosu' => '',
-        'matchmaking' => '',
-        'playlists' => '',
-        'team' => '',
-        'top_plays' => '',
+        'daily_challenge' => 'izziv dneva',
+        'global' => 'svet',
+        'kudosu' => 'kudosu',
+        'matchmaking' => 'tekmovalno igranje',
+        'playlists' => 'seznami predvajanja',
+        'team' => 'ekipa',
+        'top_plays' => 'najboljše igre',
     ],
 
     'seasons' => [
         'empty' => 'V tej sezoni še ni nobenih sob.',
         'ongoing' => 'Trenutna sezona je še v teku (več seznamov bo dodanih kmalu).',
         'room_count' => 'Število seznamov',
-        'summary' => '',
+        'summary' => 'Poglej povzetek sezone',
         'url' => 'Prikaži več informacij o tej sezoni.',
         'validation' => [
-            'not_enough_factors' => '',
+            'not_enough_factors' => 'ni dovolj podatkov o rezultatih za izračun',
         ],
     ],
 
@@ -95,12 +95,12 @@ return [
         'accuracy' => 'Natančnost',
         'active_users' => 'Aktivni igralci',
         'country' => 'Država',
-        'division' => '',
-        'members' => '',
+        'division' => 'Divizija',
+        'members' => 'Člani',
         'play_count' => 'Število igranj',
         'performance' => 'Uspešnost',
         'total_score' => 'Skupaj točk',
-        'ranked_score' => 'Število rangiranih točk',
+        'ranked_score' => 'Število tekmovalnih točk',
         'average_score' => 'Povpr. rezultat',
         'average_performance' => 'Povp. usp.',
         'ss' => '',

@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'העדיפות הנוכחית: +:count',
-                'do' => 'קדם בקשה זו',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'זו היא :feature_request. בקשות תכונה יכולות להיבחר על-ידי :supporters.',
-                    'feature_request' => 'בקשת תכונה',
-                    'supporters' => 'תומכים',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} אין הצבעות|{1} :count_delimited הצבעה|[2,*] :count_delimited הצבעות',
                     'current' => 'יש לך :votes נותרות.',
                     'not_enough' => "אין לך הצבעות נוספות",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

@@ -89,9 +89,9 @@ return [
                 'description' => 'Filtre buscas de beatmaps por beatmaps jogados ou não jogados e ranques alcançados (se tiver).',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Camarada Amarelo',
-                'description' => 'Seja reconhecido dentro do jogo com a sua nova cor de nome de usuário amarela.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

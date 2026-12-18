@@ -42,7 +42,7 @@ return [
             'video' => 'stáhnout s videem',
             'no_video' => 'stáhnout bez videa',
             'direct' => 'otevřít v osu!direct',
-            'lazer' => '',
+            'lazer' => 'otevřít v osu!',
         ],
     ],
 
@@ -100,7 +100,7 @@ return [
             'download' => [
                 '_' => 'Stáhnout',
                 'direct' => '',
-                'lazer' => '',
+                'lazer' => 'Otevřít v osu!',
                 'no-video' => 'bez Videa',
                 'video' => 's Videem',
             ],

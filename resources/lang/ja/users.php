@@ -37,7 +37,7 @@ return [
         'blocked_count' => 'ブロックしたユーザー(:count)',
         'hide_profile' => 'プロフィールを隠す',
         'hide_comment' => '隠す',
-        'forum_post_text' => 'この投稿を隠す。',
+        'forum_post_text' => 'この投稿は非表示になっています。',
         'not_blocked' => 'このユーザーはブロックされていません。',
         'show_profile' => 'プロフィールを表示',
         'show_comment' => '表示',
@@ -207,12 +207,18 @@ CAPTCHA認証を成功させてから再試行してください。
         'origin_country' => '所在国 :country',
         'previous_usernames' => '以前の名前',
         'plays_with' => '使用デバイス :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => 'バッジのピン留めを解除',
+                'to_1' => 'バッジをピン留め',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -494,10 +500,15 @@ CAPTCHA認証を成功させてから再試行してください。
             'rank' => 'ランク',
             'rating' => 'レーティング',
             'recent_history' => '最新の対戦履歴',
-            'recent_history_provisional' => '',
+            'recent_history_empty' => '',
+            'recent_history_provisional' => '正確な統計情報を表示するのに十分なデータがありません。さらにプレイしてください！',
             'tier' => 'ティア',
             'title' => 'ランクマッチ',
             'wins' => '勝利数',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -528,7 +539,7 @@ CAPTCHA認証を成功させてから再試行してください。
             'global' => ':modeの世界ランク',
             'global_simple' => '世界ランキング',
             'highest' => '最高ランク: :rank (:dateに取得)',
-            'kudosu_outside_top_1000' => '',
+            'kudosu_outside_top_1000' => 'ランクは上位1,000位以内に入った後にのみ表示されます',
             'kudosu_simple' => 'Kudosuランキング',
         ],
         'score_processing' => [
@@ -558,13 +569,27 @@ CAPTCHA認証を成功させてから再試行してください。
             'score_ranks' => 'スコアランク',
             'total_hits' => '合計ヒット数',
             'total_score' => '合計スコア',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Graveyardのビートマップ',
             'guest_beatmapset_count' => 'ゲスト難易度のビートマップ',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Lovedされたビートマップ',
             'nominated_beatmapset_count' => 'ノミネートしたRankedビートマップ',
             'pending_beatmapset_count' => 'Pendingのビートマップ',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Rankedされたビートマップ',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 
@@ -579,10 +604,10 @@ CAPTCHA認証を成功させてから再試行してください。
         'offline' => 'オフライン',
     ],
     'relationship' => [
-        'title' => '',
-        'all' => '',
-        'mutual' => '',
-        'non_mutual' => '',
+        'title' => '関係',
+        'all' => '全て',
+        'mutual' => '相互フレンド',
+        'non_mutual' => '片方向フレンド',
     ],
     'store' => [
         'from_client' => '代わりにゲームクライアントから登録してください！',

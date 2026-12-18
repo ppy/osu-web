@@ -89,9 +89,9 @@ return [
                 'description' => '비트맵을 플레이한 맵, 플레이하지 않은 맵, 점수가 등록된 맵을 기준으로 필터링하여 검색할 수 있습니다.',
             ],
 
-            'yellow_fellow' => [
-                'title' => '노란색 이름 태그',
-                'description' => '게임 내 아이디가 노란색으로 표시되어 서포터임을 주목받을 수 있습니다.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

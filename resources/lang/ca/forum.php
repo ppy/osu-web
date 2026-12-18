@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Prioritat actual: +:count',
-                'do' => 'Promou aquesta sol·licitud',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Això és una :feature_request. Els :supporters poden votar les sol·licituds de funcions.',
-                    'feature_request' => 'sol·licitud de funcionalitats',
-                    'supporters' => 'osu!supporters',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} sense vots|{1} :count_delimited vot|[2,*] :count_delimited vots',
                     'current' => 'Tens :votes restants.',
                     'not_enough' => "No tens més vots",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

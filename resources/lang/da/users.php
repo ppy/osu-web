@@ -204,12 +204,18 @@ return [
         'origin_country' => 'Fra :country',
         'previous_usernames' => 'tidligere kendt som',
         'plays_with' => 'Spiller med :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
                 'to_0' => '',
                 'to_1' => '',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => '',
             'rating' => '',
             'recent_history' => '',
+            'recent_history_empty' => '',
             'recent_history_provisional' => '',
             'tier' => '',
             'title' => 'Hurtigt Spil',
             'wins' => '',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Score Ranks',
             'total_hits' => 'Totale Hits',
             'total_score' => 'Total Score',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Beatmaps på Kirkegården',
             'guest_beatmapset_count' => '',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Elskede Beatmaps',
             'nominated_beatmapset_count' => '',
             'pending_beatmapset_count' => 'Afventende Beatmaps',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Ranked & Godkendte Beatmaps',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 

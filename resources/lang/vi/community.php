@@ -89,9 +89,9 @@ return [
                 'description' => 'Tìm kiếm beatmap được lọc theo đã chơi, chưa chơi và rank đạt được (nếu có).',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Anh Bạn Màu Vàng',
-                'description' => 'Được nhận diện trong game bằng màu vàng sáng trên tên tài khoản của bạn trong chat.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

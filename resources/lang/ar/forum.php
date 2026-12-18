@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'الأفضلية الحالية: +:count',
-                'do' => 'روج لهذا المنشور',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'هذا :feature_request. هذه الطلبات يمكن ان يوافق عليها بواسطة :supporters.',
-                    'feature_request' => 'طلبات الميزات',
-                    'supporters' => 'الداعمون',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} لا اصوات|{1}:count_delimited صوت|[2,*] :count_delimited اصوات',
                     'current' => 'لديك :votes متبقية.',
                     'not_enough' => "ليس لديك أي اصوات متبقية",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'leisti kudosu',
-        'beatmap_information' => 'Beatmap\'o Puslapis',
         'delete' => 'ištrinti',
         'deleted' => 'Ištrinė :editor :delete_time.',
         'deny_kudosu' => 'atmesti kudosu',

@@ -129,7 +129,7 @@ return [
             '_' => 'domyślny sposób pobierania beatmap',
             'all' => 'z wideo, jeżeli jest ono dostępne',
             'direct' => 'otwórz w osu!direct',
-            'lazer' => '',
+            'lazer' => 'otwórz w osu!',
             'no_video' => 'bez wideo',
         ],
     ],

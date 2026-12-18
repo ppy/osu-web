@@ -15,7 +15,7 @@ return [
 
     'action_type' => [
         '_' => 'hepsi',
-        'beatmapset' => 'haritalar',
+        'beatmapset' => 'beatmapler',
         'build' => 'sürümler',
         'channel' => 'sohbet',
         'forum_topic' => 'forum',
@@ -26,7 +26,7 @@ return [
 
     'filters' => [
         '_' => 'hepsi',
-        'beatmapset' => 'haritalar',
+        'beatmapset' => 'beatmapler',
         'build' => 'sürümler',
         'channel' => 'sohbet',
         'forum_topic' => 'forum',
@@ -37,7 +37,7 @@ return [
 
     'item' => [
         'beatmapset' => [
-            '_' => 'Harita',
+            '_' => 'Beatmap',
 
             'beatmap_owner_change' => [
                 '_' => 'Konuk zorluk',

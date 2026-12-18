@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'אפשר kudosu',
-        'beatmap_information' => 'דף מפות',
         'delete' => 'מחק',
         'deleted' => 'נמחק על ידי :editor :delete_time.',
         'deny_kudosu' => 'דחה kudosu',

@@ -129,7 +129,7 @@ return [
             '_' => 'téléchargement des beatmaps par défaut',
             'all' => 'avec vidéo si disponible',
             'direct' => 'ouvrir dans osu!direct',
-            'lazer' => '',
+            'lazer' => 'ouvrir dans osu!',
             'no_video' => 'sans vidéo',
         ],
     ],

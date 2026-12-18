@@ -4,8 +4,8 @@
 // See the LICENCE file in the repository root for full licence text.
 
 return [
-    'page_description' => 'Predstavljeni glasbeniki na osu!',
-    'title' => 'Predstavljeni glasbeniki',
+    'page_description' => 'Izpostavljeni izvajalci na osu!',
+    'title' => 'Izpostavljeni izvajalci',
 
     'admin' => [
         'hidden' => 'GLASBENIK JE TRENUTNO SKRIT',
@@ -18,7 +18,7 @@ return [
     ],
 
     'index' => [
-        'description' => 'Predstavljeni glasbeniki so glasbeniki, s katerimi se trudimo v osu! dodati novo in originalno glasbo. Te glasbenike in izbor njihovih pesmi je ročno izbrala ekipa osu!, ker so dobre za znoret in primerne za mappanje. Nekateri izmed teh glasbenikov so izdelali tudi nove pesmi samo za osu!.<br><br>Vse pesmi v tem izboru so .osz datoteke z uradno licenco za uporabo v osu! in vsebinah, povezanih z osu!.',
+        'description' => 'Izpostavljeni izvajalci so izvajalci, s katerimi se trudimo v osu! dodati novo in originalno glasbo. Te glasbenike in izbor njihovih pesmi je ročno izbrala ekipa osu!, ker so dobre za znoret in primerne za mappanje. Nekateri izmed teh glasbenikov so izdelali tudi nove pesmi samo za osu!.<br><br>Vse pesmi v tem izboru so .osz datoteke z uradno licenco za uporabo v osu! in vsebinah, povezanih z osu!.',
     ],
 
     'links' => [
@@ -46,8 +46,8 @@ return [
             '_' => 'iskanje pesmi',
 
             'exclusive_only' => [
-                'all' => '',
-                'exclusive_only' => '',
+                'all' => 'Vse',
+                'exclusive_only' => 'osu! original',
             ],
 
             'form' => [
@@ -57,7 +57,7 @@ return [
                 'bpm_gte' => 'Minimalni BPM',
                 'bpm_lte' => 'Maksimalni BPM',
                 'empty' => 'Najdena ni bila nobena pesem, ki bi ustrezala iskalnim kriterijem.',
-                'exclusive_only' => '',
+                'exclusive_only' => 'Tip',
                 'genre' => 'Žanr',
                 'genre_all' => 'Vse',
                 'length_gte' => 'Minimalno trajanje',

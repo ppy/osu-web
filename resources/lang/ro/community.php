@@ -89,9 +89,9 @@ return [
                 'description' => 'Filtrează căutările de beatmap-uri prin mape jucate și nejucate, dar și prin gradul obținut.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Porecla de aur',
-                'description' => 'Fii recunoscut în joc cu o nouă culoare galben-deschisă.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

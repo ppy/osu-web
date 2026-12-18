@@ -30,8 +30,8 @@ return [
     ],
 
     'ogp' => [
-        'favourites' => '',
-        'playcount' => '',
+        'favourites' => ':count_delimited preferit|:count_delimited preferits',
+        'playcount' => ':count_delimited jugada|:count_delimited jugades',
     ],
 
     'panel' => [
@@ -42,7 +42,7 @@ return [
             'video' => 'descarregar amb vídeo',
             'no_video' => 'descarregar sense vídeo',
             'direct' => 'obre a osu!direct',
-            'lazer' => '',
+            'lazer' => 'obre al osu!',
         ],
     ],
 
@@ -100,7 +100,7 @@ return [
             'download' => [
                 '_' => 'Descarregar',
                 'direct' => '',
-                'lazer' => '',
+                'lazer' => 'Obre al osu!',
                 'no-video' => 'sense vídeo',
                 'video' => 'amb vídeo',
             ],

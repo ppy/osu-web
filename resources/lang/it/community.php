@@ -89,9 +89,9 @@ return [
                 'description' => 'Filtra le ricerche beatmap per mappe giocate e non giocate, o per grado raggiunto (se disponibile).',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Compagno giallo',
-                'description' => 'Fatti riconoscere in gioco con il tuo nuovo colore del nome utente giallo.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

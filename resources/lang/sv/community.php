@@ -89,9 +89,9 @@ return [
                 'description' => 'Filtrera beatmapsökningar efter spelade och ospelade beatmaps, eller efter uppnådd rank.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Gul lirare',
-                'description' => 'Bli igenkänd i spelet med din nya neongula namnfärg i chatten.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

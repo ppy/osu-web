@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'tillat kudosu',
-        'beatmap_information' => 'Beatmapside',
         'delete' => 'slett',
         'deleted' => 'Slettet av :editor :delete_time.',
         'deny_kudosu' => 'avvis kudosu',

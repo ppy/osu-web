@@ -4,10 +4,10 @@
 // See the LICENCE file in the repository root for full licence text.
 
 return [
-    'invalid_ruleset' => '',
+    'invalid_ruleset' => 'Izbran neveljaven pravilnik.',
 
     'change_owner' => [
-        'too_many' => '',
+        'too_many' => 'Preveč gostov na mapi.',
     ],
 
     'discussion-votes' => [
@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'dovoli kudosu',
-        'beatmap_information' => 'Stran beatmap',
         'delete' => 'odstrani',
         'deleted' => 'Odstranil :editor :delete_time.',
         'deny_kudosu' => 'zavrni kudosu',
@@ -26,21 +25,21 @@ return [
         'edited' => 'Uredil :editor :update_time.',
         'guest' => 'Gostiteljeva težavnost od :user',
         'kudosu_denied' => 'Zavrnjena pridobitev kudosu.',
-        'include_replies' => '',
+        'include_replies' => 'Vključi odgovore.',
         'message_placeholder_deleted_beatmap' => 'Ta težavnost je bila odstranjena in razprava ni več mogoča.',
         'message_placeholder_locked' => 'Razprava ta to beatmapo je bila onemogočena.',
         'message_placeholder_silenced' => "Objava pogovora ni mogoča medtem, ko si utišan.",
         'message_type_select' => 'Izberi Tip Komentarja',
         'reply_notice' => 'Pritisni enter za odgovor.',
-        'reply_resolve_notice' => '',
+        'reply_resolve_notice' => 'Za odgovor pritisnite enter, ctrl+enter pa za odgovor in razrešitev. ',
         'reply_placeholder' => 'Vnesi svoj odgovor tukaj',
         'require-login' => 'Za objavo ali odgovor se prijavi',
         'resolved' => 'Rešeno',
         'restore' => 'povrni',
         'show_deleted' => 'Prikaži izbrisano',
-        'show_other_replies' => '',
+        'show_other_replies' => 'Prikaži druge odgovore.',
         'title' => 'Razprave',
-        'unresolved_count' => '',
+        'unresolved_count' => ':count_delimited nerazrešena napaka|:count_delimited nerazrešenih napak',
 
         'collapse' => [
             'all-collapse' => 'Strni vse',
@@ -89,15 +88,15 @@ return [
         ],
 
         'message_type_title' => [
-            'disqualify' => '',
-            'hype' => '',
-            'mapper_note' => '',
-            'nomination_reset' => '',
-            'praise' => '',
-            'problem' => '',
-            'problem_warning' => '',
-            'review' => '',
-            'suggestion' => '',
+            'disqualify' => 'Objavi diskvalifikacijo',
+            'hype' => 'Objavi hype.',
+            'mapper_note' => 'Objavi opombo',
+            'nomination_reset' => 'Odstrani vse nominacije',
+            'praise' => 'Objavi pohvalo',
+            'problem' => 'Objavi težavo',
+            'problem_warning' => 'Težava z objavo',
+            'review' => 'Objavi oceno',
+            'suggestion' => 'Objavi predlog',
         ],
 
         'mode' => [
@@ -132,7 +131,7 @@ return [
                 ],
             ],
             'insert-block' => [
-                'mapper_note' => '',
+                'mapper_note' => 'Vstavi opombo',
                 'paragraph' => 'vstavi odstavek',
                 'praise' => 'vstavi pohvalo',
                 'problem' => 'vnesi težavo',
@@ -163,8 +162,8 @@ return [
         'status-messages' => [
             'approved' => 'Ta beatmapa je bila sprejeta dne :date!',
             'graveyard' => "Ta beatmapa je bila postavljena v grob, ker ni bila posodobljena od :date...",
-            'loved' => 'Ta beatmapa je bila dodana v loved dne :date!',
-            'ranked' => 'Ta beatmapa je bila rangirana dne :date!',
+            'loved' => 'Ta mapa je bila dodana med ljubljene dne :date!',
+            'ranked' => 'Ta mapa je bila uvrščena dne :date!',
             'wip' => 'Opomba: Lastnik je označil to beatmapo kot delo v teku.',
         ],
 
@@ -209,23 +208,23 @@ return [
         'disqualify' => 'Diskvalificiraj',
         'incorrect_state' => 'Napaka pri izvajanju tega dejanja, poskusi osvežiti stran.',
         'love' => 'Love',
-        'love_choose' => 'Izberi težavnost za loved',
+        'love_choose' => 'Izberi težavnost za ljubljene',
         'love_confirm' => 'Obožuješ to beatmapo?',
         'nominate' => 'Nominiraj',
         'nominate_confirm' => 'Nominacija te beatmape?',
         'nominated_by' => 'nominiral :users',
         'not_enough_hype' => "Ni dovolj hype točk.",
-        'remove_from_loved' => 'Odstrani iz Loved',
-        'remove_from_loved_prompt' => 'Razlog za odstranitev iz Loved:',
+        'remove_from_loved' => 'Odstrani iz Ljubljenih',
+        'remove_from_loved_prompt' => 'Razlog za odstranitev iz ljubljenega:',
         'required_text' => 'Nominacije: :current/:required',
         'reset_message_deleted' => 'odstranjeno',
         'title' => 'Stanje nominacije',
         'unresolved_issues' => 'Tukaj so nerešene težave, ki morajo biti najprej obravnavane.',
 
         'rank_estimate' => [
-            '_' => 'Ta beatmapa bo približno rankirana :date če ne bo najdenih težav. Trenutno je #:position v :queue.',
-            'unresolved_problems' => '',
-            'problems' => '',
+            '_' => 'Ta mapa bo približno uvrščena :date če ne bo najdenih težav. Trenutno je #:position v :queue.',
+            'unresolved_problems' => 'Mapa bo bila označena kot kvalificirana dokler niso razrešeni vsi problemi.',
+            'problems' => 'ti problemi',
             'on' => 'na :date',
             'queue' => 'čakalna vrsta rankiranja',
             'soon' => 'kmalu',
@@ -248,7 +247,7 @@ return [
             'prompt' => 'vpiši ključne besede...',
             'login_required' => 'Za iskanje se vpiši.',
             'options' => 'Več Možnosti Iskanja',
-            'rank_filter_note' => '',
+            'rank_filter_note' => 'Najvišji položaji in rezultati so vezani na največji "standardiziran" (tj. "lazer") dosežek na beatmap-i.',
             'supporter_filter' => 'Filtriranje po :filters je potrebna aktivna osu!supporter značka',
             'not-found' => 'ni rezultatov',
             'not-found-quote' => '... ne, nič najdeno.',
@@ -280,14 +279,14 @@ return [
                 'link_text' => 'osu!supporter značka',
             ],
             'tag_picker' => [
-                'tooltip' => '',
-                'prompt' => '',
+                'tooltip' => 'brskaj po uporabniških oznakah',
+                'prompt' => 'tipkajte za iskanje',
             ],
         ],
     ],
     'general' => [
         'converts' => 'Vključi pretvorjene beatmape',
-        'featured_artists' => 'Predstavljeni ustvarjalci',
+        'featured_artists' => 'Izpostavljeni izvajalci',
         'follows' => 'Naročeni mapperji',
         'recommended' => 'Priporočena težavnost',
         'spotlights' => 'Beatmape v ospredju',
@@ -299,7 +298,7 @@ return [
         'taiko' => '',
         'fruits' => '',
         'mania' => '',
-        'undefined' => '',
+        'undefined' => 'nenastavljeno',
     ],
     'status' => [
         'any' => 'Vse',
@@ -307,7 +306,7 @@ return [
         'favourites' => 'Priljubljeni',
         'graveyard' => 'Pokopališče',
         'leaderboard' => 'Vsebuje lestvico najboljših',
-        'loved' => 'Loved',
+        'loved' => 'Ljubljeno',
         'mine' => 'Moje beatmape',
         'pending' => 'V čakanju',
         'wip' => 'WIP',

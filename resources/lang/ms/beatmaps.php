@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'benarkan kudosu',
-        'beatmap_information' => 'Halaman Peta Rentak',
         'delete' => 'padam',
         'deleted' => 'Dipadam oleh :editor :delete_time.',
         'deny_kudosu' => 'tolak kudosu',

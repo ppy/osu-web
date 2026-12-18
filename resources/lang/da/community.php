@@ -89,9 +89,9 @@ return [
                 'description' => 'Filtrér beatmaps efter spillede, ikke-spillede eller rang opnået.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Cool Gul',
-                'description' => 'Bliv genkendt i spillet med din fabelagtige nye gule farve i chatten.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

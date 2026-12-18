@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Бягучы прыярытэт: +:count',
-                'do' => 'Прасунуць гэты запыт',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Гэта :feature_request. Галасаванне за функцыі можа быць скарыстана :supporters.',
-                    'feature_request' => 'запыт функцыі',
-                    'supporters' => 'прыхільнікі',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => ':count голас|:count галасы|:count галасоў',
                     'current' => 'У вас засталося :votes галасоў.',
                     'not_enough' => "Вы не маеце больш даступных галасоў",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

@@ -21,16 +21,16 @@ return [
     ],
 
     'box_totp' => [
-        'heading' => '',
+        'heading' => 'Vnesite kodo iz aplikacije za overitev.',
 
         'info' => [
             'logout' => [
-                '_' => '',
-                'link' => '',
+                '_' => 'Lahko tudi :link.',
+                'link' => 'odjavite se',
             ],
             'mail_fallback' => [
-                '_' => '',
-                'link' => '',
+                '_' => 'Če ne morate odstopati do aplikacije, :link.',
+                'link' => 'Potrdite lahko tudi preko e-pošte',
             ],
         ],
     ],
@@ -40,8 +40,8 @@ return [
         'incorrect_key' => 'Napačna verifikacijska koda.',
         'retries_exceeded' => 'Napačna verifikacijska koda. Omejitev ponovnih poskusov je bila presežena, poslano je bilo novo e-poštno sporočilo z verifikacijsko kodo.',
         'reissued' => 'Verifikacijska koda je bila ponovno izdana, poslano je bilo novo e-poštno sporočilo z verifikacijsko kodo.',
-        'totp_used_key' => '',
-        'totp_gone' => '',
+        'totp_used_key' => 'Koda za preverjanje je že bila uporabljena. Počakajte in uporabite novo.',
+        'totp_gone' => 'Žeton za overitev je bil odstranjen, potrditvena e-pošta je poslana.',
         'unknown' => 'Zgodila se je neznana napaka, poslano je bilo novo e-poštno sporočilo z verifikacijsko kodo.',
     ],
 ];

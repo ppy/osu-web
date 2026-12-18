@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Prioritering: +:count',
-                'do' => 'Fremhev denne forespørselen',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Dette er en :feature_request. Funksjonsforespørsler kan bli stemt opp av :supporters.',
-                    'feature_request' => 'funksjonsforespørsel',
-                    'supporters' => 'supportere',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} ingen stemme|{1} :count stemme|[2,*] :count stemmer',
                     'current' => 'Du har :votes igjen.',
                     'not_enough' => "Du har ingen flere gjenværende stemmer",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

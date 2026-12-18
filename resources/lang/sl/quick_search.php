@@ -5,11 +5,11 @@
 
 return [
     'mode' => [
-        'artist_track' => '',
+        'artist_track' => 'Izpostavljena glasba izvajalca',
         'beatmapset' => 'Beatmapa',
         'forum_post' => 'Forum',
         'other' => 'Drugo',
-        'team' => '',
+        'team' => 'Ekipa',
         'user' => 'Igralec',
         'wiki_page' => 'Wiki',
     ],
@@ -19,15 +19,15 @@ return [
         'title' => ':mode iskalni rezultati',
 
         'no_results' => [
-            '_' => '',
+            '_' => 'Ni rezultatov za :mode',
 
-            'artist_track' => '',
-            'beatmapset' => '',
-            'forum_post' => '',
-            'other' => '',
-            'team' => '',
-            'user' => '',
-            'wiki_page' => '',
+            'artist_track' => 'Izpostavljene glasbe izvajalcev',
+            'beatmapset' => 'Mape',
+            'forum_post' => 'Forumi',
+            'other' => 'Ostalo',
+            'team' => 'Ekipe',
+            'user' => 'Igralci',
+            'wiki_page' => 'Wiki',
         ],
     ],
 ];

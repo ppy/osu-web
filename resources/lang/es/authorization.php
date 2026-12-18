@@ -15,7 +15,7 @@ return [
         'destroy' => [
             'is_hype' => 'No se puede deshacer el hyping.',
             'has_reply' => 'No se puede eliminar una discusión con respuestas',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => 'No se puede eliminar una discusión que ha causado la descalificación o el restablecimiento de una nominación.',
         ],
         'nominate' => [
             'exhausted' => 'Has alcanzado tu límite de nominaciones diarias, por favor inténtalo de nuevo mañana.',
@@ -44,14 +44,14 @@ return [
             'not_owner' => 'Solo puedes eliminar tus publicaciones.',
             'resolved' => 'No puedes eliminar una publicación de una discusión resuelta.',
             'system_generated' => 'La publicación generada automáticamente no puede ser eliminada.',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => 'No se puede eliminar una publicación que ha causado la descalificación o el restablecimiento de una nominación.',
         ],
 
         'edit' => [
             'not_owner' => 'Solo el creador puede editar la publicación.',
             'resolved' => 'No puedes editar una publicación de una discusión resuelta.',
             'system_generated' => 'Una publicación generada automáticamente no se puede editar.',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => 'No se puede modificar una publicación que ha causado la descalificación o el restablecimiento de una nominación.',
         ],
     ],
 

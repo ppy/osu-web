@@ -19,13 +19,13 @@ return [
     ],
 
     'formatting' => [
-        'blockquote' => '',
-        'bold' => '',
-        'code_block' => '',
-        'code_inline' => '',
-        'image' => '',
-        'italic' => '',
-        'link' => '',
+        'blockquote' => 'Citazione',
+        'bold' => 'Grassetto',
+        'code_block' => 'Blocco di codice',
+        'code_inline' => 'Codice inline',
+        'image' => 'Immagine',
+        'italic' => 'Corsivo',
+        'link' => 'Collegamento',
     ],
 
     'index' => [

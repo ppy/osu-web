@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => '当前优先级: +:count',
-                'do' => '推动此提案',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => '这是一个 :feature_request。:supporters 可以为新功能提案投票。',
-                    'feature_request' => '新功能提案',
-                    'supporters' => 'osu! 支持者',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} 0|{1} :count_delimited|[2,*] :count_delimited',
                     'current' => '您还有 :votes 张选票。',
                     'not_enough' => "没有票了",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

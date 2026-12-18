@@ -14,8 +14,8 @@ return [
 
     'header' => [
         'admin' => [
-            'beatmapset' => 'col·lecció de mapes',
-            'beatmapset_covers' => 'portades de la col·lecció de mapes',
+            'beatmapset' => 'mapset',
+            'beatmapset_covers' => 'portades del mapset',
             'contest' => 'concurs',
             'contests' => 'concursos',
             'root' => 'consola',
@@ -52,8 +52,8 @@ return [
 
         'users' => [
             'modding' => 'moding',
-            'playlists' => 'llistes d\'àudio',
-            'ranked-play' => 'partida classificatòria',
+            'playlists' => 'llistes de joc',
+            'ranked-play' => 'partides classificatòria',
             'realtime' => 'multijugador',
             'show' => 'info',
         ],

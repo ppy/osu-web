@@ -141,7 +141,7 @@ return [
             ],
         ],
         'beatmaps' => [
-            'daily_challenge' => 'Günlük Meydan Okuma Haritası',
+            'daily_challenge' => 'Günlük Meydan Okuma Beatmapi',
             'new' => 'Yeni Dereceli Beatmapler',
             'popular' => 'Popüler Beatmapler',
             'by_user' => ':user tarafından',

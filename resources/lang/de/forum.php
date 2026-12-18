@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Aktuelle Priorität: +:count',
-                'do' => 'Stimme für diesen Vorschlag',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Dies ist ein :feature_request. Über Funktionsvorschläge können nur :supporters abstimmen.',
-                    'feature_request' => 'Funktionsvorschlag',
-                    'supporters' => 'Supporter',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} Keine Stimme|{1} :count_delimited Stimme|[2,*] :count_delimited Stimmen',
                     'current' => 'Du hast noch :votes.',
                     'not_enough' => "Du hast keine Stimmen mehr",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

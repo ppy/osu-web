@@ -30,8 +30,8 @@ return [
     'judge_results' => [
         '_' => '評分結果',
         'creator' => '作者',
-        'hosts_only' => '',
-        'provisional' => '',
+        'hosts_only' => '目前只有比賽房主及管理員可以查看結果。',
+        'provisional' => '評分尚未完成，分數可能並不準確！',
         'score' => '分數',
         'score_std' => '標準分數',
         'total_score' => '總分',
@@ -39,7 +39,7 @@ return [
     ],
 
     'voting' => [
-        'host_link' => '',
+        'host_link' => '你是此比賽的主辦者，可在這裏查看初步結果！',
         'judge_link' => '您是此競賽的評委。請在這裡評分。',
         'judged_notice' => '本競賽使用評分系統，評委正在進行評分。',
         'login_required' => '請登入後再投票。',

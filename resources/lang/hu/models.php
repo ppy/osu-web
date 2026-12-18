@@ -9,6 +9,6 @@ return [
     'name' => [
         'App\Models\Beatmap' => 'beatmap nehézség',
         'App\Models\Beatmapset' => 'beatmap',
-        'App\Models\Solo\Score' => '',
+        'App\Models\Solo\Score' => 'pontszám',
     ],
 ];

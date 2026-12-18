@@ -89,9 +89,9 @@ return [
                 'description' => 'Suodata rytmikarttojen haku pelattujen, pelaamattomien sekä kartassa saavutetun arvosanan mukaan.',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Keltainen Kaveri',
-                'description' => 'Saat pelinsisäisiin keskusteluihin keltaisen käyttäjänimen, jolla sinut otetaan varmasti huomioon.',
+            'colour_galore' => [
+                'title' => '',
+                'description' => '',
             ],
 
             'speedy_downloads' => [

@@ -204,12 +204,18 @@ return [
         'origin_country' => 'De :country',
         'previous_usernames' => 'antes conocido como',
         'plays_with' => 'Juega con :devices',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
-                'to_0' => '',
-                'to_1' => '',
+                'to_0' => 'Desanclar insignia',
+                'to_1' => 'Anclar insignia',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => 'Clasificación',
             'rating' => 'Puntos',
             'recent_history' => 'Historial de partidas recientes',
+            'recent_history_empty' => '',
             'recent_history_provisional' => 'No hay datos suficientes para mostrar estadísticas precisas. ¡Juega más partidas!',
             'tier' => 'Rango',
             'title' => 'Partidas clasificatorias',
             'wins' => 'Victorias',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'Clasificación de las puntuaciones',
             'total_hits' => 'Golpes totales',
             'total_score' => 'Puntuación total',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'Mapas abandonados',
             'guest_beatmapset_count' => 'Mapas con participación de invitado',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'Mapas amados',
             'nominated_beatmapset_count' => 'Mapas clasificados nominados',
             'pending_beatmapset_count' => 'Mapas pendientes',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'Mapas clasificados',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 

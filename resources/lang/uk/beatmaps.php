@@ -18,7 +18,6 @@ return [
 
     'discussions' => [
         'allow_kudosu' => 'дозволити кудосу',
-        'beatmap_information' => 'Сторінка Бітмапи',
         'delete' => 'видалити',
         'deleted' => 'Видалено :editor :delete_time.',
         'deny_kudosu' => 'заборонити кудосу',

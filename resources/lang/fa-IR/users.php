@@ -204,12 +204,18 @@ return [
         'origin_country' => 'از :country',
         'previous_usernames' => 'شناخته شده به',
         'plays_with' => 'با :devices بازی می کند',
+        'voting_banner' => '',
 
         'badge' => [
             'pin' => [
                 'to_0' => '',
                 'to_1' => '',
             ],
+        ],
+
+        'beatmapsets' => [
+            'empty' => '',
+            'title' => '',
         ],
 
         'comments_count' => [
@@ -491,10 +497,15 @@ return [
             'rank' => '',
             'rating' => '',
             'recent_history' => '',
+            'recent_history_empty' => '',
             'recent_history_provisional' => '',
             'tier' => '',
             'title' => '',
             'wins' => '',
+        ],
+
+        'modding' => [
+            'title' => '',
         ],
 
         'not_found' => [
@@ -555,13 +566,27 @@ return [
             'score_ranks' => 'رتبه های امتیاز',
             'total_hits' => 'مجموع ضربه ها',
             'total_score' => 'مجموع امتیاز ها',
-            // modding stats
+            // beatmap counts
+            'approved_beatmapset_count' => '',
+            'beatmaps_modded_count' => '',
             'graveyard_beatmapset_count' => 'بیت مپ های فراموش شده',
             'guest_beatmapset_count' => '',
+            'issues_resolved_count' => '',
             'loved_beatmapset_count' => 'بیت مپ های "دوست داشته شده"',
             'nominated_beatmapset_count' => '',
             'pending_beatmapset_count' => 'بیت مپ های در انتظار',
+            'qualified_beatmapset_count' => '',
             'ranked_beatmapset_count' => 'بیت مپ های رتبه بندی شده',
+            'wip_beatmapset_count' => '',
+            // modding stats
+            'activity_heatmap' => [
+                'less' => '',
+                'more' => '',
+                'nominations' => '',
+                'posts' => '',
+                'ranks' => '',
+                'title' => '',
+            ],
         ],
     ],
 

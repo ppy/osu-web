@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'Độ Ưu Tiên: +:count',
-                'do' => 'Thúc đẩy yêu cầu này',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'Đây là một :feature_request. Các yêu cầu tính năng có thể được bình chọn bởi :supporters.',
-                    'feature_request' => 'yêu cầu tính năng',
-                    'supporters' => 'người hỗ trợ',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} không có bình chọn|{1} :count_delimited phiếu|[2,*] :count_delimited phiếu',
                     'current' => 'Bạn còn :votes.',
                     'not_enough' => "Bạn không còn lượt bình chọn nào",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

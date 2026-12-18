@@ -291,18 +291,31 @@ return [
 
             'feature_vote' => [
                 'current' => 'ลำดับความสำคัญปัจจุบัน: +:count',
-                'do' => 'ส่งเสริมคำขอนี้',
+                'do_generic' => '',
 
-                'info' => [
-                    '_' => 'นี่คือ :feature_request คำขอคุณสมบัติสามารถลงคะแนนได้โดย :supporters',
-                    'feature_request' => 'ร้องข้อคุณสมบัติ',
-                    'supporters' => 'ผู้สนับสนุน',
+                'info_generic' => [
+                    '_' => '',
+                    'supporters' => '',
                 ],
 
                 'user' => [
                     'count' => '{0} ไม่โหวต|{1}  :count_delimited โหวต|[2,*] :count_delimited โหวต',
                     'current' => 'คุณมี :votes ที่เหลืออยู่',
                     'not_enough' => "คุณไม่มีคะแนนโหวตเหลืออยู่",
+                ],
+
+                'variations' => [
+                    'feature_requests' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
+
+                    'ranking_criteria' => [
+                        'button' => '',
+                        'info_name' => '',
+                        'info_type' => '',
+                    ],
                 ],
             ],
 

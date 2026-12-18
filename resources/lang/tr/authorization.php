@@ -15,7 +15,7 @@ return [
         'destroy' => [
             'is_hype' => 'Verilen gaz geri alınamaz.',
             'has_reply' => 'Cevaplara sahip tartışmalar silinemez',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => 'Adaylık sıfırlamasına veya diskalifiyeye neden olan bir tartışma silinemez.',
         ],
         'nominate' => [
             'exhausted' => 'Bugünkü aday gösterme sınırınıza ulaştınız, lütfen yarın tekrar deneyin.',
@@ -44,19 +44,19 @@ return [
             'not_owner' => 'Yalnızca kendi gönderilerinizi silebilirsiniz.',
             'resolved' => 'Çözülmüş bir tartışmanın gönderisini silemezsiniz.',
             'system_generated' => 'Otomatik olarak oluşturulan gönderiler silinemez.',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => 'Adaylık sıfırlamasına veya diskalifiyeye neden olan bir gönderi silinemez.',
         ],
 
         'edit' => [
             'not_owner' => 'Gönderileri yalnızca gönderen düzenleyebilir.',
             'resolved' => 'Çözülmüş bir tartışmanın gönderisini düzenleyemezsiniz.',
             'system_generated' => 'Otomatik olarak oluşturulmuş gönderiler düzenlenemez.',
-            'caused_disqualify_or_nomination_reset' => '',
+            'caused_disqualify_or_nomination_reset' => 'Adaylık sıfırlamasına veya diskalifiyeye neden olan bir gönderi düzenlenemez.',
         ],
     ],
 
     'beatmapset' => [
-        'discussion_locked' => 'Bu harita tartışma için kilitlenmiştir.',
+        'discussion_locked' => 'Bu beatmap tartışmaya kilitlenmiştir.',
 
         'metadata' => [
             'nominated' => 'Aday gösterilen bir mapin metaverisini değiştiremezsiniz. Hatalı ayarlandığını düşünüyorsanız bir BN ya da NAT üyesiyle iletişime geçiniz.',

@@ -89,8 +89,8 @@ return [
                 'description' => '',
             ],
 
-            'yellow_fellow' => [
-                'title' => 'Алтын Адам',
+            'colour_galore' => [
+                'title' => '',
                 'description' => '',
             ],
 
