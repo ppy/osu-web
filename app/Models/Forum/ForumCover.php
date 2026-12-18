@@ -81,17 +81,15 @@ class ForumCover extends Model
         }
     }
 
-    public function getDefaultTopicCoverFilenameAttribute(): ?string
+    public function getDefaultTopicCoverFilenameAttribute($value): ?string
     {
-        return LegacyFilename::makeFromAttributes($this->default_topic_cover_json);
+        return $value ?? LegacyFilename::makeFromAttributes($this->default_topic_cover_json);
     }
 
     public function setDefaultTopicCoverFilenameAttribute(?string $value): void
     {
-        $this->default_topic_cover_json = [
-            'ext' => null,
-            'hash' => $value,
-        ];
+        $this->attributes['default_topic_cover_json'] = null;
+        $this->attributes['default_topic_cover_filename'] = $value;
     }
 
     public function setMainCoverAttribute($value): void
