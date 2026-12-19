@@ -404,8 +404,8 @@ class OsuMarkdown
             TableCell::class => [
                 'class' => static fn (TableCell $node) => class_with_modifiers(
                     "{$blockClass}__table-data",
+                    $node->getAlign(),
                     [
-                        $node->getAlign() => $node->getAlign() !== null,
                         'header' => $node->getType() === TableCell::TYPE_HEADER,
                     ]
                 ),
