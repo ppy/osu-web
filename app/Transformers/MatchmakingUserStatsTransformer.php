@@ -24,6 +24,7 @@ class MatchmakingUserStatsTransformer extends TransformerAbstract
         return [
             'first_placements' => $stats->first_placements,
             'is_rating_provisional' => $stats->isRatingProvisional(),
+            'placement_matches_remaining' => $stats->placement_matches_remaining,
             'plays' => $stats->plays,
             'pool_id' => $stats->pool_id,
             'rank' => $rank,

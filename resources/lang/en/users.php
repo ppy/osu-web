@@ -493,6 +493,7 @@ return [
 
         'matchmaking' => [
             'losses' => 'Losses',
+            'placement_matches' => 'Placement Matches',
             'plays' => 'Total Matches',
             'rank' => 'Rank',
             'rating' => 'Rating',

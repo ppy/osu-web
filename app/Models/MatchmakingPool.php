@@ -11,14 +11,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property bool $active
- * @property \Carbon\Carbon|null $created_at
+ * @property ?\Carbon\Carbon $created_at
  * @property int $id
+ * @property ?int $inactivity_days
  * @property int $lobby_size
  * @property string $name
+ * @property int $placement_matches
  * @property int $rating_search_radius
  * @property int $rating_search_radius_exp
  * @property int $ruleset_id
- * @property \Carbon\Carbon|null $updated_at
+ * @property ?\Carbon\Carbon $updated_at
  * @property int $variant_id
  * @property-read \Illuminate\Database\Eloquent\Collection<MatchmakingUserStats> $allUserStats
  */

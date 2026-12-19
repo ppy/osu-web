@@ -7,6 +7,8 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use App\Models\MatchmakingPool;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -32,5 +34,15 @@ class RankedPlayDecayRatings extends Command
     public function handle()
     {
         DB::statement('UPDATE matchmaking_user_stats SET elo_data = JSON_SET(elo_data, \'$.approximate_posterior.sig\', LEAST(150, elo_data->\'$.approximate_posterior.sig\' + 1)) WHERE pool_id IN (SELECT id FROM matchmaking_pools WHERE active = 1);');
+
+        $pools = MatchmakingPool::where('active', true)
+            ->where('placement_matches', '>', 0)
+            ->get();
+
+        foreach ($pools as $pool) {
+            $pool->allUserStats()
+                ->where('updated_at', '<', Carbon::now()->startOfDay()->subDays($pool->inactivity_days))
+                ->update(['placement_matches_remaining' => $pool->placement_matches]);
+        }
     }
 }
