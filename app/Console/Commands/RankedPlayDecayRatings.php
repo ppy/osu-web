@@ -40,8 +40,7 @@ class RankedPlayDecayRatings extends Command
             ->get();
 
         foreach ($pools as $pool) {
-            DB::table('matchmaking_user_stats')
-                ->where('pool_id', $pool->id)
+            $pool->allUserStats()
                 ->where('updated_at', '<', Carbon::now()->startOfDay()->subDays($pool->inactivity_days))
                 ->update(['placement_matches_remaining' => $pool->placement_matches]);
         }
