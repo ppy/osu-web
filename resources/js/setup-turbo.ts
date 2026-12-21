@@ -7,6 +7,8 @@ import { reloadPage } from 'utils/turbolinks';
 
 Turbo.config.drive.progressBarDelay = 0;
 
+let nextHash = '';
+
 // loading animation overlay
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) {
@@ -29,6 +31,10 @@ document.addEventListener('turbo:submit-end', (e) => {
   }
 });
 
+document.addEventListener('turbo:fetch-request-error', () => {
+  nextHash = '';
+});
+
 document.addEventListener('turbo:before-fetch-response', (e) => {
   if (e.detail.fetchResponse.header('x-turbo-action') === 'redirect') {
     e.preventDefault();
@@ -39,7 +45,12 @@ document.addEventListener('turbo:before-fetch-response', (e) => {
         // a normal/advance visit to same url won't reload the page
         Turbo.visit(url, { action: 'replace' });
       } else {
-        Turbo.visit(url);
+        const newUrl = new URL(url);
+        if (newUrl.hash === '' && nextHash !== '') {
+          newUrl.hash = nextHash;
+          nextHash = '';
+        }
+        Turbo.visit(newUrl.toString());
       }
     });
   }
@@ -62,6 +73,7 @@ document.addEventListener('turbo:click', (event) => {
   }
 
   const url = new URL(targetUrl);
+  nextHash = url.hash;
 
   if (
     url.origin === Turbo.session.navigator.rootLocation.origin
