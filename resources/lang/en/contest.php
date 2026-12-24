@@ -39,7 +39,7 @@ return [
     ],
 
     'voting' => [
-        'host_link' => 'You are a host of this contest. View the premilinary results here!',
+        'host_link' => 'You are the host of this contest. View the preliminary results here!',
         'judge_link' => 'You are a judge of this contest. Judge the entries here!',
         'judged_notice' => 'This contest is using the judging system, the judges are currently processing the entries.',
         'login_required' => 'Please sign in to vote.',
