@@ -16,7 +16,9 @@ class MatchmakingPoolTransformer extends TransformerAbstract
         return [
             'active' => $pool->active,
             'id' => $pool->getKey(),
+            'inactivity_days' => $pool->inactivity_days,
             'name' => $pool->name,
+            'placement_matches' => $pool->placement_matches,
             'ruleset_id' => $pool->ruleset_id,
             'type' => $pool->type,
             'variant_id' => $pool->variant_id,

@@ -11,21 +11,20 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property \Carbon\Carbon|null $created_at
+ * @property ?\Carbon\Carbon $created_at
  * @property array $elo_data
  * @property int $first_placements
  * @property int $pool_id
+ * @property int $placement_matches_remaining
  * @property int $rating
  * @property float $sigma
  * @property int $total_points
- * @property \Carbon\Carbon|null $updated_at
+ * @property ?\Carbon\Carbon $updated_at
  * @property User $user
  * @property int $user_id
  */
 class MatchmakingUserStats extends Model
 {
-    const MIN_SIGMA_PROVISIONAL = 100;
-
     public $incrementing = false;
 
     protected $casts = [
@@ -51,7 +50,7 @@ class MatchmakingUserStats extends Model
 
     public function scopeNonProvisional(Builder $query): void
     {
-        $query->where('sigma', '<', static::MIN_SIGMA_PROVISIONAL);
+        $query->where('placement_matches_remaining', '=', 0);
     }
 
     public function scopeWithRank(Builder $query): void
@@ -83,7 +82,7 @@ class MatchmakingUserStats extends Model
 
     public function isRatingProvisional(): bool
     {
-        return $this->sigma >= static::MIN_SIGMA_PROVISIONAL;
+        return $this->placement_matches_remaining > 0;
     }
 
     public function getRank(): int
