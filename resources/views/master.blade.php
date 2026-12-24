@@ -139,5 +139,7 @@
         </script>
 
         @yield("script")
+        <!-- This shim is required to avoid a black bar appearing in Safari on iOS, see #13535 -->
+        <div style="position: fixed; left: 0; bottom: 0; right: 0; height: 5px; z-index: 8675309; background-color: transparent;"></div>
     </body>
 </html>
