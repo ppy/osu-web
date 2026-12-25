@@ -24,14 +24,8 @@ export default class ForumPoll {
     }
   };
 
-  switchPage = (event: JQuery.ClickEvent) => {
-    const target = event.currentTarget;
-
-    if (!(target instanceof HTMLElement)) {
-      return;
-    }
-
-    const targetPage = target.dataset.targetPage;
+  switchPage = (event: JQuery.ClickEvent<Document, unknown, HTMLElement, Element>) => {
+    const targetPage = event.currentTarget.dataset.targetPage;
 
     if (typeof targetPage === 'string') {
       $(event.target).parents('.js-forum-poll--container').attr('data-page', targetPage);
