@@ -38,8 +38,6 @@ class DatadogMetrics extends LaravelDatadogMiddleware
     /**
      * Logs the duration of a specific request through the application
      *
-     * @param Request $request
-     * @param Response $response
      * @param float $startTime
      */
     protected static function logDuration(Request $request, Response $response, $startTime)

@@ -30,8 +30,6 @@ trait Reportable
     /**
      * Creates and saves a new UserReport.
      *
-     * @param User $reporter
-     * @param array $params
      * @return UserReport|null The instance of UserReport saved, null if it is a duplicate.
      */
     public function reportBy(User $reporter, array $params = []): ?UserReport

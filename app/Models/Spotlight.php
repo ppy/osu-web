@@ -50,7 +50,6 @@ class Spotlight extends Model
      * Returns a builder for user_stats.
      * IMPORTANT: The models returned by the query will have the incorrect table set.
      *
-     * @param string $mode
      * @return \Illuminate\Database\Eloquent\Builder
      */
     public function userStats(string $mode)

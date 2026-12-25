@@ -13,7 +13,6 @@ abstract class Controller extends BaseController
     /**
      * Extracts all the parameters from the request to be used a payment processor.
      *
-     * @param Request $request
      * @return array
      */
     protected static function extractParams(Request $request)

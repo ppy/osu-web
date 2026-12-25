@@ -15,8 +15,6 @@ class BlockRenderer implements NodeRendererInterface
 {
     /**
      * Finds the enclosing parent level block element for a given node.
-     *
-     * @param Node $node
      */
     public static function getEnclosingBlock(Node $node): ?AbstractBlock
     {

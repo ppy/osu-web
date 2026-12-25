@@ -94,8 +94,6 @@ abstract class SearchParams
     /**
      * Helper to convert a page request parameter to a from query parameter.
      * The desired page size should be set first, otherwise the default size will be used.
-     *
-     * @param $page
      */
     public function pageAsFrom($page): int
     {
