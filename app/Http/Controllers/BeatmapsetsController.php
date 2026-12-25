@@ -120,8 +120,33 @@ class BeatmapsetsController extends Controller
     /**
      * Search Beatmapset
      *
-     * TODO: documentation
+     * Returns a beatmap search.
      *
+     * @queryParam c General parameters.
+     * `recommended` filters to maps within a user's recommended difficulty.
+     * `converts` includes converted beatmaps.
+     * `follows` filters to mappers the user subscribed to.
+     * `spotlights` filters to beatmap spotlights.
+     * `featured_artists` filters to featured artists.
+     * Example: converts.spotlights
+     * @queryParam e string Any of `video`, `storyboard`. Filters to maps with a video or storyboard. Example: video.storyboard
+     * @queryParam g int Genre id.
+     * @queryParam l int Language id.
+     * @queryParam m int Mode. `0` for osu, `1` for osu!taiko, `2` for osu!catch, `3` for osu!mania.
+     * @queryParam nsfw bool Include explicit content.
+     * @queryParam page int Page to offset search. Each page is 50 sets.
+     * @queryParam played string One of `any`, `played`, `unplayed`. Defaults to `any`. Example: played
+     * @queryParam q string Search query. See https://osu.ppy.sh/wiki/en/Beatmap_search#website.
+     * @queryParam query string Alias for `q`. If both are present, `q` takes priority. No-example
+     * @queryParam r string Rank achieved. `XH`, `X`, `SH`, `S`, `A`, `B`, `C`, `D`. Only for supporters. Example: XH.X
+     * @queryParam s string Beatmap status. One of `any`, `leaderboard`, `ranked`, `qualified`, `loved`, `favourites`, `pending`, `wip`, `graveyard`, `mine`. Defaults to `leaderboard`. Example: pending
+     * @queryParam sort string One of `artist`, `creator`, `difficulty`, `favourites`, `nominations`, `plays`, `ranked`, `rating`, `relevance`, `title`, `updated`.
+     * Defaults are as follows:
+     * `relevance` if a query is present;
+     * `updated` if `s` is `pending`, `wip`, `graveyard`, `mine`;
+     * `ranked` in all other cases.
+     * Can append `_asc` or `_desc`, default is descending.
+     * Example: nominations_desc
      * @usesCursor
      */
     public function search()
