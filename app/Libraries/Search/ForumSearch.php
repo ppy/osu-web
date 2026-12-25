@@ -94,8 +94,6 @@ class ForumSearch extends Search
 
     /**
      * Returns a Builder for a Collection of all the users that appeared in this query.
-     *
-     * @return Builder
      */
     public function users(): Builder
     {

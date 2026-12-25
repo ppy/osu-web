@@ -11,8 +11,6 @@ class QueryHelper
 {
     /**
      * @param array|Queryable $clause
-     *
-     * @return array
      */
     public static function clauseToArray($clause): array
     {
@@ -32,8 +30,6 @@ class QueryHelper
      *
      * @param string $query The query string.
      * @param array $fields The fields to search; Use an empty array to search all fields.
-     *
-     * @return array
      */
     public static function queryString(string $query, array $fields = [], string $operator = 'or', float $boost = 1): array
     {

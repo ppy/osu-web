@@ -64,8 +64,6 @@ class RequireScopes
      * Returns if the request contains this middleware with scope parameter checks.
      *
      * @param Request $request
-     *
-     * @return bool
      */
     private function requestHasScopedMiddleware(Request $request): bool
     {

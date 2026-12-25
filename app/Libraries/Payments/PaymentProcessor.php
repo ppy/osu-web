@@ -39,8 +39,6 @@ abstract class PaymentProcessor implements \ArrayAccess
 
     /**
      * string representing the payment provider.
-     *
-     * @return string
      */
     abstract public function getPaymentProvider(): string;
 

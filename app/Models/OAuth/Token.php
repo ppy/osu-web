@@ -101,8 +101,6 @@ class Token extends PassportToken implements ScopeAuthorizable, SessionVerificat
 
     /**
      * Whether the resource owner is delegated to the client's owner.
-     *
-     * @return bool
      */
     public function delegatesOwner(): bool
     {

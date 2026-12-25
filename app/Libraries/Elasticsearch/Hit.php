@@ -30,8 +30,6 @@ class Hit implements \ArrayAccess
      *
      * @param string $field name of the field to extract the highlight from.
      * @param int $limit length to cutoff the highlight fragment at.
-     *
-     * @return array
      */
     public function highlights(string $field, ?int $limit = null): array
     {

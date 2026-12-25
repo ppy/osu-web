@@ -52,7 +52,6 @@ class AuthorizationController extends PassportAuthorizationController
      * Normalizes the authorization request's scopes.
      *
      * @param ServerRequestInterface $request
-     * @return ServerRequestInterface
      */
     private function normalizeRequestScopes(ServerRequestInterface $request): ServerRequestInterface
     {
@@ -79,7 +78,6 @@ class AuthorizationController extends PassportAuthorizationController
      * Normalizes and sorts scopes.
      *
      * @param array $scopes
-     * @return array
      */
     private function normalizeScopes(array $scopes): array
     {
