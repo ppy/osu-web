@@ -25,7 +25,7 @@ class PaymentCompleted
     {
         $connection = $this->order->getConnection();
 
-        $connection->transaction(function () use ($connection) {
+        \DB::transaction(fn () => $connection->transaction(function () use ($connection) {
             $connection->afterCommit(
                 function () {
                     $this->sendPaymentCompletedMail();
@@ -43,7 +43,7 @@ class PaymentCompleted
             foreach ($this->fulfillers as $fulfiller) {
                 $fulfiller->run();
             }
-        });
+        }));
     }
 
     private function sendPaymentCompletedMail()
