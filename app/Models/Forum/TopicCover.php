@@ -5,14 +5,12 @@
 
 namespace App\Models\Forum;
 
-use App\Casts\LegacyFilename;
 use App\Libraries\Uploader;
 use App\Models\User;
 use DB;
 
 /**
  * @property \Carbon\Carbon|null $created_at
- * @property string|null $ext
  * @property string|null $hash
  * @property int $id
  * @property Topic $topic
@@ -28,9 +26,6 @@ class TopicCover extends Model
     // To be passed to transformer for generating url for initial cover upload
     public ?int $newForumId = null;
 
-    protected $casts = [
-        'filename' => LegacyFilename::class,
-    ];
     protected $table = 'forum_topic_covers';
 
     private Uploader $file;
@@ -123,7 +118,7 @@ class TopicCover extends Model
         return $this->file ??= new Uploader(
             'topic-covers',
             $this,
-            'filename',
+            'hash',
             ['image' => ['maxDimensions' => static::MAX_DIMENSIONS]],
         );
     }
