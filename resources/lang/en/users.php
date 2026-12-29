@@ -496,6 +496,7 @@ return [
             'plays' => 'Total Matches',
             'rank' => 'Rank',
             'rating' => 'Rating',
+            'rating_highest' => 'Highest rating: :rating on :date',
             'recent_history' => 'Latest Match History',
             'recent_history_empty' => 'No plays yet!',
             'recent_history_provisional' => 'Not enough data to display accurate stats. Play more games!',

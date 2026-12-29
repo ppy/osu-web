@@ -3,8 +3,10 @@
 
 import MatchmakingPoolJson from './matchmaking-pool-json';
 import MatchmakingUserEloHistoryJson from './matchmaking-user-elo-history-json';
+import MatchmakingUserStatsHighestJson from './matchmaking-user-stats-highest-json';
 
 interface MatchmakingUserStatsJsonAvailableIncludes {
+  highest: MatchmakingUserStatsHighestJson;
   pool: MatchmakingPoolJson;
   recent_history: MatchmakingUserEloHistoryJson[];
 }

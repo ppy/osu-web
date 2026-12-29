@@ -8,10 +8,11 @@ import { route } from 'laroute';
 import { action, computed, makeObservable } from 'mobx';
 import { observer } from 'mobx-react';
 import Controller from 'profile-page/controller';
+import Rating from 'profile-page/detail-stats-v2/rating';
 import { ProfilePageMatchmakingStatsJson } from 'profile-page/extra-page-props';
 import { getHighestRankStats, tier } from 'profile-page/matchmaking';
 import * as React from 'react';
-import { classWithModifiers, mergeModifiers } from 'utils/css';
+import { classWithModifiers } from 'utils/css';
 import { fail } from 'utils/fail';
 import { formatNumber, formatRank, htmlElementOrNull } from 'utils/html';
 import { trans } from 'utils/lang';
@@ -123,14 +124,7 @@ export default class Matchmaking extends React.PureComponent<Props> {
               }
             />
             <div />
-            <ValueDisplay
-              label={trans('users.show.matchmaking.rating')}
-              modifiers={mergeModifiers('rank rank-small', { provisional })}
-              value={provisional
-                ? <span title={trans('rankings.matchmaking.provisional')}>{formatNumber(stats.rating)}*</span>
-                : formatNumber(stats.rating)
-              }
-            />
+            <Rating stats={stats} />
             <ValueDisplay
               label={trans('users.show.matchmaking.tier')}
               modifiers='rank rank-small'

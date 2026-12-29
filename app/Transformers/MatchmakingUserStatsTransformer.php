@@ -8,11 +8,13 @@ declare(strict_types=1);
 namespace App\Transformers;
 
 use App\Models\MatchmakingUserStats;
+use App\Models\MatchmakingUserStatsHighest;
 use League\Fractal\Resource\ResourceInterface;
 
 class MatchmakingUserStatsTransformer extends TransformerAbstract
 {
     protected array $availableIncludes = [
+        'highest',
         'pool',
         'recent_history',
     ];
@@ -32,6 +34,15 @@ class MatchmakingUserStatsTransformer extends TransformerAbstract
             'total_points' => $stats->total_points,
             'user_id' => $stats->user_id,
         ];
+    }
+
+    public function includeHighest(MatchmakingUserStats $stats): ResourceInterface
+    {
+        $highest = MatchmakingUserStatsHighest::where(['pool_id' => $stats->pool_id, 'user_id' => $stats->user_id])->first();
+
+        return $highest === null
+            ? $this->null()
+            : $this->item($highest, new MatchmakingUserStatsHighestTransformer());
     }
 
     public function includePool(MatchmakingUserStats $stats): ResourceInterface
