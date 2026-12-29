@@ -8,10 +8,10 @@ export default class ForumPostReport {
     $(document).on('click', '.js-forum-post-report', this.onClickReportButton);
   }
 
-  private readonly onClickReportButton = (e: JQuery.ClickEvent<Document>) => {
+  private readonly onClickReportButton = (e: JQuery.ClickEvent<Document, unknown, HTMLElement, Element>) => {
     if (e.button !== 0) return;
 
-    const post = e.currentTarget.closest('.js-forum-post');
+    const post = e.currentTarget.closest<HTMLElement>('.js-forum-post');
 
     if (post == null) return;
 

@@ -8,13 +8,8 @@ export default class MobileToggle {
     $(document).on('click', '.js-mobile-toggle', this.toggle);
   }
 
-  toggle = (e: JQuery.ClickEvent) => {
+  toggle = (e: JQuery.ClickEvent<Document, unknown, HTMLElement, Element>) => {
     const button = e.currentTarget;
-
-    if (!(button instanceof HTMLElement)) {
-      return;
-    }
-
     const targetId = button.dataset.mobileToggleTarget;
 
     if (targetId == null) {

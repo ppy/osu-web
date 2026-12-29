@@ -72,7 +72,8 @@ export default class UserLogin {
   };
 
   showOnError = (xhr: JQuery.jqXHR, callback?: () => void) => {
-    if (xhr.status !== 401 || xhr.responseJSON?.authentication !== 'basic') {
+    const json: unknown = xhr.responseJSON;
+    if (xhr.status !== 401 || typeof json !== 'object' || json == null || !('authentication' in json) || json.authentication !== 'basic') {
       return false;
     }
 
