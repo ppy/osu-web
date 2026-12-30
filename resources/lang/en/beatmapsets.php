@@ -202,6 +202,7 @@ return [
             'headers' => [
                 'accuracy' => 'Accuracy',
                 'combo' => 'Max Combo',
+                'grade' => 'Grade',
                 'miss' => 'Miss',
                 'mods' => 'Mods',
                 'pin' => 'Pin',

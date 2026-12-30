@@ -180,7 +180,7 @@
                         {{ osu_trans('rankings.stat.total_score') }}
                     </div>
                     <div class="ranking-page-grid-item__col">
-                        {{ osu_trans('beatmapsets.show.scoreboard.headers.rank') }}
+                        {{ osu_trans('beatmapsets.show.scoreboard.headers.grade') }}
                     </div>
                     <div class="ranking-page-grid-item__col">
                         {{ osu_trans('beatmapsets.show.scoreboard.headers.mods') }}
