@@ -9,15 +9,17 @@ Thanks a lot for choosing to {{ $continued ? 'continue to ': '' }}support osu!.
 
 {{ $isGift ? 'Your giftee(s)' : 'You' }} will now have access to osu!direct and many other supporter benefits{{ !$isGift ? ' for '.\App\Models\SupporterTag::getDurationText($duration, 'en') : '' }}. Your support keeps osu! running for around {{ $minutes }} minutes! It may not seem like much, but every minute adds up!
 
-It's 2026 and the world is a weird place, changing faster than anyone can keep up with. Along the way everything feels less personal than ever.
+We survived 2026 together. Who knows what 2027 has in store for us...
 
-After all these years, the reason I continue to pour my life into this project is the constant positive feedback I receive from players. I've seen osu! create real human connections, save people from dark times, or just exist as *that game* you can always come back to and be rest-assured there's a good few minutes or hours of gameplay away from the stress of the real world.
+What I can guarantee is that with your support, myself and the rest of the osu! team will continue to run this game as you've expect us to. I've never been one to jump onto hype trains or follow "industry trends". In previous times, my approach to running this project used to see osu! moving faster than everything else. I may not be the best when it comes to attention to detail, but I know good UX and I have pride in my efficiency.
 
-I strive to continue running osu! true to my own values. No ads; no jumping on any hype train; no outsourcing our development to AI. Just continuing to do what we do – at our own speed – to best serve the community.
+Well that's no longer the case. Thanks in part to our decision to open source the game, anyone can spin up a fully working clone and interate new features faster than we could dream of. Some will criticise us for not jumping onto the train and moving the game faster. But here's my take: what's the point? Make everything happen overnight to reach some "endgame" product?
 
-We can only do this with your support.
+Part of this whole thing is the progression of the game and community. Driving things faster is not one of my goals. We'll continue to listen to feedback, and work at our own human speed for human users. Some may disagree and even move to new clone services as they appear, but that's fine. osu! will remain true to its user base. I will continue to focus on the connections the game builds. I will continue to listen to you and the rest of the commmunity for as long as I hold out.
 
-On behalf of our small team, I'm incredibly grateful to have you on board as a member of the small group that keeps this game powered on.
+We can only continue do this with your support.
+
+2027 is going to be osu!'s 20th anniversary. We hope to make it a year of celebrations and special events. It'll be great to have you along for the ride.
 
 This email itself is automatically sent, but if you have any questions or feedback, don't hesitate to send a reply. I read and (within limits) reply to anything you have to share.
 
