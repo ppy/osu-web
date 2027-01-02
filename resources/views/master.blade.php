@@ -14,8 +14,6 @@
 
     $titleTree = [];
 
-    $userAgent = \Request::instance();
-
     if (isset($titleOverride)) {
         $titleTree[] = $titleOverride;
     } else {
@@ -109,6 +107,13 @@
                 data-sync-height-target="permanent-fixed-footer"
             >
                 @yield('permanent-fixed-footer')
+
+                @if ($GLOBALS['cfg']['osu']['is_development_deploy'])
+                    <div class="development-deploy-footer">
+                        This is a development instance of the <a href="https://osu.ppy.sh" class="development-deploy-footer__link">osu! website</a>. Please do not login with your osu! credentials.
+                    </div>
+                @endif
+
             </div>
         </div>
 
