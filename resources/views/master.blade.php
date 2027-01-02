@@ -10,6 +10,10 @@
 
     $currentUser = Auth::user();
 
+    $userAgent = \Request::instance();
+
+    $userAgent =
+
     $legacyScoreMode = App\Libraries\Search\ScoreSearchParams::showLegacyForUser($currentUser) === true;
 
     $titleTree = [];
@@ -113,6 +117,7 @@
                         This is a development instance of the <a href="https://osu.ppy.sh" class="development-deploy-footer__link">osu! website</a>. Please do not login with your osu! credentials.
                     </div>
                 @endif
+
             </div>
         </div>
 
@@ -139,5 +144,20 @@
         </script>
 
         @yield("script")
+        <!-- This shim is required to avoid a black bar appearing in Safari on iOS, see #13535 -->
+
+        @if (str_contains($userAgent, 'Version/27') && str_contains($userAgent, 'Mobile'))
+        <div id="safari-ios-shim-div" style="position: fixed; left: 0; bottom: 0; right: 0; height: 5px; z-index: 8675309; background-color: transparent"></div>
+        <script id="safari-ios-shim-script">
+           var osuBody = document.getElementsByClassName('osu-layout--body')[0];
+           /*
+           * Based on the color of the body element, we choose a color for the shim so that Safari picks it and it doesn't look out of place
+           */
+           var colorProperty = window.getComputedStyle(osuBody).getPropertyValue('background-color');
+           console.log(colorProperty);
+           var shimDiv = document.getElementById('safari-ios-shim-div');
+           shimDiv.style.backgroundColor = colorProperty
+        </script>
+        @endif
     </body>
 </html>
